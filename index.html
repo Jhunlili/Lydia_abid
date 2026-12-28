@@ -6,319 +6,227 @@
 <title>Lydia Abid</title>
 <meta name="description" content="Lydia Abid – game designer / level designer junior (XR). Projets : Sightrack, Sightrack : Primigenius.">
 
-<!-- Police : Acumin Variable si elle est chargée (Adobe Fonts), sinon Roboto en secours.
+<!-- Titres cliquables : Cascadia Mono (Google Fonts).
+     Texte : Acumin Variable si elle est chargée (Adobe Fonts), sinon Roboto en secours.
      Pour activer Acumin : colle ici le <link> de ton projet Adobe Fonts (voir explications). -->
 <!-- <link rel="stylesheet" href="https://use.typekit.net/XXXXXXX.css"> -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cascadia+Mono:wght@400;600&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
 
 <style>
+/* =====================================================================
+   POLICES
+   --texte : contenu (Acumin Variable Concept)
+   --clic  : tout ce qui est cliquable (Cascadia Mono, précédé de « > »)
+   ===================================================================== */
 :root{
-  --font:"acumin-variable","Acumin Variable Concept","Acumin Pro","Roboto",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --pad:clamp(20px,3vw,40px);
+  --texte:"Acumin Variable Concept","acumin-variable","Acumin Pro","Roboto",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --clic:"Cascadia Mono","Cascadia Code",ui-monospace,Consolas,Menlo,monospace;
+  --pad:clamp(20px,3.4vw,72px);   /* marge des bords de l'écran */
+  --gap:clamp(28px,4vw,84px);     /* espace entre les deux moitiés */
+  --line:#2a2a2a;
+  --accent:#fff;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 [hidden]{display:none!important}
-html{scroll-behavior:smooth}
-body{font-family:var(--font);font-weight:300;font-size:18px;line-height:1.6;background:#000;color:#fff;min-height:100vh;-webkit-font-smoothing:antialiased}
+/* La taille du texte suit la largeur de l'écran, comme les images */
+html{font-size:max(106.25%,calc(68.75% + .55vw));scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{position:relative;font-family:var(--texte);font-weight:300;font-size:1rem;line-height:1.5;background:#000;color:#fff;min-height:100vh;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
-.view{padding:var(--pad);max-width:1100px}
-h1.name{font-weight:700;font-size:clamp(40px,6vw,72px);line-height:1.05;letter-spacing:-.02em}
+a:focus-visible,button:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+.view{padding:var(--pad);width:100%}
 
-/* ---------- INTRO ---------- */
-.menu{margin-top:clamp(40px,8vw,90px)}
-.menu a{display:grid;grid-template-columns:clamp(40px,5vw,70px) 1fr;font-size:clamp(28px,4.4vw,52px);line-height:1.35;font-weight:300;letter-spacing:-.01em}
-.menu a span.arrow{opacity:.9}
-.menu a:hover,.menu a:focus-visible{color:#ff2d2d;outline:none}
-.menu hr{border:0;border-top:1px solid #333;margin:clamp(22px,3vw,36px) 0 clamp(14px,2vw,22px)}
-.menu .label{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#777;font-weight:400;margin-bottom:6px;padding-left:clamp(40px,5vw,70px)}
-.menu .menu-foot{margin-top:clamp(40px,6vw,70px);padding-left:clamp(40px,5vw,70px);font-size:15px;color:#777}
-.menu .menu-foot a{display:inline;font-size:inherit;color:#777;margin-right:18px;border-bottom:1px solid #333}
-.menu .menu-foot a:hover{color:#ff2d2d}
+/* ---------- TEXTE : justifié, interligne 1,5 ---------- */
+p{margin-bottom:.85em}
+p:last-child{margin-bottom:0}
+p,ul.plain li,.tl .s,.skill span,.why,.bdesc{text-align:justify;text-justify:inter-word;line-height:1.5;hyphens:auto;-webkit-hyphens:auto}
+.meta,.vcap,.kicker,.msub{text-align:left;hyphens:manual;-webkit-hyphens:manual}
 
-/* ---------- PAGES ---------- */
-.back{display:inline-block;font-size:16px;color:#aaa;margin-bottom:34px}
-.back:hover{color:#fff}
-h2.title{font-weight:700;font-size:clamp(28px,4vw,44px);line-height:1.15;margin-bottom:10px;letter-spacing:-.01em}
-.meta{font-size:15px;opacity:.65;margin-bottom:34px}
-h3{font-weight:700;font-size:15px;letter-spacing:.12em;text-transform:uppercase;margin:44px 0 12px}
-p{max-width:720px;margin-bottom:14px}
-ul.plain{list-style:none;max-width:720px}
-ul.plain li{padding:4px 0 4px 26px;position:relative}
-ul.plain li::before{content:">";position:absolute;left:0;opacity:.6}
-.video{position:relative;padding-top:56.25%;background:#000;margin:6px 0 10px}
-.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;margin-top:6px}
-.gallery figure{margin:0}
-.gallery img{width:100%;display:block;aspect-ratio:16/9;object-fit:cover;cursor:zoom-in}
-.gallery figure.wide{grid-column:1/-1}
-.gallery figure.wide img{aspect-ratio:16/8}
-.gallery figcaption{font-size:14px;opacity:.65;padding-top:6px}
-.tl{list-style:none;max-width:820px}
-.tl li{display:grid;grid-template-columns:150px 1fr;gap:16px;padding:12px 0;border-top:1px solid var(--line,#333)}
-.tl li:last-child{border-bottom:1px solid var(--line,#333)}
-.tl .d{opacity:.6;font-size:15px}
-.tl b{font-weight:700;display:block}
-.tl .s{opacity:.75;font-size:16px}
-.todo{border:1px dashed #555;padding:28px;max-width:720px;opacity:.8}
-.contact a{border-bottom:1px solid currentColor}
-footer.foot{margin-top:70px;font-size:13px;opacity:.5}
+/* ---------- CLIQUABLE : Cascadia Mono + « > » ---------- */
+.menu a,.homecontact a,.btn,.lnk,.back,.langsw button,.slidebar button,a.bcard strong,.bgo{font-family:var(--clic);font-weight:400;letter-spacing:0}
+a.btn::before,.lnk::before,.homecontact a::before,a.bcard strong::before{content:"> "}
 
-/* ---------- DA PAR SECTION ---------- */
-/* À propos : noir, accent orange */
-#apropos{--line:#333}
-#apropos h3,#apropos .contact a:hover{color:#f0a030}
-#apropos .tl li{--line:#2a2a2a}
+/* ---------- GRILLE : deux moitiés égales sur ordinateur ---------- */
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:var(--gap);row-gap:clamp(36px,3.6vw,64px);margin-top:clamp(36px,3.6vw,64px)}
+.flow{columns:2;column-gap:var(--gap)}
+.flow p{orphans:3;widows:3}
+.bloc{margin-top:clamp(36px,3.6vw,64px)}
 
-/* Sightrack : noir et blanc pur */
+/* ---------- ACCUEIL ---------- */
+#home{display:flex;flex-direction:column;min-height:100vh;min-height:100svh}
+h1.name{font-weight:700;font-size:clamp(40px,6vw,8rem);line-height:1.05;letter-spacing:-.02em}
+.menu{flex:1;display:flex;flex-direction:column;margin-top:clamp(36px,5vw,80px)}
+.menu section{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:var(--gap);align-content:start;padding:clamp(20px,2.2vw,40px) var(--pad);margin:0 calc(-1*var(--pad));border-top:1px solid #333}
+.menu .label{font-size:1.25rem;font-weight:700;line-height:1.5}
+.menu .sub{color:#a0a0a0;line-height:1.5}
+.menu a{display:grid;grid-template-columns:1.25em 1fr;font-size:clamp(22px,3.1vw,4.2rem);line-height:1.5}
+.menu a:first-child{margin-top:-.2em}
+.menu a:hover,.menu a:focus-visible{color:#ff2d2d}
+.homecontact{padding-top:32px;display:flex;flex-wrap:wrap;gap:8px 34px;font-size:.85rem;color:#a0a0a0}
+.homecontact a{border-bottom:1px solid #333;padding-bottom:1px}
+.homecontact a:hover{color:#ff2d2d;border-bottom-color:#ff2d2d}
 
-#sightrack-pc h3{color:#fff}
-body[data-view="sightrack-test"]{background:#030b1c}
-#sightrack-test{background:#030b1c;max-width:none;min-height:100vh;color:#dce9ff;--line:#17325e}
-#sightrack-test h3,#sightrack-test .back:hover{color:#4d93ff}
-#sightrack-test .back{color:#7d93b8}
-#sightrack-test .tag{border-color:#4d93ff;color:#cfe0ff}
-
-/* Sightrack : Primigenius : sépia orange */
-#primigenius{background:#0b0603;max-width:none;min-height:100vh;color:#f6e3c8;--line:#3a2410}
-
-#primigenius h3,#primigenius .back:hover{color:#f0a030}
-#primigenius .back{color:#b08a5a}
-#primigenius .video{border:1px solid #3a2410}
-body[data-view="primigenius"]{background:#0b0603}
-
-
-/* Mémoire : noir, blanc, accent orange */
-#memoire{--line:#2a2a2a}
-#memoire h3{color:#3ecf8e}
-#memoire .unused{border-left:2px solid #f0a030;padding:4px 0 4px 20px;margin:0 0 14px;max-width:720px;font-size:21px;line-height:1.5}
-.problematique{font-size:clamp(24px,3.6vw,40px);line-height:1.3;font-weight:300;max-width:900px;border-left:3px solid #f0a030;padding-left:22px;margin:6px 0 10px;letter-spacing:-.01em}
-.todo-text{opacity:.5}
-.btnrow{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0 8px}
-.btn{display:inline-block;border:1px solid #fff;border-radius:0;padding:12px 26px;font-weight:400;font-size:16px}
-.btn:hover{background:#f0a030;border-color:#f0a030;color:#000}
-.pdfframe{width:100%;height:85vh;border:1px solid #333;margin-top:14px;background:#111}
-@media(max-width:720px){.pdfframe{display:none}}
-
-
-/* ---------- MISE EN PAGE ARTICLE ---------- */
-.page{max-width:980px;margin-left:auto;margin-right:auto}
-.page > h3,.page > p,.page > ul,.page > .todo,.page > .btnrow,.page > blockquote{max-width:720px;margin-left:auto;margin-right:auto}
-.page > h3{margin-bottom:12px}
-.page h2.title,.page > .meta{text-align:center}
-.page h2.title{margin-top:6px}
-.page .video{max-width:980px;margin-left:auto;margin-right:auto}
-.vcap{max-width:720px;margin:10px auto 0;text-align:center;font-size:15px;opacity:.7}
-.btnrow{justify-content:center}
-.headline{text-align:center;margin:10px auto 0;max-width:860px}
-.kicker{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:#f0a030;font-weight:400;margin:0 auto 22px;max-width:none}
-.mtitle{font-weight:700;font-size:clamp(30px,5vw,56px);line-height:1.1;letter-spacing:-.015em;margin-bottom:16px}
-.msub{font-size:clamp(18px,2.2vw,24px);opacity:.75;margin:0 auto;max-width:640px;font-weight:300}
-.prob{text-align:center;margin:clamp(40px,6vw,70px) auto 10px;max-width:860px;padding-top:34px;position:relative}
-.prob::before{content:"";position:absolute;top:0;left:50%;width:60px;height:2px;background:#f0a030;transform:translateX(-50%)}
-.plabel{display:block;font-weight:700;font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:#f0a030;margin-bottom:16px}
-.prob .problematique{border:0;padding:0;margin:0 auto;max-width:860px;font-size:clamp(24px,3.4vw,38px);line-height:1.3;font-weight:300}
-
-/* Légendes des images */
-figcaption.cap{padding:12px 2px 4px;font-size:15px;line-height:1.45;opacity:1}
-figcaption.cap .n{display:block;font-size:12px;letter-spacing:.14em;color:#f0a030;font-weight:700;margin-bottom:2px}
-figcaption.cap strong{display:block;font-weight:700;font-size:16px;margin-bottom:3px}
-figcaption.cap .why{display:block;opacity:.78}
-
-
-.contactbar{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;margin:22px auto 8px;padding:22px 0;border-top:1px solid #2a2a2a;border-bottom:1px solid #2a2a2a;max-width:720px}
-.contactbar .loc{display:inline-flex;align-items:center;gap:7px;opacity:.75;padding:0 10px;font-size:16px}
-
-
-/* Blocs de texte : justifiés, interligne 1,5 (les listes ne changent pas) */
-.page p{text-align:justify;text-justify:inter-word;line-height:1.5;hyphens:auto;-webkit-hyphens:auto}
-.page .meta,.page .vcap,.page .kicker,.page .msub,.page .problematique{text-align:center;hyphens:manual;-webkit-hyphens:manual}
-
-
-.ph{aspect-ratio:16/9;max-width:980px;margin-left:auto;margin-right:auto;border:1px dashed #555;display:flex;align-items:center;justify-content:center;opacity:.55;font-size:16px}
-
-
-.tags{display:flex;flex-wrap:wrap;gap:10px;max-width:720px;margin:0 auto 14px}
-.tag{display:inline-block;border:1px solid currentColor;border-radius:0;padding:8px 18px;font-size:16px;font-weight:400;line-height:1.3}
-
-
-/* Slider d'images : une seule fenêtre, clic = image suivante */
-.slider{max-width:980px;margin:0 auto}
-.slide{display:none;margin:0}
-.slide.active{display:block;animation:slidein .35s ease}
-@keyframes slidein{from{opacity:0}to{opacity:1}}
-.slide img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;cursor:pointer;-webkit-user-select:none;user-select:none}
-.slidebar{display:flex;justify-content:space-between;align-items:center;margin-top:16px;padding-top:14px;border-top:1px solid var(--line,#333)}
-.slidebar button{font:inherit;font-size:16px;color:inherit;background:none;border:1px solid currentColor;border-radius:0;padding:6px 18px;cursor:pointer}
-.slidebar .count{font-size:14px;letter-spacing:.14em;opacity:.7}
-#primigenius .slide img{filter:sepia(1) saturate(2.4) hue-rotate(-12deg) brightness(.82) contrast(1.1);transition:filter .4s}
-#primigenius .slide img:hover{filter:none}
-
-
-/* Problématique : justifiée, interligne 1,5 */
-.page .prob .problematique{text-align:justify;text-justify:inter-word;line-height:1.5;hyphens:auto;-webkit-hyphens:auto}
-
-/* Compétences en rectangles, sur une même ligne */
-.skills{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;max-width:980px;margin:0 auto}
-.skill{border:1px solid #fff;border-radius:0;padding:16px 16px 18px;display:flex;flex-direction:column;gap:6px}
-.skill strong{font-weight:700;font-size:18px;line-height:1.2}
-.skill span{font-size:14px;line-height:1.4;opacity:.75}
-@media(max-width:860px){.skills{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:460px){.skills{grid-template-columns:1fr}}
-
-
-.perso{max-width:720px;margin:26px auto 8px;border:1px solid #f0a030;padding:24px 26px 12px}
-.perso .plabel{margin-bottom:12px}
-
-
-/* À propos de moi : accent violet */
-#apropos h3,#apropos .plabel,#apropos .contact a:hover{color:#a77bff}
-#apropos .perso{border-color:#a77bff}
-#apropos .btn:hover{background:#a77bff;border-color:#a77bff;color:#000}
-
-
-/* Titres et sous-titres agrandis */
-.page h2.title{font-size:clamp(38px,6vw,64px);line-height:1.08;letter-spacing:-.015em}
-.page .meta{font-size:clamp(17px,2vw,20px)}
-.page h3{font-size:clamp(20px,2.4vw,25px);letter-spacing:.08em;margin-top:60px;margin-bottom:16px}
-.page .mtitle{font-size:clamp(34px,5.8vw,66px)}
-.page .msub{font-size:clamp(20px,2.6vw,28px)}
-.page .kicker{font-size:15px}
-.page .plabel{font-size:clamp(17px,2vw,20px);letter-spacing:.14em}
-.perso .plabel{margin-bottom:14px}
-
-
-/* Rectangles de version (PC / VR) */
-.mtag{display:inline-block;margin-left:16px;border:1px solid currentColor;padding:2px 10px;font-size:13px;letter-spacing:.14em;font-weight:400;line-height:1.5;vertical-align:middle;position:relative;top:-.12em}
-.vtag{text-align:center;margin:-14px auto 0}
-.vtag .tag{font-size:14px;letter-spacing:.12em;text-transform:uppercase;padding:6px 16px}
-
-/* Sightrack : ambiance bleutée */
-body[data-view="sightrack-pc"]{background:#030b1c}
-#sightrack-pc{background:#030b1c;max-width:none;min-height:100vh;color:#dce9ff;--line:#17325e}
-#sightrack-pc h3,#sightrack-pc .back:hover{color:#4d93ff}
-#sightrack-pc .back{color:#7d93b8}
-#sightrack-pc .tag{border-color:#4d93ff;color:#cfe0ff}
-#sightrack-pc .video{border:1px solid #17325e}
-#sightrack-pc figcaption.cap .n{color:#4d93ff}
-#sightrack-pc .slidebar button{border-color:#4d93ff;color:#cfe0ff}
-
-
-/* CV : même accent violet que À propos */
-#cv{--line:#2a2a2a}
-#cv h3,#cv .plabel,#cv .lnk:hover{color:#a77bff}
-#cv .btn:hover{background:#a77bff;border-color:#a77bff;color:#000}
-#cv .tl li{--line:#2a2a2a}
-.lnk{border-bottom:1px solid currentColor}
-.tl b .mtag{margin-left:12px;font-size:12px}
-
-
-/* Mémoire : accent vert */
-#memoire .kicker,#memoire .plabel,#memoire .back:hover{color:#3ecf8e}
-#memoire .prob::before{background:#3ecf8e}
-#memoire .btn:hover{background:#3ecf8e;border-color:#3ecf8e;color:#000}
-#memoire .tl li{--line:#1f3a2e}
-
-/* Aperçu du PDF : fenêtre agrandie (plus large et plus haute) */
-.pdfframe{width:min(1240px,96vw);height:170vh;min-height:1300px;position:relative;left:50%;transform:translateX(-50%);display:block}
-@media(max-width:720px){.pdfframe{display:none}}
-
-
-/* À propos : mise en page éditoriale (titre à gauche, texte à droite) */
-.aboutrow{display:grid;grid-template-columns:230px 1fr;gap:34px;max-width:980px;margin:0 auto;padding:30px 0;border-top:1px solid #2a2a2a}
-.aboutrow:last-of-type{border-bottom:1px solid #2a2a2a}
-.aboutrow h3{margin:0;font-size:clamp(18px,2vw,22px);line-height:1.25;letter-spacing:.06em}
-.aboutrow p{margin:0 0 14px}
-.aboutrow p:last-child{margin-bottom:0}
-@media(max-width:760px){.aboutrow{grid-template-columns:1fr;gap:12px}}
-
-
-/* À propos de moi : accent bleu (titres et rectangles) */
-#apropos h3,#apropos .plabel,#apropos .contact a:hover{color:#4d93ff}
-#apropos .perso{border-color:#4d93ff}
-#apropos .btn,#apropos .tag{border-color:#4d93ff}
-#apropos .btn:hover{background:#4d93ff;border-color:#4d93ff;color:#000}
-
-
-/* Logo Primigenius : petit, centré, aux couleurs de la page */
-.plogo{text-align:center;margin:0 auto 18px}
-.plogo svg{width:74px;height:auto;display:inline-block}
-.plogo .lb{fill:#f0a030}
-.plogo .le{fill:#0b0603;stroke:#f0a030;stroke-width:25.46px;stroke-miterlimit:10}
-
-
-
-/* Accueil : les traits vont jusqu'au bord droit de l'écran */
-#home{max-width:none}
-#home .menu hr{margin-left:calc(-1 * var(--pad));margin-right:calc(-1 * var(--pad))}
-
-
-/* Sélecteur de langue FR / EN */
-.langsw{position:fixed;top:14px;right:var(--pad);z-index:60;display:flex;align-items:center;gap:4px;font-size:17px;letter-spacing:.12em;color:#8a8a8a;font-weight:400;border:1px solid #fff;padding:6px 12px;background:rgba(0,0,0,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
-.langsw button{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:0;border-bottom:1px solid transparent;padding:2px 4px;cursor:pointer}
+/* ---------- SÉLECTEUR DE LANGUE ---------- */
+.langsw{position:absolute;top:var(--pad);right:var(--pad);z-index:60;display:flex;align-items:center;gap:4px;font-size:.9rem;color:#9a9a9a;border:1px solid currentColor;padding:4px 10px}
+.langsw button{font-size:inherit;color:inherit;background:none;border:0;border-bottom:1px solid transparent;padding:4px 6px;cursor:pointer}
 .langsw button:hover{color:#fff}
 .langsw button[aria-pressed="true"]{color:#fff;border-bottom-color:currentColor}
 html[lang="fr"] .en-only{display:none}
 
+/* ---------- EN-TÊTE DES PAGES ---------- */
+.back{display:inline-block;color:#aaa;margin-bottom:clamp(30px,3.4vw,60px);padding:6px 0}
+.back:hover{color:var(--accent)}
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:var(--gap);row-gap:16px;align-items:end;padding-bottom:clamp(22px,2.2vw,38px);border-bottom:1px solid var(--line)}
+h2.title,.mtitle{font-weight:700;font-size:clamp(36px,4.7vw,6.4rem);line-height:1.08;letter-spacing:-.015em;overflow-wrap:break-word}
+.mtitle{font-size:clamp(30px,3.5vw,4.8rem);line-height:1.12}
+.meta{font-size:1.1rem;opacity:.8}
+.head .meta{margin:0}
+.kicker{color:var(--accent);margin-bottom:18px}
+.msub{font-size:1.35rem;opacity:.8}
+.plogo{margin-bottom:18px}
+.plogo svg{width:74px;height:auto;display:block}
+.plogo .lb{fill:#f0a030}
+.plogo .le{fill:#0b0603;stroke:#f0a030;stroke-width:25.46px;stroke-miterlimit:10}
 
-/* Accueil : sous-catégories de « Projets » */
-.menu .sub{font-size:15px;letter-spacing:.06em;color:#9a9a9a;font-weight:300;padding-left:clamp(40px,5vw,70px);margin:18px 0 2px}
-.menu .label + .sub{margin-top:4px}
+h3,.plabel{display:block;font-weight:700;font-size:1.25rem;line-height:1.3;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin-bottom:.75em}
+footer.foot{margin-top:70px;font-size:.8rem;opacity:.6}
 
-/* Sightrack : accueil à branchements (un tronc, des déclinaisons) */
-#sightrack{--line:#2a2a2a}
-#sightrack h3{color:#fff}
-.branch{list-style:none;position:relative;max-width:900px;margin:30px auto 10px;padding:0 0 0 44px}
+/* ---------- LISTES, ÉTIQUETTES, BOUTONS ---------- */
+ul.plain{list-style:none}
+ul.plain li{padding:4px 0 4px 26px;position:relative}
+ul.plain li::before{content:">";position:absolute;left:0;opacity:.6}
+.tags{display:flex;flex-wrap:wrap;gap:10px}
+.tag{display:inline-block;border:1px solid var(--tagline,currentColor);color:var(--tagtext,inherit);padding:8px 18px;font-weight:400;line-height:1.3}
+.vtag{margin-top:12px}
+.vtag .tag{font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;padding:6px 14px}
+.mtag{display:inline-block;margin-left:12px;border:1px solid currentColor;padding:2px 10px;font-family:var(--texte);font-size:.7rem;letter-spacing:.12em;font-weight:400;line-height:1.5;vertical-align:middle}
+.btnrow{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.btn{display:inline-block;max-width:100%;border:1px solid var(--tagline,#fff);color:var(--tagtext,inherit);padding:12px 22px;font-size:.92rem;line-height:1.5;overflow-wrap:anywhere}
+.btn:hover{background:var(--hover,var(--accent));border-color:var(--hover,var(--accent));color:#000}
+.btn-off{border-style:dashed;opacity:.6;cursor:default}
+.btn-off:hover{background:none;border-color:#fff;color:inherit}
+.lnk{border-bottom:1px solid currentColor}
+.lnk:hover{color:var(--accent)}
+.todo{border:1px dashed #555;padding:28px;opacity:.8}
+
+/* ---------- VIDÉOS ET IMAGES : même largeur que la colonne de texte ---------- */
+.video{position:relative;aspect-ratio:16/9;background:#000;border:1px solid var(--line)}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vcap{margin-top:10px;font-size:.88rem;opacity:.75}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.gallery img{width:100%;display:block;aspect-ratio:16/9;object-fit:cover;cursor:zoom-in}
+
+/* Slider : image à gauche, légende et navigation à droite */
+.slider{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:1fr auto;column-gap:var(--gap)}
+.slide{display:none}
+.slide.active{display:contents}
+.slide img{grid-column:1;grid-row:1/span 2;align-self:start;width:100%;aspect-ratio:16/9;object-fit:cover;display:block;cursor:pointer;-webkit-user-select:none;user-select:none;animation:slidein .35s ease}
+@keyframes slidein{from{opacity:0}to{opacity:1}}
+.cap{grid-column:2;grid-row:1}
+.cap .n{display:block;font-size:.85rem;color:var(--accent);font-weight:700;margin-bottom:4px}
+.cap strong{display:block;font-weight:700;font-size:1.25rem;line-height:1.3;margin-bottom:8px}
+.cap .why{display:block;opacity:.88}
+.slidebar{grid-column:2;grid-row:2;display:flex;justify-content:space-between;align-items:center;margin-top:20px;padding-top:14px;border-top:1px solid var(--line)}
+.slidebar button{font-size:1rem;color:var(--tagtext,inherit);background:none;border:1px solid var(--tagline,currentColor);padding:8px 20px;cursor:pointer}
+.slidebar .count{font-size:.9rem;opacity:.8}
+
+/* ---------- À PROPOS ---------- */
+.contactbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:22px 0}
+.contactbar .loc{display:inline-flex;align-items:center;gap:7px;opacity:.85;padding:0 10px}
+.contactbar .flag{border-radius:2px;margin-left:2px;box-shadow:0 0 0 1px rgba(255,255,255,.28)}
+.about{columns:2;column-gap:var(--gap)}
+.aboutrow{break-inside:avoid;border-top:1px solid var(--line);padding:26px 0 32px}
+
+/* ---------- CV ---------- */
+.skills{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.skill{border:1px solid #fff;padding:18px;display:flex;flex-direction:column;gap:6px}
+.skill strong{font-weight:700;font-size:1.1rem;line-height:1.2}
+.skill span{font-size:.88rem;opacity:.85}
+.cvgrid{grid-template-rows:auto auto 1fr}
+.cvgrid .exp{grid-column:2;grid-row:1/span 3}
+.tl{list-style:none}
+.tl li{display:grid;grid-template-columns:8.2em minmax(0,1fr);gap:18px;padding:14px 0;border-top:1px solid var(--line)}
+.tl li:last-child{border-bottom:1px solid var(--line)}
+.tl .d{opacity:.7;font-size:.88rem;line-height:1.7}
+.tl b{font-weight:700;display:block}
+.tl .s{display:block;opacity:.85;font-size:.92rem}
+
+/* ---------- SIGHTRACK : branchements ---------- */
+.branch{list-style:none;position:relative;padding-left:44px}
 .branch::before{content:"";position:absolute;left:8px;top:0;bottom:0;width:1px;background:linear-gradient(#5a5a5a 85%,transparent)}
-.branch li{position:relative;margin:0 0 22px;--c:#777}
+.branch li{position:relative;margin-bottom:26px;--c:#777}
 .branch li::before{content:"";position:absolute;left:-28px;top:38px;width:28px;height:1px;background:var(--c)}
 .branch li::after{content:"";position:absolute;left:-44px;top:30px;width:16px;height:16px;border:2px solid var(--c);background:#000}
 .branch .b-pc{--c:#4d93ff}
 .branch .b-vr{--c:#f0a030}
-.bcard{display:block;border:1px solid var(--c);padding:0 0 22px;overflow:hidden}
-.bcard .bmeta,.bcard strong,.bcard .bdesc,.bcard .bgo{margin-left:30px;margin-right:30px}
-.bimg{display:block;width:100%;aspect-ratio:16/7;object-fit:cover;margin:0 0 22px;transition:filter .35s ease}
+.bcard{border:1px solid var(--c);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto 1fr auto}
+.bimg{grid-column:1;grid-row:1/-1;display:block;width:100%;height:100%;aspect-ratio:16/9;object-fit:cover;transition:filter .35s ease}
+.bcard>span,.bcard>strong{margin:0 clamp(20px,2.4vw,44px)}
+a.bcard>span,a.bcard>strong{grid-column:2}
 @media (hover:hover){a.bcard .bimg{filter:grayscale(1) brightness(.72)}a.bcard:hover .bimg{filter:none}}
 a.bcard:hover{background:rgba(255,255,255,.05)}
-.b-soon .bcard{border-style:dashed;padding:24px 0 24px}
-.bmeta{display:block;font-size:13px;letter-spacing:.14em;text-transform:uppercase;opacity:.75;margin-bottom:8px}
-.bmeta .mtag{margin-left:12px;font-size:11px;border-color:var(--c);color:var(--c)}
-.bcard strong{display:block;font-size:clamp(26px,3.2vw,36px);line-height:1.15;font-weight:700}
-.bdesc{display:block;margin-top:12px;line-height:1.5;font-size:17px;opacity:.85;text-align:justify;text-justify:inter-word;hyphens:manual;-webkit-hyphens:manual}
-.bgo{display:block;text-align:right;margin-top:12px;font-size:15px;color:var(--c)}
+.bcard>.bmeta{font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;opacity:.85;margin-top:clamp(20px,2.2vw,40px);margin-bottom:8px}
+.bmeta .mtag{border-color:var(--c);color:var(--c)}
+.bcard strong{font-size:clamp(20px,2vw,2.4rem);line-height:1.25;font-weight:700}
+a.bcard strong{font-weight:600}
+.bcard>.bdesc{margin-top:14px;opacity:.9}
+.bcard>.bgo{text-align:right;margin-top:14px;margin-bottom:22px;font-size:.92rem;color:var(--c)}
+.b-soon .bcard{display:block;border-style:dashed;padding-bottom:24px}
+.b-soon .bcard strong,.b-soon .bcard span{display:block}
 
-/* Boutons de continuité entre les déclinaisons */
-#sightrack-pc .btn{border-color:#4d93ff;color:#cfe0ff}
-#sightrack-pc .btn:hover{background:#4d93ff;border-color:#4d93ff;color:#000}
-#primigenius .btn{border-color:#f0a030;color:#f6e3c8}
-#primigenius .btn:hover{color:#000}
+/* ---------- MÉMOIRE ---------- */
+.problematique{font-size:clamp(20px,1.9vw,2.1rem);line-height:1.5}
+.pdfframe{display:block;width:100%;height:170vh;min-height:1300px;border:1px solid #333;margin-top:24px;background:#111}
 
-/* Pages en préparation : modélisation UV, rigging, packs d'assets */
-#modelisation-uv,#rigging,#assets{--line:#2a2a2a}
-#modelisation-uv h3,#rigging h3,#assets h3,#modelisation-uv .back:hover,#rigging .back:hover,#assets .back:hover{color:#ff6b57}
-.page > .todo{text-align:center}
-.btn-off{border-style:dashed;opacity:.6;cursor:default}
-.btn-off:hover{background:none;border-color:#fff;color:inherit}
-#assets a.btn:hover{background:#ff6b57;border-color:#ff6b57;color:#000}
-
-/* Localisation : drapeau */
-.contactbar .flag{display:inline-block;border-radius:2px;margin-left:2px;box-shadow:0 0 0 1px rgba(255,255,255,.28)}
-
-/* Accueil : contact en bas à gauche, petit */
-#home{display:flex;flex-direction:column;min-height:100vh}
-.homecontact{margin-top:auto;padding-top:60px;display:flex;flex-wrap:wrap;gap:6px 26px;font-size:14px;color:#8a8a8a}
-.homecontact a{border-bottom:1px solid #333;padding-bottom:1px}
-.homecontact a:hover{color:#ff2d2d;border-bottom-color:#ff2d2d}
+/* ---------- COULEURS PAR SECTION ---------- */
+#apropos{--accent:#4d93ff;--tagline:#4d93ff}
+#cv{--accent:#a77bff}
+#sightrack{--accent:#fff}
+#sightrack-pc,#sightrack-test{--accent:#4d93ff;--tagline:#4d93ff;--tagtext:#cfe0ff;--line:#17325e;color:#dce9ff}
+#sightrack-pc .back:not(:hover),#sightrack-test .back:not(:hover){color:#7d93b8}
+body[data-view="sightrack-pc"],body[data-view="sightrack-test"]{background:#030b1c}
+#primigenius{--accent:#f0a030;--line:#3a2410;color:#f6e3c8}
+#primigenius .btn{--tagline:#f0a030}
+#primigenius .back:not(:hover){color:#b08a5a}
+body[data-view="primigenius"]{background:#0b0603}
+#primigenius .slide img{filter:sepia(1) saturate(2.4) hue-rotate(-12deg) brightness(.82) contrast(1.1);transition:filter .4s}
+#primigenius .slide img:hover{filter:none}
+#memoire{--accent:#3ecf8e}
+#modelisation-uv,#rigging,#assets{--accent:#ff6b57}
+.btn:hover{color:#000}
 
 /* Lightbox */
-#lb{position:fixed;inset:0;background:rgba(0,0,0,.94);display:none;align-items:center;justify-content:center;z-index:50;padding:16px;cursor:zoom-out}
+#lb{position:fixed;inset:0;background:rgba(0,0,0,.94);display:none;align-items:center;justify-content:center;z-index:70;padding:16px;cursor:zoom-out}
 #lb img{max-width:100%;max-height:100%}
 
-@media(max-width:720px){
-  body{font-size:17px}
-  .tl li{grid-template-columns:1fr;gap:2px}
+/* ---------- TABLETTE ET TÉLÉPHONE : une seule colonne ---------- */
+@media(max-width:960px){
+  .duo,.head,.slider{grid-template-columns:minmax(0,1fr)}
+  .flow,.about{columns:1}
+  .cvgrid{grid-template-rows:none}
+  .cvgrid .exp{grid-column:1;grid-row:auto}
+  .slider{grid-template-rows:none}
+  .slide img,.cap,.slidebar{grid-column:1;grid-row:auto}
+  .cap{padding-top:14px}
+  .skills{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .bcard{display:block}
+  .bimg{height:auto;margin-bottom:0}
+  .bcard>span,.bcard>strong{display:block}
+  .pdfframe{height:120vh;min-height:0}
 }
+@media(max-width:720px){
+  .menu section{grid-template-columns:minmax(0,1fr);row-gap:8px}
+  .menu a:first-child{margin-top:0}
+  .tl li{grid-template-columns:minmax(0,1fr);gap:2px}
+  .branch{padding-left:26px}
+  .branch::before{left:5px}
+  .branch li::before{left:-15px;width:15px}
+  .branch li::after{left:-26px;width:12px;height:12px;top:32px}
+  .pdfframe{display:none}
+}
+@media(max-width:480px){.skills{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.slide img{animation:none}}
 </style>
 </head>
 <body data-view="home">
@@ -329,17 +237,17 @@ a.bcard:hover{background:rgba(255,255,255,.05)}
 <main id="home" class="view">
   <h1 class="name">Lydia Abid</h1>
   <nav class="menu" aria-label="Menu">
-    <hr>
-    <div class="label">Qui suis-je ?</div>
+    <section><div><div class="label">Qui suis-je ?</div></div><div>
     <a href="#apropos"><span class="arrow">&gt;</span><span>À propos de moi</span></a>
     <a href="#cv"><span class="arrow">&gt;</span><span>Curriculum Vitae</span></a>
-    <hr>
-    <div class="label">Projets</div>
-    <div class="sub">Conception d'environnements et jeux</div>
+    </div></section>
+    <section><div><div class="label">Projets</div>
+    <div class="sub">Conception d'environnements et jeux</div></div><div>
     <a href="#sightrack"><span class="arrow">&gt;</span><span>Sightrack</span></a>
-    <hr>
-    <div class="label">Recherche</div>
+    </div></section>
+    <section><div><div class="label">Recherche</div></div><div>
     <a href="#memoire"><span class="arrow">&gt;</span><span>Mémoire de recherche</span></a>
+    </div></section>
   </nav>
   <div class="homecontact">
     <a href="mailto:lydia.abid@hotmail.com">lydia.abid@hotmail.com</a>
@@ -353,8 +261,10 @@ a.bcard:hover{background:rgba(255,255,255,.05)}
 <!-- ================= A PROPOS DE MOI ================= -->
 <main id="apropos" class="view page" hidden>
   <a class="back" href="#">&lt; Retour</a>
-  <h2 class="title">À propos de moi</h2>
-  <p class="meta">Lydia Abid · 25 ans</p>
+  <header class="head">
+    <h2 class="title">À propos de moi</h2>
+    <div><p class="meta">Lydia Abid · 25 ans</p></div>
+  </header>
 
   <div class="contactbar">
     <a class="btn" href="mailto:lydia.abid@hotmail.com">lydia.abid@hotmail.com</a>
@@ -362,6 +272,7 @@ a.bcard:hover{background:rgba(255,255,255,.05)}
     <span class="loc"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Paris, France<svg class="flag" viewBox="0 0 3 2" width="24" height="16" aria-hidden="true"><rect width="1" height="2" fill="#0055a4"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#ef4135"/></svg></span>
   </div>
 
+  <div class="about">
   <div class="aboutrow">
     <h3>Profil</h3>
     <div>
@@ -386,7 +297,7 @@ a.bcard:hover{background:rgba(255,255,255,.05)}
   <div class="aboutrow">
     <h3>Qualités</h3>
     <div>
-      <div class="tags" style="margin:0"><span class="tag">Organisée</span><span class="tag">Ponctuelle</span><span class="tag">Adaptable</span><span class="tag">Curieuse</span><span class="tag">Déterminée</span><span class="tag">Patiente</span></div>
+      <div class="tags"><span class="tag">Organisée</span><span class="tag">Ponctuelle</span><span class="tag">Adaptable</span><span class="tag">Curieuse</span><span class="tag">Déterminée</span><span class="tag">Patiente</span></div>
     </div>
   </div>
 
@@ -410,55 +321,60 @@ a.bcard:hover{background:rgba(255,255,255,.05)}
       <p>Ce qui me porte tient en peu de choses : apprendre, découvrir, expérimenter. Face à un nouveau logiciel, un nouveau support ou une nouvelle technologie, je ne cherche pas à les maîtriser avant de m'y confronter mais à les éprouver, dans la mesure où c'est en les manipulant qu'on en comprend les possibilités. Attirée par l'innovation et le prototypage, là où tout reste à inventer, je mène chaque projet jusqu'à ses limites, parce que c'est là qu'une idée révèle ce qu'elle vaut.</p>
     </div>
   </div>
+  </div>
 
   <footer class="foot">Mis à jour en novembre 2026</footer>
 </main>
 
 <main id="cv" class="view page" hidden>
   <a class="back" href="#">&lt; Retour</a>
-  <h2 class="title">Curriculum Vitae</h2>
-  <p class="meta">Lydia Abid · Game designer / concepteur XR junior</p>
+  <header class="head">
+    <h2 class="title">Curriculum Vitae</h2>
+    <div><p class="meta">Lydia Abid · Game designer / concepteur XR junior</p></div>
+  </header>
 
-  <div class="btnrow" style="margin:24px auto 8px">
+  <div class="btnrow">
     <a class="btn" href="cv-lydia-abid.pdf" data-href-en="cv-lydia-abid-en.pdf" download>Télécharger le curriculum vitae (PDF)</a>
   </div>
 
-  <h3>Compétences</h3>
+  <section class="bloc"><h3>Compétences</h3>
   <div class="skills">
     <div class="skill"><strong>Unity</strong><span>VR (OpenXR) et PC · interactions joueur (raycast, tags) · navigation par l'orientation de la tête · gestion de scène</span></div>
     <div class="skill"><strong>Blender</strong><span>UV / Modelling / Sculpting / Rigging</span></div>
     <div class="skill"><strong>Suite Adobe</strong><span>Illustrator, Photoshop, After Effects, InDesign</span></div>
     <div class="skill"><strong>C#</strong><span>Lecture, compréhension et modification de scripts de gameplay</span></div>
-  </div>
+  </div></section>
 
-  <h3>Projets</h3>
+  <div class="duo cvgrid">
+  <section><h3>Projets</h3>
   <ul class="tl">
     <li><div class="d">2024 – 2025</div><div><b><a class="lnk" href="#sightrack-pc">Sightrack</a><span class="mtag">PC</span></b><span class="s">Puzzle d'exploration en vue subjective piloté par le regard (simulé à la souris). Système d'interaction par tags sous Unity (C#) : un raycast depuis la caméra déclenche déplacements lissés, saut, accroupissement, téléportation interpolée et rembobinage du temps.</span></div></li>
     <li><div class="d">2025 – en cours</div><div><b><a class="lnk" href="#primigenius">Sightrack : Primigenius</a><span class="mtag">VR</span></b><span class="s">Jeu 3D en réalité virtuelle dont la navigation est indexée sur l'orientation de la tête, sans manette (Unity, OpenXR). Level design et environnement low poly modélisé sous Blender, pensé comme récit : échelle, ambiance, narration.</span></div></li>
-  </ul>
+  </ul></section>
 
-  <h3>Expériences</h3>
+  <section class="exp"><h3>Expériences</h3>
   <ul class="tl">
     <li><div class="d">Depuis mars 2026</div><div><b>Barista – Starbucks, Paris (CDI)</b><span class="s">Préparation, accueil des clients, mise en avant des produits, caisse et optimisation des ventes</span></div></li>
     <li><div class="d">2022 – 2023</div><div><b>QA tester – <a class="lnk" href="https://store.steampowered.com/app/2247410/Colorless/?l=french" target="_blank" rel="noopener">Colorless ↗</a>, par Radcoon, Paris</b><span class="s">Tests d'assurance qualité (QA) du jeu. Dépliage UV (UV wrapping) et modélisation de plusieurs assets 3D dans Blender.</span></div></li>
     <li><div class="d">Sept. 2023 – juil. 2024</div><div><b>Service civique – Cyberbase, Saint-Denis</b><span class="s">Accompagnement de jeunes adultes en création numérique et photographie. Montée en compétence sur la suite Adobe, photographie, captation, sensibilisation aux écrans.</span></div></li>
     <li><div class="d">Juil. 2023 – févr. 2024</div><div><b>Graphiste – Sentinel, Toulouse</b><span class="s">Création du logo et refonte graphique de la structure, formes vectorielles, patterns, affiches de tournoi.</span></div></li>
     <li><div class="d">2023</div><div><b>Graphiste – Oracle</b><span class="s">Création d'affiches et modification de fichiers PSD.</span></div></li>
-  </ul>
+  </ul></section>
 
-  <h3>Formations</h3>
+  <section><h3>Formations</h3>
   <ul class="tl">
     <li><div class="d">BAC+5 · 2024 – 2026</div><div><b>Master Arts numériques et cultures visuelles</b><span class="s">Université Gustave Eiffel, Noisy-le-Grand. Mémoire de recherche-création : Sightrack : Primigenius.</span></div></li>
     <li><div class="d">BAC+3 · 2020 – 2024</div><div><b>Licence Arts plastiques</b><span class="s">Université Paris 8, Saint-Denis</span></div></li>
-  </ul>
+  </ul></section>
 
-  <h3>Langues</h3>
+  <section><h3>Langues</h3>
   <div class="tags">
     <span class="tag">Français · natif</span>
     <span class="tag">Anglais · avancé</span>
     <span class="tag">Polonais · débutante</span>
-  </div>
+  </div></section>
 
+  </div>
   <footer class="foot">Mis à jour en novembre 2026</footer>
 </main>
 
@@ -466,14 +382,19 @@ a.bcard:hover{background:rgba(255,255,255,.05)}
 <!-- ================= SIGHTRACK : ACCUEIL À BRANCHEMENTS ================= -->
 <main id="sightrack" class="view page" hidden>
   <a class="back" href="#">&lt; Retour</a>
-  <h2 class="title">Sightrack</h2>
-  <p class="meta">Un projet évolutif · de 2024 à aujourd'hui</p>
+  <header class="head">
+    <h2 class="title">Sightrack</h2>
+    <div><p class="meta">Un projet évolutif · de 2024 à aujourd'hui</p></div>
+  </header>
 
-  <p style="margin-top:34px">Sightrack a d'abord été conçu comme une mécanique, celle d'un regard qui agit sur son environnement, avant de devenir un jeu. Éprouvée sur un premier support, l'écran, où la souris simule un système de gaze tracking, elle a évolué à mesure que s'imposait la recherche de la meilleure manière de l'utiliser, dans la mesure où un regard sollicité sans répit fatigue l'œil et finit par provoquer des maux de tête, de telle sorte que le support a dû changer pour que la mécanique reste habitable.</p>
+  <div class="flow bloc">
+  <p>Sightrack a d'abord été conçu comme une mécanique, celle d'un regard qui agit sur son environnement, avant de devenir un jeu. Éprouvée sur un premier support, l'écran, où la souris simule un système de gaze tracking, elle a évolué à mesure que s'imposait la recherche de la meilleure manière de l'utiliser, dans la mesure où un regard sollicité sans répit fatigue l'œil et finit par provoquer des maux de tête, de telle sorte que le support a dû changer pour que la mécanique reste habitable.</p>
   <p>Sightrack, dans sa version classique, est le premier prototype : jouable à la souris sur écran, il simule un système de gaze tracking et en éprouve les mécaniques de navigation. Sightrack : Primigenius en propose une version bien plus concrète, en réalité virtuelle, où la navigation est entièrement indexée sur l'orientation de la tête. Le joueur y incarne un cafard dans une cuisine humaine construite à taille réelle, qui devient géante à son échelle, de telle sorte que le point de vue du corps habité devienne le véritable cœur du dispositif.</p>
   <p>Deux systèmes de navigation, deux histoires, deux styles : non pas deux projets distincts, mais deux étapes d'une même recherche, chacune prolongeant la précédente.</p>
 
-  <h3>Les déclinaisons</h3>
+  </div>
+
+  <section class="bloc"><h3>Les déclinaisons</h3>
   <ol class="branch">
     <li class="b-pc"><a class="bcard" href="#sightrack-pc">
       <img class="bimg" src="sightrack-2.png" alt="Aperçu de Sightrack : salle d'écrans lumineux vue à la première personne" loading="lazy">
@@ -493,7 +414,7 @@ a.bcard:hover{background:rgba(255,255,255,.05)}
       <span class="bmeta">03</span>
       <strong>À venir</strong>
     </div></li>
-  </ol>
+  </ol></section>
   <footer class="foot">Mis à jour en novembre 2026</footer>
 </main>
 
@@ -501,24 +422,29 @@ a.bcard:hover{background:rgba(255,255,255,.05)}
 <main id="sightrack-pc" class="view" hidden>
  <div class="inner page">
   <a class="back" href="#sightrack">&lt; Retour</a>
-  <h2 class="title">Sightrack</h2>
-  <p class="meta">Prototype jouable à la souris · Unity · 2024 – 2025</p>
-  <div class="vtag"><span class="tag">Version PC</span></div>
+  <header class="head">
+    <h2 class="title">Sightrack</h2>
+    <div><p class="meta">Prototype jouable à la souris · Unity · 2024 – 2025</p><div class="vtag"><span class="tag">Version PC</span></div></div>
+  </header>
 
-  <div class="video" style="margin-top:34px">
+  <div class="duo">
+  <div><div class="video">
     <iframe src="https://www.youtube-nocookie.com/embed/dssIQ9QcOx4" title="Sightrack – vidéo du prototype" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
   </div>
-  <p class="vcap">Vidéo de présentation du prototype.</p>
+  <p class="vcap">Vidéo de présentation du prototype.</p></div>
 
-  <h3>Concept</h3>
+  <section><h3>Concept</h3>
   <p>Puzzle d'exploration en vue subjective où le regard est la seule interface : ni bouton ni manette. Dans cette version PC, le regard est simulé par la souris. La caméra lance un raycast, et les objets de l'environnement, balisés par des tags, déclenchent l'action.</p>
   <p>Le projet interroge notre rapport aux écrans à travers le pharmakon : ce qui soigne peut aussi empoisonner.</p>
-  <p>C'est dans ce prototype que j'ai inventé la mécanique de Sightrack et que je l'ai mise en place, avant de la décliner en réalité virtuelle.</p>
+  <p>C'est dans ce prototype que j'ai inventé la mécanique de Sightrack et que je l'ai mise en place, avant de la décliner en réalité virtuelle.</p></section>
 
-  <h3>Mon rôle</h3>
-  <p>Game design du prototype et programmation gameplay dans Unity (C#, avec l'aide d'outils d'IA que je lis, comprends et corrige) : boucle de jeu, système d'interaction par tags et réglage des paramètres (vitesse, accélération, durée de téléportation, fenêtre de saut). L'ambiance visuelle (shaders, post-processing) est réglée par mes soins, et chaque choix, jusqu'aux couleurs, est justifié par le propos du projet.</p>
+  </div>
 
-  <h3>Mécaniques</h3>
+  <div class="duo">
+  <section><h3>Mon rôle</h3>
+  <p>Game design du prototype et programmation gameplay dans Unity (C#, avec l'aide d'outils d'IA que je lis, comprends et corrige) : boucle de jeu, système d'interaction par tags et réglage des paramètres (vitesse, accélération, durée de téléportation, fenêtre de saut). L'ambiance visuelle (shaders, post-processing) est réglée par mes soins, et chaque choix, jusqu'aux couleurs, est justifié par le propos du projet.</p></section>
+
+  <section><h3>Mécaniques</h3>
   <ul class="plain">
     <li>Raycast depuis la caméra : le tag détecté déclenche l'action</li>
     <li>Déplacement avant et arrière, lissé par accélération et décélération</li>
@@ -526,20 +452,22 @@ a.bcard:hover{background:rgba(255,255,255,.05)}
     <li>Saut avec fenêtre de tolérance (jump buffer)</li>
     <li>Accroupissement, temporaire ou stable</li>
     <li>Rembobinage du temps : relecture de l'historique des positions et rotations</li>
-  </ul>
+  </ul></section>
 
-  <h3>Technologies</h3>
-  <div class="tags"><span class="tag">Unity</span><span class="tag">Blender</span><span class="tag">C#</span></div>
+  </div>
 
-  <h3>Captures</h3>
+  <section class="bloc"><h3>Technologies</h3>
+  <div class="tags"><span class="tag">Unity</span><span class="tag">Blender</span><span class="tag">C#</span></div></section>
+
+  <section class="bloc"><h3>Captures</h3>
   <div class="slider" data-slider>
     <figure class="slide active"><img src="sightrack-1.png" alt="Salle verte aux paquets de cigarettes"><figcaption class="cap"><span class="n">01</span><strong>L'espace saturé</strong><span class="why">Pour montrer la dépendance mise en décor : des paquets de cigarettes forment des murs, dans une lumière verte étouffante.</span></figcaption></figure>
     <figure class="slide"><img src="sightrack-2.png" alt="Salle d'écrans lumineux vue à la première personne"><figcaption class="cap"><span class="n">02</span><strong>La salle d'écrans</strong><span class="why">Pour montrer le point de vue du joueur : un espace fait d'écrans lumineux, vu à la première personne, mains au premier plan.</span></figcaption></figure>
     <figure class="slide"><img src="sightrack-3.png" alt="Icône d'œil au centre de l'écran, objets colorés"><figcaption class="cap"><span class="n">03</span><strong>Le regard comme interface</strong><span class="why">Pour montrer le principe du jeu : l'icône d'œil au centre figure le regard, et les objets de l'environnement guident l'action.</span></figcaption></figure>
     <div class="slidebar"><button type="button" class="prev" aria-label="Image précédente">&lt;</button><span class="count">01 / 03</span><button type="button" class="next" aria-label="Image suivante">&gt;</button></div>
   </div>
-  <p class="vcap">Clique sur l'image pour faire défiler.</p>
-  <div class="btnrow" style="margin-top:34px"><a class="btn" href="#sightrack-test">Test et fiche technique</a><a class="btn" href="#primigenius">Déclinaison suivante : Sightrack : Primigenius</a></div>
+  <p class="vcap">Clique sur l'image pour faire défiler.</p></section>
+  <div class="btnrow"><a class="btn" href="#primigenius">Déclinaison suivante : Sightrack : Primigenius</a></div>
   <footer class="foot">Mis à jour en novembre 2026</footer>
  </div>
 </main>
@@ -548,16 +476,19 @@ a.bcard:hover{background:rgba(255,255,255,.05)}
 <main id="sightrack-test" class="view" hidden>
  <div class="inner page">
   <a class="back" href="#sightrack-pc">&lt; Retour</a>
-  <h2 class="title">Test et fiche technique</h2>
-  <p class="meta">Sightrack · Version PC</p>
-  <div class="vtag"><span class="tag">Version PC</span></div>
+  <header class="head">
+    <h2 class="title">Test et fiche technique</h2>
+    <div><p class="meta">Sightrack · Version PC</p><div class="vtag"><span class="tag">Version PC</span></div></div>
+  </header>
 
-  <h3>Test</h3>
-  <div class="todo">Contenu à venir.</div>
+  <div class="duo">
+  <section><h3>Test</h3>
+  <div class="todo">Contenu à venir.</div></section>
 
-  <h3>Fiche technique</h3>
-  <div class="todo">Contenu à venir.</div>
+  <section><h3>Fiche technique</h3>
+  <div class="todo">Contenu à venir.</div></section>
 
+  </div>
   <footer class="foot">Mis à jour en novembre 2026</footer>
  </div>
 </main>
@@ -573,48 +504,55 @@ a.bcard:hover{background:rgba(255,255,255,.05)}
     <path class="lb" d="M486.56,236.55c15.55,41.47,16.02,99.84,6.26,142.84-1.68,6.92-3.5,13.72-6.26,20.41-2.75-6.68-4.58-13.48-6.26-20.41-9.75-42.98-9.3-101.35,6.26-142.84h0Z"/>
     <path class="lb" d="M165.55,237.4c15.55,41.47,16.02,99.84,6.26,142.84-1.68,6.92-3.5,13.72-6.26,20.41-2.75-6.68-4.58-13.48-6.26-20.41-9.75-42.98-9.3-101.35,6.26-142.84h0Z"/>
   </svg></div>
-  <h2 class="title">Sightrack : Primigenius</h2>
-  <p class="meta">Jeu 3D en réalité virtuelle · navigation par l'orientation de la tête · 2025 – en cours</p>
-  <div class="vtag"><span class="tag">Version VR</span></div>
+  <header class="head">
+    <h2 class="title">Sightrack : Primigenius</h2>
+    <div><p class="meta">Jeu 3D en réalité virtuelle · navigation par l'orientation de la tête · 2025 – en cours</p><div class="vtag"><span class="tag">Version VR</span></div></div>
+  </header>
 
-  <div class="video">
+  <div class="duo">
+  <div><div class="video">
     <iframe src="https://www.youtube-nocookie.com/embed/qcKtLs4hUA8" title="Sightrack : Primigenius" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
   </div>
-  <p class="vcap">Vidéo de présentation du jeu.</p>
+  <p class="vcap">Vidéo de présentation du jeu.</p></div>
 
-  <h3>Concept</h3>
+  <section><h3>Concept</h3>
   <p>Sightrack : Primigenius est la déclinaison de Sightrack en réalité virtuelle : un jeu 3D où l'on se déplace et interagit uniquement par l'orientation de la tête, sans manette. Le choix du head tracking évite la fatigue visuelle d'un suivi des yeux et limite l'effet « Midas Touch », où tout ce que le regard touche se déclenche.</p>
   <p>Le joueur incarne un cafard explorant une cuisine humaine, en point de vue subjectif depuis le sol. L'environnement est construit à l'échelle réelle d'une cuisine, de telle sorte qu'il devient géant à la taille du joueur. Ce choix n'a rien d'arbitraire : le cafard est l'exemple même d'un être vivant apprenant à habiter un milieu qui n'a pas été conçu pour lui.</p>
-  <p>L'enjeu de ce changement d'échelle ne tient pas au gigantisme mais à la suspension de la reconnaissance immédiate des objets : une chaise cesse momentanément d'être une chaise, de telle sorte que le regard doit redevenir exploratoire. Le décor devient alors un récit muet, que le joueur reconstitue à partir des seules traces laissées par ceux qu'il ne rencontre jamais, à la manière d'un paléontologue ; le nom du projet, Primigenius, désigne d'ailleurs le mammouth laineux, connu seulement par ce qu'il a laissé.</p>
+  <p>L'enjeu de ce changement d'échelle ne tient pas au gigantisme mais à la suspension de la reconnaissance immédiate des objets : une chaise cesse momentanément d'être une chaise, de telle sorte que le regard doit redevenir exploratoire. Le décor devient alors un récit muet, que le joueur reconstitue à partir des seules traces laissées par ceux qu'il ne rencontre jamais, à la manière d'un paléontologue ; le nom du projet, Primigenius, désigne d'ailleurs le mammouth laineux, connu seulement par ce qu'il a laissé.</p></section>
 
-  <h3>Mon rôle</h3>
-  <p>Conception du dispositif, game design et level design, prototypage dans Unity, modélisation et dépliage UV de l'environnement dans Blender. Le code est développé avec l'aide d'outils d'IA, que je lis, comprends et corrige. Je règle moi-même les shaders et le post-processing, et je justifie chaque choix artistique, jusqu'aux couleurs, par le propos du projet.</p>
+  </div>
 
-  <h3>Mécaniques</h3>
+  <div class="duo">
+  <section><h3>Mon rôle</h3>
+  <p>Conception du dispositif, game design et level design, prototypage dans Unity, modélisation et dépliage UV de l'environnement dans Blender. Le code est développé avec l'aide d'outils d'IA, que je lis, comprends et corrige. Je règle moi-même les shaders et le post-processing, et je justifie chaque choix artistique, jusqu'aux couleurs, par le propos du projet.</p></section>
+
+  <section><h3>Mécaniques</h3>
   <ul class="plain">
     <li>Interaction par tags et raycast depuis la caméra</li>
     <li>Déplacements adaptés au regard et à la VR</li>
     <li>Développé sous OpenXR avec un casque Pico 2, transposable aux casques Meta</li>
-  </ul>
+  </ul></section>
 
-  <h3>Environnement</h3>
+  <section><h3>Environnement</h3>
   <ul class="plain">
     <li>Cuisine humaine à taille réelle, perçue depuis le sol à l'échelle d'un cafard</li>
     <li>Décor 3D en style low poly</li>
     <li>Modélisation des assets et dépliage UV</li>
     <li>Narration par l'espace (environmental storytelling)</li>
-  </ul>
+  </ul></section>
 
-  <h3>Ambiance</h3>
+  <section><h3>Ambiance</h3>
   <ul class="plain">
     <li>Shaders et post-processing réglés par mes soins</li>
     <li>Couleur, lumière et contraste choisis pour servir le propos</li>
-  </ul>
+  </ul></section>
 
-  <h3>Technologies</h3>
-  <div class="tags"><span class="tag">Unity</span><span class="tag">Blender</span><span class="tag">C#</span><span class="tag">OpenXR</span></div>
+  </div>
 
-  <h3>Captures</h3>
+  <section class="bloc"><h3>Technologies</h3>
+  <div class="tags"><span class="tag">Unity</span><span class="tag">Blender</span><span class="tag">C#</span><span class="tag">OpenXR</span></div></section>
+
+  <section class="bloc"><h3>Captures</h3>
   <div class="slider" data-slider>
       <figure class="slide active"><img src="portfolio/img/vue-dessus.jpg" alt="Vue de dessus de la scène"><figcaption class="cap"><span class="n">01</span><strong>La pièce vue d'en haut</strong><span class="why">Pour lire le level design d'un coup d'œil : la table au centre organise l'espace, la cuisine occupe un côté, les objets guident le regard du joueur.</span></figcaption></figure>
       <figure class="slide"><img src="portfolio/img/cuisine.jpg" alt="La cuisine"><figcaption class="cap"><span class="n">02</span><strong>La cuisine</strong><span class="why">Pour montrer le style low poly et les textures : des objets du quotidien, laissés en place, qui suggèrent une histoire.</span></figcaption></figure>
@@ -623,8 +561,8 @@ a.bcard:hover{background:rgba(255,255,255,.05)}
       <figure class="slide"><img src="portfolio/img/salon.jpg" alt="Le salon"><figcaption class="cap"><span class="n">05</span><strong>Le salon</strong><span class="why">Pour montrer l'ambiance et la composition : chaises, guitare, panier de linge, une scène arrêtée dans un moment de vie.</span></figcaption></figure>
     <div class="slidebar"><button type="button" class="prev" aria-label="Image précédente">&lt;</button><span class="count">01 / 05</span><button type="button" class="next" aria-label="Image suivante">&gt;</button></div>
   </div>
-  <p class="vcap">Clique sur l'image pour faire défiler.</p>
-  <div class="btnrow" style="margin-top:34px"><a class="btn" href="#sightrack-pc">Origine du projet : Sightrack</a></div>
+  <p class="vcap">Clique sur l'image pour faire défiler.</p></section>
+  <div class="btnrow"><a class="btn" href="#sightrack-pc">Origine du projet : Sightrack</a></div>
   <footer class="foot">Mis à jour en novembre 2026 · survole une image pour voir sa couleur d'origine</footer>
  </div>
 </main>
@@ -633,32 +571,34 @@ a.bcard:hover{background:rgba(255,255,255,.05)}
 <main id="memoire" class="view page" hidden>
   <a class="back" href="#">&lt; Retour</a>
 
-  <header class="headline">
-    <p class="kicker">Mémoire de recherche-création · Master 2 · Université Gustave Eiffel</p>
+  <p class="kicker">Mémoire de recherche-création · Master 2 · Université Gustave Eiffel</p>
+  <header class="head">
     <h2 class="mtitle">Le regard comme agent actif dans la transformation d'un environnement interactif</h2>
     <p class="msub">Conception et expérimentation d'un dispositif immersif en réalité virtuelle</p>
   </header>
 
-  <section class="prob">
+  <section class="prob bloc">
     <span class="plabel">Problématique</span>
     <p class="problematique">Comment un dispositif de réalité virtuelle peut-il rendre perceptible le pouvoir transformateur du regard, permettant à l'utilisateur de se reconnaître comme agent actif de son environnement ?</p>
   </section>
 
-  <h3>Résumé</h3>
+  <section class="bloc"><h3>Résumé</h3>
+  <div class="flow">
   <p>Sightrack : Primigenius est un dispositif de réalité virtuelle accompagné d'un mémoire de Master 2 en Arts numériques et cultures visuelles, Université Gustave Eiffel, 2025-2026. Il répond à la problématique formulée ci-dessus, qui engage trois directions complémentaires explorées successivement par les trois parties du mémoire.</p>
-  <p>Je l'ai conduit par l'écriture comme par la conception, de telle sorte que chaque choix de conception y devienne une épreuve.</p>
+  <p>Je l'ai conduit par l'écriture comme par la conception, de telle sorte que chaque choix de conception y devienne une épreuve.</p></div></section>
 
-  <h3>Démarche</h3>
+  <section class="bloc"><h3>Démarche</h3>
+  <div class="flow">
   <p>Ce projet relève de la recherche-création libre : le choix du sujet comme celui du support artistique sont restés entièrement à mon initiative. Je pars d'un constat : nous passons une part croissante de nos journées entourés d'écrans, sans mesurer ce qu'ils font à notre attention et à notre perception. Mon mémoire s'appuie sur les analyses de Jonathan Crary sur la temporalité 24/7 et de Byung-Chul Han sur la nuée numérique, dans la mesure où elles éclairent une saturation du regard qui s'opère sans être perçue.</p>
   <p>Ce travail n'illustre pas une thèse déjà constituée. Je le conçois comme une enquête menée conjointement par l'écriture et la conception, de telle sorte que chaque choix technique éprouve une question théorique. Le passage de l'écran à la réalité virtuelle, où la navigation par l'orientation du corps unifie perception et mouvement, en constitue le moment décisif.</p>
-  <p>Le joueur y incarne ainsi un cafard dans une cuisine humaine, dont le téléphone devient une « Boîte à Cœur Soleil » qui concentre l'ensemble du travail perceptif. L'échelle géante et l'environnement pensé comme récit obligent le regard à redevenir exploratoire, à la manière d'un paléontologue qui reconstruit un être disparu à partir de ses seules traces.</p>
+  <p>Le joueur y incarne ainsi un cafard dans une cuisine humaine, dont le téléphone devient une « Boîte à Cœur Soleil » qui concentre l'ensemble du travail perceptif. L'échelle géante et l'environnement pensé comme récit obligent le regard à redevenir exploratoire, à la manière d'un paléontologue qui reconstruit un être disparu à partir de ses seules traces.</p></div></section>
 
-  <h3>Lire le mémoire</h3>
+  <section class="bloc"><h3>Lire le mémoire</h3>
   <div class="btnrow">
     <a class="btn" href="memoire-m2-lydia-abid.pdf" download>Télécharger le PDF</a>
   </div>
   <p class="vcap en-only">The full dissertation is written in French.</p>
-  <iframe class="pdfframe" src="memoire-m2-lydia-abid.pdf#view=FitH" title="Mémoire de recherche-création (PDF)"></iframe>
+  <iframe class="pdfframe" src="memoire-m2-lydia-abid.pdf#view=FitH" title="Mémoire de recherche-création (PDF)"></iframe></section>
   <footer class="foot">Mis à jour en novembre 2026</footer>
 </main>
 
@@ -666,41 +606,49 @@ a.bcard:hover{background:rgba(255,255,255,.05)}
 <!-- ================= MODÉLISATION UV (en préparation) ================= -->
 <main id="modelisation-uv" class="view page" hidden>
   <a class="back" href="#">&lt; Retour</a>
-  <h2 class="title">Modélisation UV</h2>
-  <p class="meta">Section en préparation</p>
-  <p style="margin-top:34px">Cette section réunira mes travaux de modélisation et de dépliage UV sous Blender.</p>
-  <div class="todo">Contenu à venir.</div>
+  <header class="head">
+    <h2 class="title">Modélisation UV</h2>
+    <div><p class="meta">Section en préparation</p></div>
+  </header>
+  <p class="bloc">Cette section réunira mes travaux de modélisation et de dépliage UV sous Blender.</p>
+  <div class="todo bloc">Contenu à venir.</div>
   <footer class="foot">Mis à jour en novembre 2026</footer>
 </main>
 
 <!-- ================= RIGGING (en préparation) ================= -->
 <main id="rigging" class="view page" hidden>
   <a class="back" href="#">&lt; Retour</a>
-  <h2 class="title">Rigging</h2>
-  <p class="meta">Section en préparation</p>
-  <p style="margin-top:34px">Cette section réunira mes travaux de rigging sous Blender.</p>
-  <div class="todo">Contenu à venir.</div>
+  <header class="head">
+    <h2 class="title">Rigging</h2>
+    <div><p class="meta">Section en préparation</p></div>
+  </header>
+  <p class="bloc">Cette section réunira mes travaux de rigging sous Blender.</p>
+  <div class="todo bloc">Contenu à venir.</div>
   <footer class="foot">Mis à jour en novembre 2026</footer>
 </main>
 
 <!-- ================= PACKS D'ASSETS LOW POLY (en préparation, renvoie vers itch.io) ================= -->
 <main id="assets" class="view page" hidden>
   <a class="back" href="#">&lt; Retour</a>
-  <h2 class="title">Packs d'assets low poly</h2>
-  <p class="meta">En préparation · distribution sur itch.io</p>
-  <p style="margin-top:34px">Je prépare des packs d'assets low poly, pensés pour les développeurs comme pour les utilisateurs : un dépliage UV soigné, une compatibilité avec Unity (normales et orientation des faces correctes dès l'import) et une prise en main facile, dans la mesure où un pack n'a de valeur que s'il se glisse dans un projet sans effort.</p>
+  <header class="head">
+    <h2 class="title">Packs d'assets low poly</h2>
+    <div><p class="meta">En préparation · distribution sur itch.io</p></div>
+  </header>
+  <p class="bloc">Je prépare des packs d'assets low poly, pensés pour les développeurs comme pour les utilisateurs : un dépliage UV soigné, une compatibilité avec Unity (normales et orientation des faces correctes dès l'import) et une prise en main facile, dans la mesure où un pack n'a de valeur que s'il se glisse dans un projet sans effort.</p>
 
-  <h3>Ce que je vise</h3>
+  <div class="duo">
+  <section><h3>Ce que je vise</h3>
   <ul class="plain">
     <li>Un dépliage UV propre et lisible</li>
     <li>Une compatibilité Unity : normales et orientation des faces vérifiées</li>
     <li>Une prise en main simple, pour les utilisateurs comme pour les développeurs</li>
-  </ul>
+  </ul></section>
 
-  <h3>Les packs</h3>
+  <section><h3>Les packs</h3>
   <!-- Quand ton lien itch.io est prêt, remplace la ligne ci-dessous par :
        <a class="btn" href="https://TON-COMPTE.itch.io" target="_blank" rel="noopener">Voir mes packs sur itch.io</a> -->
-  <div class="btnrow"><span class="btn btn-off">Bientôt disponibles sur itch.io</span></div>
+  <div class="btnrow"><span class="btn btn-off">Bientôt disponibles sur itch.io</span></div></section>
+  </div>
   <footer class="foot">Mis à jour en novembre 2026</footer>
 </main>
 
