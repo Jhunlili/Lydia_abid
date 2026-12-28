@@ -1,0 +1,1285 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lydia Abid</title>
+<meta name="description" content="Lydia Abid – game designer / level designer junior (XR). Projets : Sightrack, Sightrack : Primigenius.">
+
+<!-- Titres : Dela Gothic One (Google Fonts).
+     Texte : Acumin Variable Concept si elle est chargée (Adobe Fonts), sinon Roboto en secours.
+     Pour activer Acumin Variable Concept : colle ici le <link> de ton projet Adobe Fonts. -->
+<!-- <link rel="stylesheet" href="https://use.typekit.net/XXXXXXX.css"> -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Roboto:ital,wght@0,300;0,400;0,600;1,300&display=swap" rel="stylesheet">
+
+<style>
+/* =====================================================================
+   POLICES ET TAILLES : tout se règle ici
+   --titre : H1, H2, H3 (Dela Gothic One, graisse 400 uniquement)
+   --texte : tout le reste (Acumin Variable Concept, Roboto en secours)
+   ===================================================================== */
+:root{
+  --titre:"Dela Gothic One",Impact,sans-serif;
+  --texte:"Acumin Variable Concept","acumin-variable","Roboto",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --h1:128px; --h2:88px; --h3:40px; --intro:30px; --corps:24px; --bouton:20px; --legende:19px;
+  --apres-h1:32px; --apres-titre:24px;
+  --pad:clamp(20px,3.4vw,72px);   /* marge des bords de l'écran */
+  --gap:clamp(28px,4vw,84px);     /* espace entre les deux moitiés */
+  --max:1760px;                   /* largeur maximale des pages */
+  --line:#2a2a2a;
+  --accent:#fff;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{position:relative;line-height:1.5;background:#000;color:#fff;min-height:100vh;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+/* Largeur maximale commune : au zoom arrière, texte et images gardent leurs proportions */
+.view{padding:var(--pad) calc(max(0px,(100% - var(--max))/2) + var(--pad));width:100%;overflow:clip}
+
+/* ---------- TEXTE : justifié, interligne 1,5 ---------- */
+p{margin-bottom:24px}
+p:last-child{margin-bottom:0}
+p,.tl .s,.why,.bdesc{text-align:justify;text-justify:inter-word;line-height:1.5;hyphens:auto;-webkit-hyphens:auto}
+.meta,.vcap,.kicker,.msub{text-align:left;hyphens:manual;-webkit-hyphens:manual}
+
+/* ---------- CLIQUABLE : précédé de « > » ---------- */
+a.btn::before,.lnk::before,a.bcard strong::before{content:"> "}
+
+/* ---------- GRILLE : deux moitiés égales sur ordinateur ---------- */
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:var(--gap);row-gap:clamp(36px,3.6vw,64px);margin-top:clamp(36px,3.6vw,64px)}
+.flow{columns:2;column-gap:var(--gap)}
+.flow p{orphans:3;widows:3}
+.bloc{margin-top:clamp(36px,3.6vw,64px)}
+
+/* ---------- ACCUEIL (mise en page d'origine) ---------- */
+#home{--pad:clamp(20px,3vw,40px);padding:var(--pad);display:flex;flex-direction:column;min-height:100vh;min-height:100svh;line-height:1.6}
+.menu{margin-top:clamp(40px,8vw,90px)}
+.menu a{display:grid;grid-template-columns:clamp(40px,5vw,70px) 1fr;line-height:1.35}
+.menu a:hover,.menu a:focus-visible{color:#ff2d2d}
+.menu hr{border:0;border-top:1px solid #333;margin:clamp(22px,3vw,36px) calc(-1*var(--pad)) clamp(14px,2vw,22px)}
+.menu .label{letter-spacing:.14em;text-transform:uppercase;color:#8a8a8a;margin-bottom:6px;padding-left:clamp(40px,5vw,70px)}
+.menu .sub{letter-spacing:.06em;color:#9a9a9a;padding-left:clamp(40px,5vw,70px);margin:4px 0 2px}
+.menu a + .sub{margin-top:clamp(18px,2vw,28px)}
+/* survol : le titre se réécrit lettre par lettre, avec un curseur qui clignote */
+.menu a span:last-child{position:relative;justify-self:start}
+.menu a.tape span:last-child{-webkit-text-fill-color:transparent}
+.menu a.tape span:last-child::before{content:attr(data-tape);content:attr(data-tape) / "";position:absolute;left:0;top:0;white-space:pre;-webkit-text-fill-color:currentColor;border-right:.045em solid transparent}
+.menu a.tape span:last-child::after{content:"";position:absolute;left:calc(var(--curseur,0px) + .035em);top:.2em;width:.045em;height:1em;background:currentColor;animation:curseur .9s step-end infinite}
+@keyframes curseur{0%{opacity:1}50%{opacity:0}}
+.homecontact{margin-top:auto;padding-top:60px;display:flex;flex-wrap:wrap;gap:6px 26px;color:#8a8a8a}
+.homecontact a{border-bottom:1px solid #333;padding-bottom:1px}
+.homecontact a:hover{color:#ff2d2d;border-bottom-color:#ff2d2d}
+
+/* ---------- SÉLECTEUR DE LANGUE ---------- */
+.langsw{position:absolute;top:var(--pad);right:calc(max(0px,(100% - var(--max))/2) + var(--pad));z-index:60;display:flex;align-items:center;gap:4px;color:#9a9a9a;border:1px solid currentColor;padding:4px 10px}
+.langsw button{color:inherit;background:none;border:0;border-bottom:1px solid transparent;padding:4px 6px;cursor:pointer}
+.langsw button:hover{color:#fff}
+.langsw button[aria-pressed="true"]{color:#fff;border-bottom-color:currentColor}
+html[lang="fr"] .en-only{display:none}
+
+body[data-view="home"] .langsw{right:var(--pad)}
+
+/* ---------- EN-TÊTE DES PAGES ---------- */
+.back{display:inline-block;color:#aaa;margin-bottom:clamp(30px,3.4vw,60px);padding:6px 0}
+.back:hover{color:var(--accent)}
+.head{display:grid;grid-template-columns:minmax(0,1fr);column-gap:var(--gap);row-gap:var(--apres-titre);align-items:end;padding-bottom:clamp(22px,2.2vw,38px);border-bottom:1px solid var(--line)}
+.meta{opacity:.8}
+.head .meta{margin:0}
+.kicker{color:var(--accent);margin-bottom:18px}
+.msub{opacity:.8}
+/* Pages Sightrack : sous-titre en italique sous le titre */
+#sightrack .meta,#sightrack-pc .meta,#primigenius .meta{font-style:italic;max-width:none}
+.plogo{margin-bottom:18px}
+.plogo svg{width:74px;height:auto;display:block}
+.plogo .lb{fill:#f0a030}
+.plogo .le{fill:#0b0603;stroke:#f0a030;stroke-width:25.46px;stroke-miterlimit:10}
+
+h3,.plabel{display:block;text-transform:uppercase;color:var(--accent)}
+footer.foot{margin-top:70px;opacity:.6}
+
+/* ---------- LISTES, ÉTIQUETTES, BOUTONS ---------- */
+ul.plain{list-style:none}
+ul.plain li{padding:5px 0 5px 1.4em;position:relative}
+ul.plain li::before{content:">";position:absolute;left:0;opacity:.6}
+.tags{display:flex;flex-wrap:wrap;gap:10px}
+.tag{display:inline-block;border:1px solid var(--tagline,currentColor);color:var(--tagtext,inherit);padding:8px 18px;line-height:1.3}
+.vtag{margin-top:12px}
+.vtag .tag{letter-spacing:.1em;text-transform:uppercase;padding:6px 14px}
+.mtag{display:inline-block;margin-left:12px;border:1px solid currentColor;padding:2px 10px;letter-spacing:.12em;line-height:1.5;vertical-align:middle}
+.btnrow{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.btn{display:inline-block;max-width:100%;border:1px solid var(--tagline,#fff);color:var(--tagtext,inherit);padding:12px 22px;line-height:1.5;overflow-wrap:anywhere}
+.btn:hover{background:var(--hover,var(--accent));border-color:var(--hover,var(--accent));color:#000}
+.btn-off{border-style:dashed;opacity:.6;cursor:default}
+.btn-off:hover{background:none;border-color:#fff;color:inherit}
+.lnk{border-bottom:1px solid currentColor}
+.lnk:hover{color:var(--accent)}
+.todo{border:1px dashed #555;padding:28px;opacity:.8}
+
+/* ---------- VIDÉOS ET IMAGES : même largeur que la colonne de texte ---------- */
+.video{position:relative;aspect-ratio:16/9;background:#000;border:1px solid var(--line)}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vcap{margin-top:10px;opacity:.75}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.gallery img{width:100%;display:block;aspect-ratio:16/9;object-fit:cover;cursor:zoom-in}
+
+/* ---------- PUZZLE (pages Sightrack et Primigenius) ----------
+   Les pièces remplissent la grille sans vide. Le script « PUZZLE » dessine les
+   emboîtements ; --dent règle leur taille, --trait leur épaisseur. */
+.puzzle{isolation:isolate;--u:1px;--trait:4px;--dent:54px;--px:66px;--py:72px;position:relative;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));margin-top:clamp(36px,3.6vw,64px)}
+.piece{position:relative;min-width:0;padding:var(--py) var(--px)}
+.puzzle:not(.pret) .piece{outline:1px solid var(--accent)}
+/* une pièce = une surface et une arête biseautée ; ses côtés (l'épaisseur) sont calculés
+   en vraie 3D dans la toile .cotes, et son ombre se pose sur le plateau */
+.calque{position:absolute;left:calc(var(--dent)*-1);top:calc(var(--dent)*-1);overflow:visible;pointer-events:none}
+.haut{stop-color:var(--p-haut,#1c1c1c)}
+.bas{stop-color:var(--p-bas,#0d0d0d)}
+.trace{z-index:2}
+.trace g path{fill:none;stroke-width:calc(var(--trait)*2);stroke-linecap:round;stroke-linejoin:round}
+/* plateau : très sombre, juste assez lisible pour deviner la place de chaque pièce */
+.creux{position:absolute;left:0;top:0;width:100%;height:100%;z-index:-1;overflow:visible;pointer-events:none}
+.creux .cadre path{fill:none;stroke:var(--plateau);stroke-width:calc(var(--u)*20);stroke-linejoin:round}
+.creux .trous path{fill:#000;stroke:color-mix(in srgb,var(--accent) 13%,#000);stroke-width:calc(var(--u)*2)}
+.ombre{z-index:3;opacity:0}
+.ombre.haut-vol{will-change:transform,opacity}
+.ombre path{fill:#000;filter:blur(calc(var(--u)*18))}
+.cotes{position:absolute;z-index:4;pointer-events:none;display:none}
+.vol{z-index:5;will-change:transform,filter}
+#sightrack-pc{--p-haut:#10264f;--p-bas:#07142d;--plateau:#020610;--cote-clair:#3f7fe0;--cote-sombre:#061331}
+#primigenius{--p-haut:#2a180a;--p-bas:#150c05;--plateau:#040201;--cote-clair:#c9822a;--cote-sombre:#1f0f03}
+.piece>:not(.calque):not(.simg){position:relative}
+.piece p:last-of-type{margin-bottom:0}
+.p-video{padding:3px 3px 0}
+.p-video .fond path{fill:#000}
+/* pièce seule : le lien vers l'autre déclinaison */
+.p-suite{display:flex;align-items:center;justify-content:center}
+.puzzle .p-suite:nth-child(n){grid-column:4/span 6}
+.p-video .video{border:0;border-radius:16px 16px 0 0;overflow:hidden}
+.p-video .vcap{padding:0 28px 14px}
+.p-image{padding:0}
+.p-image::before{content:"";display:block;padding-top:62.5%}
+.simg{display:none;position:absolute;left:calc(var(--dent)*-1);top:calc(var(--dent)*-1);width:calc(100% + var(--dent)*2);height:calc(100% + var(--dent)*2);object-fit:cover;cursor:pointer;-webkit-user-select:none;user-select:none;animation:slidein .35s ease}
+.simg.active{display:block}
+@keyframes slidein{from{opacity:0}to{opacity:1}}
+.p-legende{display:flex;flex-direction:column}
+.caps{display:grid;flex:1}
+.cap{grid-area:1/1;visibility:hidden}
+.cap.active{visibility:visible}
+.cap .n{display:block;color:var(--accent);margin-bottom:4px}
+.cap strong{display:block;line-height:1.3;margin-bottom:8px}
+.cap .why{display:block}
+.slidebar{display:flex;justify-content:space-between;align-items:center;margin-top:20px;padding-top:14px;border-top:1px solid var(--line)}
+.slidebar button{color:var(--tagtext,inherit);background:none;border:1px solid var(--tagline,currentColor);padding:8px 20px;cursor:pointer}
+.slidebar .count{opacity:.8}
+
+@media(max-width:1320px){.puzzle{--dent:42px;--px:52px;--py:60px}}
+
+/* découpe des pièces, sur 12 colonnes */
+#sightrack-pc .piece:nth-child(-n+4){grid-column:span 6}
+#sightrack-pc .piece:nth-child(5){grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:16px 40px}
+#sightrack-pc .piece:nth-child(5) h3{margin:0}
+#primigenius .piece:nth-child(1){grid-column:1/span 6}
+#primigenius .piece:nth-child(2){grid-column:7/span 6;grid-row:1/span 2}
+#primigenius .piece:nth-child(3){grid-column:1/span 6}
+#primigenius .piece:nth-child(n+4):not(.p-suite),.puzzle .p-image,.puzzle .p-legende{grid-column:span 6}
+/* écrans larges : découpe décalée */
+@media(min-width:1540px){
+  #primigenius .piece:nth-child(4),#primigenius .piece:nth-child(7),#primigenius .p-legende:nth-child(n),#sightrack-pc .p-legende:nth-child(n){grid-column:span 5}
+  #primigenius .piece:nth-child(5),#primigenius .piece:nth-child(6),#primigenius .p-image:nth-child(n),#sightrack-pc .p-image:nth-child(n){grid-column:span 7}
+}
+
+/* ---------- À PROPOS ---------- */
+.contactbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:22px 0}
+.contactbar .loc{display:inline-flex;align-items:center;gap:7px;opacity:.85;padding:0 10px}
+.contactbar .flag{border-radius:2px;margin-left:2px;box-shadow:0 0 0 1px rgba(255,255,255,.28)}
+.about{columns:2;column-gap:var(--gap)}
+.aboutrow{break-inside:avoid;border-top:1px solid var(--line);padding:26px 0 32px}
+
+/* ---------- CV ---------- */
+.skills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.skill{border:1px solid #fff;padding:24px;display:flex;flex-direction:column;gap:6px}
+.skill strong{line-height:1.2}
+.skill span{opacity:.85}
+.cvgrid{grid-template-rows:auto auto 1fr}
+.cvgrid .exp{grid-column:2;grid-row:1/span 3}
+.tl{list-style:none}
+.tl li{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;padding:18px 0;border-top:1px solid var(--line)}
+.tl li:last-child{border-bottom:1px solid var(--line)}
+.tl .d{opacity:.7;line-height:1.7}
+.tl b{display:block}
+.tl .s{display:block}
+
+/* ---------- SIGHTRACK : branchements ---------- */
+/* une barre verticale, un trait plein qui la traverse, puis des pointillés jusqu'à la carte
+   --e : épaisseur du trait, tout le reste est proportionnel ; --w : largeur du tracé */
+.branch{--e:3px;--w:clamp(60px,9.8vw,141px);list-style:none;position:relative}
+.branch::before{content:"";position:absolute;left:calc(var(--e)*5);top:0;bottom:0;width:var(--e);background:#fff}
+.branch li{position:relative;padding-left:var(--w);margin-bottom:34px;--c:#777}
+.branch li:last-child{margin-bottom:0}
+.branch li::before,.branch li::after{content:"";position:absolute;top:24px;height:var(--e)}
+.branch li::before{left:0;width:calc(var(--e)*13);background:#fff}
+.branch li::after{left:calc(var(--e)*13);width:calc(var(--w) - var(--e)*13);background:repeating-linear-gradient(90deg,transparent 0 calc(var(--e)*4),#fff calc(var(--e)*4) calc(var(--e)*8))}
+.branch .b-pc{--c:#4d93ff}
+.branch .b-vr{--c:#f0a030}
+.bcard{position:relative;background:#000;border:1px solid var(--c);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);grid-template-rows:auto auto 1fr auto}
+.bimg{grid-column:1;grid-row:1/-1;display:block;width:100%;height:100%;aspect-ratio:16/9;object-fit:cover;transition:filter .35s ease}
+.bcard>span,.bcard>strong{margin:0 clamp(20px,2.4vw,44px)}
+a.bcard>span,a.bcard>strong{grid-column:2}
+@media (hover:hover){a.bcard .bimg{filter:grayscale(1) brightness(.72)}a.bcard:hover .bimg{filter:none}}
+a.bcard:hover{background:#0d0d0d}
+.bcard>.bmeta{letter-spacing:.08em;text-transform:uppercase;opacity:.85;margin-top:clamp(20px,2.2vw,40px);margin-bottom:8px}
+.bmeta .mtag{border-color:var(--c);color:var(--c)}
+.bcard strong{line-height:1.25;}
+.bcard>.bdesc{margin-top:14px}
+.bcard>.bgo{text-align:right;margin-top:14px;margin-bottom:22px;color:var(--c)}
+.b-soon .bcard{display:block;border-style:dashed;padding:28px 0}
+.b-soon .bcard strong,.b-soon .bcard span{display:block}
+
+/* ---------- GRAPHISME ---------- */
+#graphisme{--accent:#ff2d2d}
+/* sommaire : même tracé que les déclinaisons, avec de gros titres */
+.sommaire{--t:clamp(28px,4vw,58px);--p:clamp(16px,1.8vw,28px)}
+.sommaire li{margin-bottom:clamp(12px,1.4vw,22px)}
+.sommaire li::before,.sommaire li::after{top:calc(var(--p) + var(--t)*.6)}
+.sommaire a{display:block;border:1px solid #777;padding:var(--p) clamp(18px,2.4vw,44px);font-size:var(--t);font-weight:600;line-height:1.2;transition:color .15s,border-color .15s}
+.sommaire a:hover,.sommaire a:focus-visible{color:var(--accent);border-color:var(--accent)}
+.demarche{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3.4vw,64px);align-items:start;margin-bottom:clamp(28px,3.4vw,64px)}
+.demarche h4{font-size:calc(var(--corps) + 2px);font-weight:600;margin-bottom:8px}
+.demarche .fiche{margin-bottom:0}
+.mvideos{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:clamp(24px,2.6vw,44px)}
+.mvideo figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 20px;margin-top:12px}
+.mvideo strong{font-weight:600}
+.mvideo span{color:#a0a0a0;font-size:var(--legende)}
+.mvideo.vertical{grid-column:2;grid-row:1/span 2}
+.mvideo.vertical .video{aspect-ratio:9/16}
+.gsec{scroll-margin-top:24px;margin-top:clamp(48px,5vw,88px)}
+.gproj{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,3.4vw,64px);align-items:start}
+.gproj.portrait{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}
+.gproj + .gproj,.paire + .gproj{margin-top:clamp(48px,5vw,88px)}
+.gtexte h4{font-size:var(--h3);font-weight:600;line-height:1.2;margin-bottom:20px}
+.gtexte h5{font-size:calc(var(--corps) + 2px);font-weight:600;line-height:1.3;margin:28px 0 8px}
+.fiche{display:grid;grid-template-columns:auto 1fr;gap:8px 24px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:18px 0;margin-bottom:24px}
+.fiche dt{color:#a0a0a0}
+.visuel{position:relative}
+.visuel img,.visuel video{display:block;width:100%;height:auto;background:#0d0d0d}
+.visuel img{cursor:zoom-in;aspect-ratio:auto 4/3}
+.visuel video{aspect-ratio:auto 16/9}
+.visuel .attente{display:none}
+.visuel.vide{display:flex;align-items:center;justify-content:center;aspect-ratio:4/3;border:1px dashed #555;color:#a0a0a0;text-align:center;padding:12px}
+.visuel.vide img,.visuel.vide video{display:none}
+.visuel.vide .attente{display:block;font-size:var(--legende)}
+.visuel.large.vide{aspect-ratio:16/9}
+.visuels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,1.4vw,24px)}
+.visuels figcaption{font-size:var(--legende);color:#a0a0a0;margin-top:10px}
+.demarche.trois{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:clamp(32px,3.8vw,72px)}
+.demarche.trois p{text-align:left}
+.paire{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,2.6vw,44px)}
+.visuel figcaption{margin-top:14px}
+.visuel figcaption strong{display:block;font-weight:600}
+.visuel.vide figcaption{display:none}
+
+/* ---------- MÉMOIRE ---------- */
+.problematique{line-height:1.5}
+.memgrid{grid-template-rows:auto 1fr}
+.memgrid .dem{grid-column:2;grid-row:1/span 2}
+.pdfframe{display:block;width:100%;height:1400px;border:1px solid #333;margin-top:24px;background:#111}
+
+/* ---------- COULEURS PAR SECTION ---------- */
+#apropos{--accent:#4d93ff;--tagline:#4d93ff}
+#cv{--accent:#a77bff}
+#sightrack{--accent:#fff}
+#sightrack-pc,#sightrack-test{--accent:#4d93ff;--tagline:#4d93ff;--tagtext:#cfe0ff;--line:#17325e;color:#dce9ff}
+#sightrack-pc .back:not(:hover),#sightrack-test .back:not(:hover){color:#7d93b8}
+body[data-view="sightrack-pc"],body[data-view="sightrack-test"]{background:#030b1c}
+#primigenius{--accent:#f0a030;--line:#3a2410;color:#f6e3c8}
+#primigenius .btn{--tagline:#f0a030}
+#primigenius .back:not(:hover){color:#b08a5a}
+body[data-view="primigenius"]{background:#0b0603}
+#primigenius .simg{filter:sepia(1) saturate(2.4) hue-rotate(-12deg) brightness(.82) contrast(1.1);transition:filter .4s}
+#primigenius .simg:hover{filter:none}
+#memoire{--accent:#3ecf8e}
+#modelisation-uv,#rigging,#assets{--accent:#ff6b57}
+.btn:hover{color:#000}
+
+/* Lightbox */
+#lb{position:fixed;inset:0;background:rgba(0,0,0,.94);display:none;align-items:center;justify-content:center;z-index:70;padding:16px;cursor:zoom-out}
+#lb img{max-width:100%;max-height:100%}
+
+/* ---------- TYPOGRAPHIE ---------- */
+body{font-family:var(--texte);font-size:var(--corps);font-weight:400}
+h1,h2,h3,.plabel{font-family:var(--titre);font-weight:400;font-style:normal;font-synthesis:none;hyphens:none;-webkit-hyphens:none;overflow-wrap:normal;word-break:normal}
+h1.name{font-size:var(--h1);line-height:1.05;letter-spacing:-.02em}
+h1 + p{margin-top:var(--apres-h1)}
+h2.title,.mtitle{font-size:var(--h2);line-height:1.1;letter-spacing:-.01em}
+h3,.plabel{font-size:var(--h3);line-height:1.2;margin-bottom:var(--apres-titre)}
+/* Introductions */
+.meta,.msub,.problematique{font-size:var(--intro);font-weight:300;line-height:1.5}
+/* Un paragraphe ne dépasse pas 800 px (la section, elle, garde toute sa largeur) */
+p,ul.plain li,.tl .s,.why,.bdesc{max-width:800px}
+/* Boutons et navigation */
+.btn,.back,.bgo,.langsw,.langsw button,.slidebar button{font-family:var(--texte);font-size:var(--bouton);font-weight:600}
+/* Accueil : les liens « > » gardent leur grande taille, en Acumin */
+.menu a{font-size:clamp(30px,5vw,68px);font-weight:300}
+/* Légendes et petites mentions */
+.vcap,.cap .n,.slidebar .count,.vtag .tag,.mtag,.bmeta,.tl .d,.menu .label,.menu .sub,.homecontact,footer.foot{font-size:var(--legende);font-weight:400;line-height:1.5}
+/* Petits intitulés (ne sont pas des H1, H2 ou H3) */
+.cap strong,.skill strong,.tl b,.lnk{font-size:calc(var(--corps) + 2px);font-weight:600}
+.bcard strong{font-size:var(--h3);font-weight:600}
+
+/* Tablette, puis mobile */
+@media(max-width:1320px){:root{--h1:min(96px,11.8vw);--h2:64px;--h3:34px;--intro:27px;--corps:22px;--bouton:19px;--legende:18px}}
+@media(max-width:720px){
+  :root{--h1:48px;--h2:min(40px,9.6vw);--h3:clamp(22px,6.7vw,26px);--intro:23px;--corps:20px;--bouton:18px;--legende:17px;--apres-h1:24px;--apres-titre:16px}
+}
+/* Très petits écrans : le nom passe sur deux lignes au lieu de toucher FR / EN */
+@media(max-width:480px){h1.name{max-width:calc(100% - 120px)}}
+
+/* ---------- TABLETTE ET TÉLÉPHONE : une seule colonne ---------- */
+@media(max-width:1100px){
+  .duo,.head,.gproj,.gproj.portrait,.demarche{grid-template-columns:minmax(0,1fr)}
+  .demarche.trois{grid-template-columns:minmax(0,1fr)}
+  .flow,.about{columns:1}
+  .cvgrid{grid-template-rows:none}
+  .cvgrid .exp,.memgrid .dem{grid-column:1;grid-row:auto}
+  .memgrid{grid-template-rows:none}
+  .skills{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .bcard{display:block}
+  .bimg{height:auto;margin-bottom:0}
+  .bcard>span,.bcard>strong{display:block}
+  .pdfframe{height:1000px}
+}
+@media(min-width:721px) and (max-width:1100px){
+  #primigenius .puzzle .piece:nth-child(n),#sightrack-pc .puzzle .piece:nth-child(n){grid-column:1/-1;grid-row:auto}
+}
+@media(max-width:720px){
+  .branch{--e:2px;--w:58px}
+  .pdfframe{display:none}
+}
+@media(max-width:720px){
+  .paire{grid-template-columns:minmax(0,1fr)}
+  .mvideos{grid-template-columns:minmax(0,1fr)}
+  .mvideo.vertical{grid-column:1;grid-row:auto;max-width:340px}
+}
+@media(max-width:480px){.skills{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.simg{animation:none}}
+
+/* ---------- PUZZLE SUR TÉLÉPHONE ----------
+   Le puzzle entier est montré en miniature, dessiné comme sur ordinateur sur une base de
+   1060 unités (--u = une unité). On zoome dedans avec les doigts : tout reste net. */
+@media(max-width:720px){
+  .puzzle{--u:calc((100vw - var(--pad)*2)/1060);--trait:calc(var(--u)*4.5);--dent:calc(var(--u)*42);--px:calc(var(--u)*46);--py:calc(var(--u)*54);
+    --h3:calc(var(--u)*36.5);--corps:calc(var(--u)*26);--bouton:calc(var(--u)*24);--legende:calc(var(--u)*21);--apres-titre:calc(var(--u)*18);
+    font-size:var(--corps);margin-top:24px}
+  .puzzle p{margin-bottom:calc(var(--u)*18)}
+  .puzzle ul.plain li{padding-top:calc(var(--u)*4);padding-bottom:calc(var(--u)*4)}
+  .puzzle .tags{gap:calc(var(--u)*10)}
+  .puzzle .tag{padding:calc(var(--u)*8) calc(var(--u)*18);border-width:.5px}
+  .puzzle .btn{padding:calc(var(--u)*16) calc(var(--u)*26);border-width:.5px;overflow-wrap:normal}
+  .puzzle .btn::after{content:"";position:absolute;inset:calc(var(--u)*-50)}
+  .puzzle .p-video{padding:calc(var(--u)*4) calc(var(--u)*4) 0}
+  .puzzle .p-video .video{border-radius:calc(var(--u)*16) calc(var(--u)*16) 0 0}
+  .puzzle .vcap{margin-top:calc(var(--u)*10)}
+  .puzzle .p-video .vcap{padding:0 calc(var(--u)*28) calc(var(--u)*14)}
+  .puzzle .cap .n{margin-bottom:calc(var(--u)*4)}
+  .puzzle .cap strong,.puzzle .cap .why{font-size:var(--corps);margin-bottom:calc(var(--u)*6)}
+  .puzzle .slidebar{margin-top:calc(var(--u)*18);padding-top:calc(var(--u)*14);border-top-width:.5px}
+  .puzzle .slidebar button{position:relative;padding:calc(var(--u)*8) calc(var(--u)*26);border-width:.5px}
+  .puzzle .slidebar button::after{content:"";position:absolute;inset:-10px}
+  #sightrack-pc .puzzle .piece:nth-child(5){gap:calc(var(--u)*16) calc(var(--u)*40)}
+  .puzzle .p-suite:nth-child(n){grid-column:3/span 8}
+  /* Primigenius : Concept à droite sur la hauteur de vidéo + rôle + mécaniques, puis Environnement à côté d'Ambiance + Technologies */
+  #primigenius .puzzle{grid-template-rows:auto auto auto auto 1fr;--corps:calc(var(--u)*25)}
+  #primigenius .puzzle .piece:nth-child(1){grid-column:1/span 6;grid-row:1}
+  #primigenius .puzzle .piece:nth-child(2){grid-column:7/span 6;grid-row:1/span 3}
+  #primigenius .puzzle .piece:nth-child(3){grid-column:1/span 6;grid-row:2}
+  #primigenius .puzzle .piece:nth-child(4){grid-column:1/span 6;grid-row:3}
+  #primigenius .puzzle .piece:nth-child(5){grid-column:1/span 6;grid-row:4/span 2}
+  #primigenius .puzzle .piece:nth-child(6){grid-column:7/span 6;grid-row:4}
+  #primigenius .puzzle .piece:nth-child(7){grid-column:7/span 6;grid-row:5}
+}
+</style>
+</head>
+<body data-view="home">
+
+<div class="langsw" role="group" aria-label="Langue"><button type="button" data-l="fr" aria-pressed="true">FR</button><span aria-hidden="true">/</span><button type="button" data-l="en" aria-pressed="false">EN</button></div>
+
+<!-- ================= INTRO ================= -->
+<main id="home" class="view">
+  <h1 class="name">Lydia Abid</h1>
+  <nav class="menu" aria-label="Menu">
+    <hr>
+    <div class="label">Qui suis-je ?</div>
+    <a href="#apropos"><span class="arrow">&gt;</span><span>À propos de moi</span></a>
+    <a href="#cv"><span class="arrow">&gt;</span><span>Curriculum Vitae</span></a>
+    <hr>
+    <div class="label">Projets</div>
+    <div class="sub">Game design &amp; level design</div>
+    <a href="#sightrack"><span class="arrow">&gt;</span><span>Sightrack</span></a>
+    <div class="sub">Identité visuelle &amp; motion design</div>
+    <a href="#graphisme"><span class="arrow">&gt;</span><span>Graphisme</span></a>
+    <hr>
+    <div class="label">Recherche</div>
+    <a href="#memoire"><span class="arrow">&gt;</span><span>Mémoire de recherche</span></a>
+  </nav>
+  <div class="homecontact">
+    <a href="mailto:lydia.abid@hotmail.com">lydia.abid@hotmail.com</a>
+    <a href="https://www.linkedin.com/in/lydiaabid1/" target="_blank" rel="noopener">LinkedIn</a>
+    <!-- itch.io : quand ton lien est prêt, enlève les signes de commentaire autour de la ligne ci-dessous et remplace TON-COMPTE
+    <a href="https://TON-COMPTE.itch.io" target="_blank" rel="noopener">itch.io</a>
+    -->
+  </div>
+</main>
+
+<!-- ================= A PROPOS DE MOI ================= -->
+<main id="apropos" class="view page" hidden>
+  <a class="back" href="#">&lt; Retour</a>
+  <header class="head">
+    <h2 class="title">À propos de moi</h2>
+    <div><p class="meta">Lydia Abid · 25 ans</p></div>
+  </header>
+
+  <div class="contactbar">
+    <a class="btn" href="mailto:lydia.abid@hotmail.com">lydia.abid@hotmail.com</a>
+    <a class="btn" href="https://www.linkedin.com/in/lydiaabid1/" target="_blank" rel="noopener">LinkedIn</a>
+    <span class="loc"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Paris, France<svg class="flag" viewBox="0 0 3 2" width="24" height="16" aria-hidden="true"><rect width="1" height="2" fill="#0055a4"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#ef4135"/></svg></span>
+  </div>
+
+  <div class="about">
+  <div class="aboutrow">
+    <h3>Profil</h3>
+    <div>
+      <p>Diplômée d'un Master Arts numériques et cultures visuelles, je conçois des mécaniques d'interaction et des environnements 3D interactifs, dans la mesure où c'est par le jeu que la perception et l'action peuvent être pensées ensemble. J'ai créé Sightrack : Primigenius, un jeu 3D en réalité virtuelle piloté par l'orientation de la tête, et travaillé comme QA tester sur Colorless, disponible sur Steam. Je cherche un premier poste de game designer ou de concepteur XR, au sein d'une équipe d'artistes et de développeurs, de telle sorte que la conception se construise à plusieurs.</p>
+    </div>
+  </div>
+
+  <div class="aboutrow">
+    <h3>Parcours</h3>
+    <div>
+      <p>J'ai commencé par une licence d'Arts plastiques. J'ai toujours été passionnée par le numérique et par la conception d'environnements, mais je ne me pensais pas capable d'en faire, de telle sorte que j'ai d'abord expérimenté et que, même dans l'échec, j'ai appris à devenir plus efficace dans une multitude de domaines : du graphisme au numérique, de la captation vidéo à la gestion des lumières. J'ai aujourd'hui conscience des limites comme des possibilités auxquelles font réellement face un développeur, un monteur vidéo ou un concepteur d'environnements, dans la mesure où je les ai éprouvées moi-même. C'est durant ces années que j'ai expérimenté la modélisation et le dépliage UV, avant de me spécialiser en Master dans la création d'environnements et le level design, dont Sightrack : Primigenius est, à ce jour, la déclinaison la plus aboutie.</p>
+    </div>
+  </div>
+
+  <div class="aboutrow">
+    <h3>Travail d'équipe</h3>
+    <div>
+      <p>Le travail d'équipe n'est pas pour moi une contrainte mais une condition : au fil de mes projets, j'ai collaboré avec des artistes comme avec des développeurs, autour d'un même objectif, de telle sorte que chaque idée trouve dans les compétences des autres le moyen de prendre forme. J'aime pousser les idées de chacun, les confronter puis les voir devenir quelque chose de jouable, et je le fais volontiers dans la bonne humeur. Je tiens à l'organisation et à la ponctualité comme à un point d'honneur, dans la mesure où le travail de chacun dépend de la fiabilité des autres.</p>
+    </div>
+  </div>
+
+  <div class="aboutrow">
+    <h3>Qualités</h3>
+    <div>
+      <div class="tags"><span class="tag">Organisée</span><span class="tag">Ponctuelle</span><span class="tag">Adaptable</span><span class="tag">Curieuse</span><span class="tag">Déterminée</span><span class="tag">Patiente</span></div>
+    </div>
+  </div>
+
+  <div class="aboutrow">
+    <h3>Méthode</h3>
+    <div>
+      <p>J'aime relier la théorie à la pratique : chaque choix de conception, jusqu'à une couleur, doit pouvoir être justifié, de telle sorte que le dispositif éprouve les idées qu'il met en jeu plutôt que de les illustrer.</p>
+    </div>
+  </div>
+
+  <div class="aboutrow">
+    <h3>Mon rapport à l'IA</h3>
+    <div>
+      <p>Mon positionnement est clair : on ne peut pas tout déléguer à l'IA. Elle est notre support, et nous sommes aussi le sien, dans un système d'épaulement mutuel, de telle sorte que nous avons tout à gagner à l'utiliser. Je lis, comprends et corrige ce qu'elle produit, dans la mesure où c'est de cette vigilance que dépend la qualité du résultat.</p>
+    </div>
+  </div>
+
+  <div class="aboutrow">
+    <h3>Ce qui me motive</h3>
+    <div>
+      <p>Ce qui me porte tient en peu de choses : apprendre, découvrir, expérimenter. Face à un nouveau logiciel, un nouveau support ou une nouvelle technologie, je ne cherche pas à les maîtriser avant de m'y confronter mais à les éprouver, dans la mesure où c'est en les manipulant qu'on en comprend les possibilités. Attirée par l'innovation et le prototypage, là où tout reste à inventer, je mène chaque projet jusqu'à ses limites, parce que c'est là qu'une idée révèle ce qu'elle vaut.</p>
+    </div>
+  </div>
+  </div>
+
+  <footer class="foot">Mis à jour en novembre 2026</footer>
+</main>
+
+<main id="cv" class="view page" hidden>
+  <a class="back" href="#">&lt; Retour</a>
+  <header class="head">
+    <h2 class="title">Curriculum Vitae</h2>
+    <div><p class="meta">Lydia Abid · Game designer / concepteur XR junior</p></div>
+  </header>
+
+  <div class="btnrow">
+    <a class="btn" href="cv-lydia-abid.pdf" data-href-en="cv-lydia-abid-en.pdf" download>Télécharger le curriculum vitae (PDF)</a>
+  </div>
+
+  <section class="bloc"><h3>Compétences</h3>
+  <div class="skills">
+    <div class="skill"><strong>Unity</strong><span>VR (OpenXR) et PC · interactions joueur (raycast, tags) · navigation par l'orientation de la tête · gestion de scène</span></div>
+    <div class="skill"><strong>Blender</strong><span>UV / Modelling / Sculpting / Rigging</span></div>
+    <div class="skill"><strong>Suite Adobe</strong><span>Illustrator, Photoshop, After Effects, InDesign</span></div>
+    <div class="skill"><strong>C#</strong><span>Lecture, compréhension et modification de scripts de gameplay</span></div>
+  </div></section>
+
+  <div class="duo cvgrid">
+  <section><h3>Projets</h3>
+  <ul class="tl">
+    <li><div class="d">2024 – 2025</div><div><b><a class="lnk" href="#sightrack-pc">Sightrack</a><span class="mtag">PC</span></b><span class="s">Puzzle d'exploration en vue subjective piloté par le regard (simulé à la souris). Système d'interaction par tags sous Unity (C#) : un raycast depuis la caméra déclenche déplacements lissés, saut, accroupissement, téléportation interpolée et rembobinage du temps.</span></div></li>
+    <li><div class="d">2025 – en cours</div><div><b><a class="lnk" href="#primigenius">Sightrack : Primigenius</a><span class="mtag">VR</span></b><span class="s">Jeu 3D en réalité virtuelle dont la navigation est indexée sur l'orientation de la tête, sans manette (Unity, OpenXR). Level design et environnement low poly modélisé sous Blender, pensé comme récit : échelle, ambiance, narration.</span></div></li>
+  </ul></section>
+
+  <section class="exp"><h3>Expériences</h3>
+  <ul class="tl">
+    <li><div class="d">Depuis mars 2026</div><div><b>Barista – Starbucks, Paris (CDI)</b><span class="s">Préparation, accueil des clients, mise en avant des produits, caisse et optimisation des ventes</span></div></li>
+    <li><div class="d">2022 – 2023</div><div><b>QA tester – <a class="lnk" href="https://store.steampowered.com/app/2247410/Colorless/?l=french" target="_blank" rel="noopener">Colorless ↗</a>, par Radcoon, Paris</b><span class="s">Tests d'assurance qualité (QA) du jeu. Dépliage UV (UV wrapping) et modélisation de plusieurs assets 3D dans Blender.</span></div></li>
+    <li><div class="d">Sept. 2023 – juil. 2024</div><div><b>Service civique – Cyberbase, Saint-Denis</b><span class="s">Accompagnement de jeunes adultes en création numérique et photographie. Montée en compétence sur la suite Adobe, photographie, captation, sensibilisation aux écrans.</span></div></li>
+    <li><div class="d">Juil. 2023 – févr. 2024</div><div><b>Graphiste – Sentinel, Toulouse</b><span class="s">Création du logo et refonte graphique de la structure, formes vectorielles, patterns, affiches de tournoi.</span></div></li>
+    <li><div class="d">2023</div><div><b>Graphiste – Oracle</b><span class="s">Création d'affiches et modification de fichiers PSD.</span></div></li>
+  </ul></section>
+
+  <section><h3>Formations</h3>
+  <ul class="tl">
+    <li><div class="d">BAC+5 · 2024 – 2026</div><div><b>Master Arts numériques et cultures visuelles</b><span class="s">Université Gustave Eiffel, Noisy-le-Grand. Mémoire de recherche-création : Sightrack : Primigenius.</span></div></li>
+    <li><div class="d">BAC+3 · 2020 – 2024</div><div><b>Licence Arts plastiques</b><span class="s">Université Paris 8, Saint-Denis</span></div></li>
+  </ul></section>
+
+  <section><h3>Langues</h3>
+  <div class="tags">
+    <span class="tag">Français · natif</span>
+    <span class="tag">Anglais · avancé</span>
+    <span class="tag">Polonais · débutante</span>
+  </div></section>
+
+  </div>
+  <footer class="foot">Mis à jour en novembre 2026</footer>
+</main>
+
+<!-- ================= SIGHTRACK (M1, PC) ================= -->
+<!-- ================= SIGHTRACK : ACCUEIL À BRANCHEMENTS ================= -->
+<main id="sightrack" class="view page" hidden>
+  <a class="back" href="#">&lt; Retour</a>
+  <header class="head">
+    <h2 class="title">Sightrack</h2>
+    <div><p class="meta">Projet évolutif de conception de jeu vidéo et de mécaniques de jeu depuis 2024</p></div>
+  </header>
+
+  <div class="flow bloc">
+  <p>Sightrack a d'abord été conçu comme une mécanique, celle d'un regard qui agit sur son environnement, avant de devenir un jeu. Éprouvée sur un premier support, l'écran, où la souris simule un système de gaze tracking, elle a évolué à mesure que s'imposait la recherche de la meilleure manière de l'utiliser, dans la mesure où un regard sollicité sans répit fatigue l'œil et finit par provoquer des maux de tête, de telle sorte que le support a dû changer pour que la mécanique reste habitable.</p>
+  <p>Sightrack, dans sa version classique, est le premier prototype : jouable à la souris sur écran, il simule un système de gaze tracking et en éprouve les mécaniques de navigation. Sightrack : Primigenius en propose une version bien plus concrète, en réalité virtuelle, où la navigation est entièrement indexée sur l'orientation de la tête. Le joueur y incarne un cafard dans une cuisine humaine construite à taille réelle, qui devient géante à son échelle, de telle sorte que le point de vue du corps habité devienne le véritable cœur du dispositif.</p>
+  <p>Deux systèmes de navigation, deux histoires, deux styles : non pas deux projets distincts, mais deux étapes d'une même recherche, chacune prolongeant la précédente.</p>
+
+  </div>
+
+  <section class="bloc"><h3>Les déclinaisons</h3>
+  <ol class="branch">
+    <li class="b-pc"><a class="bcard" href="#sightrack-pc">
+      <img class="bimg" src="sightrack-2.png" alt="Aperçu de Sightrack : salle d'écrans lumineux vue à la première personne" loading="lazy">
+      <span class="bmeta">2024 – 2025<span class="mtag">PC</span></span>
+      <strong>Sightrack</strong>
+      <span class="bdesc">Le prototype d'origine, jouable à la souris sur écran, qui simule un système de gaze tracking. C'est ici que la mécanique a été inventée et mise en place : un raycast depuis la caméra, des objets balisés par des tags, une navigation lissée.</span>
+      <span class="bgo">Découvrir &gt;</span>
+    </a></li>
+    <li class="b-vr"><a class="bcard" href="#primigenius">
+      <img class="bimg" src="portfolio/img/vue-dessus.jpg" alt="Aperçu de Sightrack : Primigenius : vue de dessus de la pièce" loading="lazy">
+      <span class="bmeta">2025<span class="mtag">VR</span></span>
+      <strong>Sightrack : Primigenius</strong>
+      <span class="bdesc">La mécanique en réalité virtuelle, avec une navigation indexée sur l'orientation de la tête. Le joueur incarne un cafard dans une cuisine humaine à taille réelle, devenue géante à son échelle : une histoire racontée par l'espace.</span>
+      <span class="bgo">Découvrir &gt;</span>
+    </a></li>
+    <li class="b-soon"><div class="bcard">
+      <strong>À venir</strong>
+    </div></li>
+  </ol></section>
+  <footer class="foot">Mis à jour en novembre 2026</footer>
+</main>
+
+<!-- ================= SIGHTRACK (M1, PC) ================= -->
+<main id="sightrack-pc" class="view" hidden>
+ <div class="inner page">
+  <a class="back" href="#sightrack">&lt; Retour</a>
+  <header class="head">
+    <h2 class="title">Sightrack</h2>
+    <div><p class="meta">Prototype jouable à la souris · Unity · 2024 – 2025</p><div class="vtag"><span class="tag">Version PC</span></div></div>
+  </header>
+
+  <div class="puzzle" data-slider>
+  <div class="piece p-video">
+    <div class="video">
+    <iframe src="https://www.youtube-nocookie.com/embed/dssIQ9QcOx4" title="Sightrack – vidéo du prototype" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+  </div>
+    <p class="vcap">Vidéo de présentation du prototype.</p>
+  </div>
+  <section class="piece"><h3>Concept</h3>
+  <p>Puzzle d'exploration en vue subjective où le regard est la seule interface : ni bouton ni manette. Dans cette version PC, le regard est simulé par la souris. La caméra lance un raycast, et les objets de l'environnement, balisés par des tags, déclenchent l'action.</p>
+  <p>Le projet interroge notre rapport aux écrans à travers le pharmakon : ce qui soigne peut aussi empoisonner.</p>
+  <p>C'est dans ce prototype que j'ai inventé la mécanique de Sightrack et que je l'ai mise en place, avant de la décliner en réalité virtuelle.</p></section>
+  <section class="piece"><h3>Mon rôle</h3>
+  <p>Game design du prototype et programmation gameplay dans Unity (C#, avec l'aide d'outils d'IA que je lis, comprends et corrige) : boucle de jeu, système d'interaction par tags et réglage des paramètres (vitesse, accélération, durée de téléportation, fenêtre de saut). L'ambiance visuelle (shaders, post-processing) est réglée par mes soins, et chaque choix, jusqu'aux couleurs, est justifié par le propos du projet.</p></section>
+  <section class="piece"><h3>Mécaniques</h3>
+  <ul class="plain">
+    <li>Raycast depuis la caméra : le tag détecté déclenche l'action</li>
+    <li>Déplacement avant et arrière, lissé par accélération et décélération</li>
+    <li>Téléportation interpolée vers la surface visée</li>
+    <li>Saut avec fenêtre de tolérance (jump buffer)</li>
+    <li>Accroupissement, temporaire ou stable</li>
+    <li>Rembobinage du temps : relecture de l'historique des positions et rotations</li>
+  </ul></section>
+  <section class="piece"><h3>Technologies</h3>
+  <div class="tags"><span class="tag">Unity</span><span class="tag">Blender</span><span class="tag">C#</span></div></section>
+  <div class="piece p-image">
+    <img class="simg active" src="sightrack-1.png" alt="Salle verte aux paquets de cigarettes">
+    <img class="simg" src="sightrack-2.png" alt="Salle d'écrans lumineux vue à la première personne">
+    <img class="simg" src="sightrack-3.png" alt="Icône d'œil au centre de l'écran, objets colorés">
+  </div>
+  <section class="piece p-legende"><h3>Captures</h3>
+    <div class="caps">
+      <div class="cap active"><span class="n">01</span><strong>L'espace saturé</strong><span class="why">Pour montrer la dépendance mise en décor : des paquets de cigarettes forment des murs, dans une lumière verte étouffante.</span></div>
+      <div class="cap"><span class="n">02</span><strong>La salle d'écrans</strong><span class="why">Pour montrer le point de vue du joueur : un espace fait d'écrans lumineux, vu à la première personne, mains au premier plan.</span></div>
+      <div class="cap"><span class="n">03</span><strong>Le regard comme interface</strong><span class="why">Pour montrer le principe du jeu : l'icône d'œil au centre figure le regard, et les objets de l'environnement guident l'action.</span></div>
+    </div>
+    <div class="slidebar"><button type="button" class="prev" aria-label="Image précédente">&lt;</button><span class="count">01 / 03</span><button type="button" class="next" aria-label="Image suivante">&gt;</button></div>
+    <p class="vcap">Clique sur l'image pour faire défiler.</p>
+  </section>
+  <div class="piece p-suite"><a class="btn" href="#primigenius">Déclinaison suivante : Sightrack : Primigenius</a></div>
+  </div>
+  <footer class="foot">Mis à jour en novembre 2026</footer>
+ </div>
+</main>
+
+<!-- ================= SIGHTRACK (PC) : TEST ET FICHE TECHNIQUE ================= -->
+<main id="sightrack-test" class="view" hidden>
+ <div class="inner page">
+  <a class="back" href="#sightrack-pc">&lt; Retour</a>
+  <header class="head">
+    <h2 class="title">Test et fiche technique</h2>
+    <div><p class="meta">Sightrack · Version PC</p><div class="vtag"><span class="tag">Version PC</span></div></div>
+  </header>
+
+  <div class="duo">
+  <section><h3>Test</h3>
+  <div class="todo">Contenu à venir.</div></section>
+
+  <section><h3>Fiche technique</h3>
+  <div class="todo">Contenu à venir.</div></section>
+
+  </div>
+  <footer class="foot">Mis à jour en novembre 2026</footer>
+ </div>
+</main>
+
+<!-- ================= SIGHTRACK : PRIMIGENIUS (M2, VR) ================= -->
+<main id="primigenius" class="view" hidden>
+ <div class="inner page">
+  <a class="back" href="#sightrack">&lt; Retour</a>
+  <div class="plogo"><svg viewBox="0 0 665.74 697.48" role="img" aria-label="Logo de Sightrack : Primigenius" xmlns="http://www.w3.org/2000/svg">
+    <path class="lb" d="M505.65,500.96l13.27,196.52-99.67-196.52-43.17,196.52-43.23-196.52-43.17,196.52-43.17-196.52-99.67,196.52,13.27-196.52L0,618.6l73.67-196.52,62.42-230.64C136.1,85.7,220.14,0,323.78,0s187.68,85.7,187.68,191.44l80.66,230.64,73.62,196.52-160.08-117.63Z"/>
+    <ellipse class="le" cx="486.58" cy="323.36" rx="142.14" ry="144.94"/>
+    <ellipse class="le" cx="165.86" cy="323.36" rx="142.14" ry="144.94"/>
+    <path class="lb" d="M486.56,236.55c15.55,41.47,16.02,99.84,6.26,142.84-1.68,6.92-3.5,13.72-6.26,20.41-2.75-6.68-4.58-13.48-6.26-20.41-9.75-42.98-9.3-101.35,6.26-142.84h0Z"/>
+    <path class="lb" d="M165.55,237.4c15.55,41.47,16.02,99.84,6.26,142.84-1.68,6.92-3.5,13.72-6.26,20.41-2.75-6.68-4.58-13.48-6.26-20.41-9.75-42.98-9.3-101.35,6.26-142.84h0Z"/>
+  </svg></div>
+  <header class="head">
+    <h2 class="title">Sightrack : Primigenius</h2>
+    <div><p class="meta">Jeu 3D en réalité virtuelle · navigation par l'orientation de la tête · 2025</p><div class="vtag"><span class="tag">Version VR</span></div></div>
+  </header>
+
+  <div class="puzzle" data-slider>
+  <div class="piece p-video">
+    <div class="video">
+    <iframe src="https://www.youtube-nocookie.com/embed/qcKtLs4hUA8" title="Sightrack : Primigenius" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+  </div>
+    <p class="vcap">Vidéo de présentation du jeu.</p>
+  </div>
+  <section class="piece"><h3>Concept</h3>
+  <p>Sightrack : Primigenius est la déclinaison de Sightrack en réalité virtuelle : un jeu 3D où l'on se déplace et interagit uniquement par l'orientation de la tête, sans manette. Le choix du head tracking évite la fatigue visuelle d'un suivi des yeux et limite l'effet « Midas Touch », où tout ce que le regard touche se déclenche.</p>
+  <p>Le joueur incarne un cafard explorant une cuisine humaine, en point de vue subjectif depuis le sol. L'environnement est construit à l'échelle réelle d'une cuisine, de telle sorte qu'il devient géant à la taille du joueur. Ce choix n'a rien d'arbitraire : le cafard est l'exemple même d'un être vivant apprenant à habiter un milieu qui n'a pas été conçu pour lui.</p>
+  <p>L'enjeu de ce changement d'échelle ne tient pas au gigantisme mais à la suspension de la reconnaissance immédiate des objets : une chaise cesse momentanément d'être une chaise, de telle sorte que le regard doit redevenir exploratoire. Le décor devient alors un récit muet, que le joueur reconstitue à partir des seules traces laissées par ceux qu'il ne rencontre jamais, à la manière d'un paléontologue ; le nom du projet, Primigenius, désigne d'ailleurs le mammouth laineux, connu seulement par ce qu'il a laissé.</p></section>
+  <section class="piece"><h3>Mon rôle</h3>
+  <p>Conception du dispositif, game design et level design, prototypage dans Unity, modélisation et dépliage UV de l'environnement dans Blender. Le code est développé avec l'aide d'outils d'IA, que je lis, comprends et corrige. Je règle moi-même les shaders et le post-processing, et je justifie chaque choix artistique, jusqu'aux couleurs, par le propos du projet.</p></section>
+  <section class="piece"><h3>Mécaniques</h3>
+  <ul class="plain">
+    <li>Interaction par tags et raycast depuis la caméra</li>
+    <li>Déplacements adaptés au regard et à la VR</li>
+    <li>Développé sous OpenXR avec un casque Pico 2, transposable aux casques Meta</li>
+  </ul></section>
+  <section class="piece"><h3>Environnement</h3>
+  <ul class="plain">
+    <li>Cuisine humaine à taille réelle, perçue depuis le sol à l'échelle d'un cafard</li>
+    <li>Décor 3D en style low poly</li>
+    <li>Modélisation des assets et dépliage UV</li>
+    <li>Narration par l'espace (environmental storytelling)</li>
+  </ul></section>
+  <section class="piece"><h3>Ambiance</h3>
+  <ul class="plain">
+    <li>Shaders et post-processing réglés par mes soins</li>
+    <li>Couleur, lumière et contraste choisis pour servir le propos</li>
+  </ul></section>
+  <section class="piece"><h3>Technologies</h3>
+  <div class="tags"><span class="tag">Unity</span><span class="tag">Blender</span><span class="tag">C#</span><span class="tag">OpenXR</span></div></section>
+  <div class="piece p-image">
+    <img class="simg active" src="portfolio/img/vue-dessus.jpg" alt="Vue de dessus de la scène">
+    <img class="simg" src="portfolio/img/cuisine.jpg" alt="La cuisine">
+    <img class="simg" src="portfolio/img/table.jpg" alt="La table">
+    <img class="simg" src="portfolio/img/cuisine-bas.jpg" alt="Point de vue au sol">
+    <img class="simg" src="portfolio/img/salon.jpg" alt="Le salon">
+  </div>
+  <section class="piece p-legende"><h3>Captures</h3>
+    <div class="caps">
+      <div class="cap active"><span class="n">01</span><strong>La pièce vue d'en haut</strong><span class="why">Pour lire le level design d'un coup d'œil : la table au centre organise l'espace, la cuisine occupe un côté, les objets guident le regard du joueur.</span></div>
+      <div class="cap"><span class="n">02</span><strong>La cuisine</strong><span class="why">Pour montrer le style low poly et les textures : des objets du quotidien, laissés en place, qui suggèrent une histoire.</span></div>
+      <div class="cap"><span class="n">03</span><strong>La table</strong><span class="why">Pour illustrer la narration par l'espace : repas, appareil photo, guitare, ce que contient la scène raconte ce qui s'y est passé.</span></div>
+      <div class="cap"><span class="n">04</span><strong>Au niveau du sol</strong><span class="why">Pour donner la notion d'échelle : vu d'en bas, le décor devient imposant. C'est le point de vue que vit le joueur en VR.</span></div>
+      <div class="cap"><span class="n">05</span><strong>Le salon</strong><span class="why">Pour montrer l'ambiance et la composition : chaises, guitare, panier de linge, une scène arrêtée dans un moment de vie.</span></div>
+    </div>
+    <div class="slidebar"><button type="button" class="prev" aria-label="Image précédente">&lt;</button><span class="count">01 / 05</span><button type="button" class="next" aria-label="Image suivante">&gt;</button></div>
+    <p class="vcap">Clique sur l'image pour faire défiler.</p>
+  </section>
+  <div class="piece p-suite"><a class="btn" href="#sightrack-pc">Origine du projet : Sightrack</a></div>
+  </div>
+  <footer class="foot">Mis à jour en novembre 2026 · survole une image pour voir sa couleur d'origine</footer>
+ </div>
+</main>
+
+<!-- ================= GRAPHISME =================
+     Les images vont dans un dossier « graphisme », à côté de index.html :
+       logo-sentinel.jpg, logo-sentinel-maillot.jpg
+       affiche-equipe.jpg, affiche-bainjasmin.jpg, affiche-falcgor.jpg, affiche-expo-ancv.jpg
+     Tant qu'un fichier manque, un cadre « Visuel à venir » s'affiche à sa place.
+     Pour ajouter un logo : copie tout le bloc <article class="gproj"> … </article> et change l'image et le texte. -->
+<main id="graphisme" class="view page" hidden>
+  <a class="back" href="#">&lt; Retour</a>
+  <header class="head">
+    <h2 class="title">Graphisme</h2>
+    <p class="meta">Logos, affiches et motion design</p>
+  </header>
+
+  <nav class="bloc" aria-label="Sommaire">
+  <ol class="branch sommaire">
+    <li><a href="#logos">Logos</a></li>
+    <li><a href="#affiches">Affiches</a></li>
+    <li><a href="#motion-design">Motion design</a></li>
+  </ol>
+  </nav>
+
+  <section class="gsec" id="logos">
+  <h3>Logos</h3>
+  <div class="demarche">
+    <div><h4>Construction</h4><p>Mes logos sont construits sur le nombre d'or dans Illustrator. Il règle les proportions et l'équilibre des formes.</p></div>
+    <div><h4>Organisation</h4><p>J'organise mes fichiers pour qu'ils restent utilisables et compatibles d'un logiciel à l'autre. Un logo dessiné dans Illustrator passe ainsi directement dans After Effects pour être animé.</p></div>
+  </div>
+  <article class="gproj">
+    <div class="visuels">
+      <figure class="visuel"><img src="graphisme/logo-sentinel.jpg" alt="Logo Sentinel, trois flammes noires sur fond blanc" loading="lazy"><span class="attente">Visuel à venir</span><figcaption>Le logo</figcaption></figure>
+      <figure class="visuel"><img src="graphisme/logo-sentinel-maillot.jpg" alt="Logo Sentinel imprimé en orange sur un maillot de l'équipe" loading="lazy"><span class="attente">Visuel à venir</span><figcaption>Sa déclinaison sur maillot</figcaption></figure>
+    </div>
+    <div class="gtexte">
+      <h4>Sentinel</h4>
+      <dl class="fiche"><dt>Client</dt><dd>Sentinel, structure e-sport</dd><dt>Année</dt><dd>2024</dd><dt>Outil</dt><dd>Illustrator</dd></dl>
+      <p>Le logo symbolise la lumière et le réconfort, pour unir les hommes entre eux. Il porte un esprit de famille et d'équipe, et a été décliné sur les maillots de Sentinel.</p>
+    </div>
+  </article>
+  </section>
+
+  <section class="gsec" id="affiches">
+  <h3>Affiches</h3>
+  <article class="gproj">
+    <figure class="visuel"><img src="graphisme/affiche-equipe.jpg" alt="Affiche de l'équipe Sentinel Hydra" loading="lazy"><span class="attente">Visuel à venir</span></figure>
+    <div class="gtexte">
+      <h4>Sentinel Hydra</h4>
+      <dl class="fiche"><dt>Client</dt><dd>Sentinel, structure e-sport</dd><dt>Année</dt><dd>2023</dd><dt>Outil</dt><dd>Photoshop</dd></dl>
+      <p>Affiches réalisées pour présenter l'équipe et souhaiter la bienvenue à ses joueurs. Chaque arrière-plan évoque le personnage que le joueur incarne dans League of Legends.</p>
+    </div>
+  </article>
+  <div class="demarche trois">
+    <div><h4>Portraits</h4><p>Les photos de départ étaient de basse qualité. Je les ai détourées et retravaillées dans Photoshop pour les accorder à l'univers de chaque affiche.</p></div>
+    <div><h4>Décor</h4><p>Le décor du carré central part d'une image générée avec une IA de NVIDIA. Je l'ai ensuite entièrement retravaillé à la main, à commencer par les couleurs.</p></div>
+    <div><h4>Arrière-plan</h4><p>Le dernier plan est ma création : j'y assemble images, textures et grain pour reconstituer des éléments du personnage joué.</p></div>
+  </div>
+  <div class="paire">
+    <figure class="visuel"><img src="graphisme/affiche-bainjasmin.jpg" alt="Affiche de bienvenue de Bainjasmin" loading="lazy"><span class="attente">Visuel à venir</span><figcaption><strong>Bainjasmin</strong><span>Personnage joué : Vel'Koz. Ses tentacules se déploient dans tout l'arrière-plan.</span></figcaption></figure>
+    <figure class="visuel"><img src="graphisme/affiche-falcgor.jpg" alt="Affiche de bienvenue de Falcgor" loading="lazy"><span class="attente">Visuel à venir</span><figcaption><strong>Falcgor</strong><span>Personnage joué : Xayah. Ses plumes, traitées en grain, entourent le joueur.</span></figcaption></figure>
+  </div>
+  <article class="gproj portrait">
+    <figure class="visuel"><img src="graphisme/affiche-expo-ancv.jpg" alt="Affiche de l'exposition du Master 1 ANCV" loading="lazy"><span class="attente">Visuel à venir</span></figure>
+    <div class="gtexte">
+      <h4>Exposition M1 ANCV</h4>
+      <dl class="fiche"><dt>Cadre</dt><dd>Master 1, Université Gustave Eiffel</dd><dt>Année</dt><dd>2024 – 2025</dd></dl>
+      <p>Affiche de l'exposition du Master 1 Arts numériques et cultures visuelles, sous la direction de Jean-Ambroise Vesac. Une main fait flotter un écran dont l'image se décompose en glitch.</p>
+      <h5>Le projet en réalité augmentée</h5>
+      <p>L'exposition concluait un cours sur le thème « l'art numérique dans la ville ». Mon œuvre était un lutin fait de paquets de cigarettes, visible en réalité augmentée dans le hall de l'université. Quand on s'en approchait, il racontait une histoire avec ma propre voix.</p>
+    </div>
+  </article>
+  </section>
+
+  <section class="gsec" id="motion-design">
+  <h3>Motion design</h3>
+  <div class="demarche">
+    <dl class="fiche"><dt>Outils</dt><dd>Illustrator, After Effects</dd><dt>Son</dt><dd>Sons libres de droits</dd></dl>
+    <p>Trois exercices centrés sur la technique plutôt que sur le visuel. Les éléments sont dessinés dans Illustrator, puis animés et sonorisés dans After Effects, avec un travail sur les effets et les extensions du logiciel.</p>
+  </div>
+  <div class="mvideos">
+    <figure class="mvideo">
+      <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/akly_0HRlNc" title="Pâtisserie – motion design" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+      <figcaption><strong>Pâtisserie</strong><span>19 secondes</span></figcaption>
+    </figure>
+    <figure class="mvideo">
+      <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/-q-HVMdtlAU" title="Panier – motion design" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+      <figcaption><strong>Panier</strong><span>12 secondes</span></figcaption>
+    </figure>
+    <figure class="mvideo vertical">
+      <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/SPpd5fRJkAU" title="Samouraï – motion design" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+      <figcaption><strong>Samouraï</strong><span>Format vertical</span></figcaption>
+    </figure>
+  </div>
+  </section>
+
+  <footer class="foot">Mis à jour en décembre 2026</footer>
+</main>
+
+<!-- ================= MEMOIRE ================= -->
+<main id="memoire" class="view page" hidden>
+  <a class="back" href="#">&lt; Retour</a>
+
+  <p class="kicker">Mémoire de recherche-création · Master 2 · Université Gustave Eiffel</p>
+  <header class="head">
+    <h2 class="mtitle">Le regard comme agent actif dans la transformation d'un environnement interactif</h2>
+    <p class="msub">Conception et expérimentation d'un dispositif immersif en réalité virtuelle</p>
+  </header>
+
+  <section class="prob bloc">
+    <span class="plabel">Problématique</span>
+    <p class="problematique">Comment un dispositif de réalité virtuelle peut-il rendre perceptible le pouvoir transformateur du regard, permettant à l'utilisateur de se reconnaître comme agent actif de son environnement ?</p>
+  </section>
+
+  <div class="duo memgrid">
+  <section><h3>Résumé</h3>
+  <div>
+  <p>Sightrack : Primigenius est un dispositif de réalité virtuelle accompagné d'un mémoire de Master 2 en Arts numériques et cultures visuelles, Université Gustave Eiffel, 2025-2026. Il répond à la problématique formulée ci-dessus, qui engage trois directions complémentaires explorées successivement par les trois parties du mémoire.</p>
+  <p>Je l'ai conduit par l'écriture comme par la conception, de telle sorte que chaque choix de conception y devienne une épreuve.</p></div></section>
+
+  <section class="dem"><h3>Démarche</h3>
+  <div>
+  <p>Ce projet relève de la recherche-création libre : le choix du sujet comme celui du support artistique sont restés entièrement à mon initiative. Je pars d'un constat : nous passons une part croissante de nos journées entourés d'écrans, sans mesurer ce qu'ils font à notre attention et à notre perception. Mon mémoire s'appuie sur les analyses de Jonathan Crary sur la temporalité 24/7 et de Byung-Chul Han sur la nuée numérique, dans la mesure où elles éclairent une saturation du regard qui s'opère sans être perçue.</p>
+  <p>Ce travail n'illustre pas une thèse déjà constituée. Je le conçois comme une enquête menée conjointement par l'écriture et la conception, de telle sorte que chaque choix technique éprouve une question théorique. Le passage de l'écran à la réalité virtuelle, où la navigation par l'orientation du corps unifie perception et mouvement, en constitue le moment décisif.</p>
+  <p>Le joueur y incarne ainsi un cafard dans une cuisine humaine, dont le téléphone devient une « Boîte à Cœur Soleil » qui concentre l'ensemble du travail perceptif. L'échelle géante et l'environnement pensé comme récit obligent le regard à redevenir exploratoire, à la manière d'un paléontologue qui reconstruit un être disparu à partir de ses seules traces.</p></div></section>
+
+  <section><h3>Lire le mémoire</h3>
+  <div class="btnrow">
+    <a class="btn" href="memoire-m2-lydia-abid.pdf" download>Télécharger le PDF</a>
+  </div>
+  <p class="vcap en-only">The full dissertation is written in French.</p></section>
+  </div>
+  <iframe class="pdfframe" src="memoire-m2-lydia-abid.pdf#view=FitH" title="Mémoire de recherche-création (PDF)"></iframe>
+  <footer class="foot">Mis à jour en novembre 2026</footer>
+</main>
+
+
+<!-- ================= MODÉLISATION UV (en préparation) ================= -->
+<main id="modelisation-uv" class="view page" hidden>
+  <a class="back" href="#">&lt; Retour</a>
+  <header class="head">
+    <h2 class="title">Modélisation UV</h2>
+    <div><p class="meta">Section en préparation</p></div>
+  </header>
+  <p class="bloc">Cette section réunira mes travaux de modélisation et de dépliage UV sous Blender.</p>
+  <div class="todo bloc">Contenu à venir.</div>
+  <footer class="foot">Mis à jour en novembre 2026</footer>
+</main>
+
+<!-- ================= RIGGING (en préparation) ================= -->
+<main id="rigging" class="view page" hidden>
+  <a class="back" href="#">&lt; Retour</a>
+  <header class="head">
+    <h2 class="title">Rigging</h2>
+    <div><p class="meta">Section en préparation</p></div>
+  </header>
+  <p class="bloc">Cette section réunira mes travaux de rigging sous Blender.</p>
+  <div class="todo bloc">Contenu à venir.</div>
+  <footer class="foot">Mis à jour en novembre 2026</footer>
+</main>
+
+<!-- ================= PACKS D'ASSETS LOW POLY (en préparation, renvoie vers itch.io) ================= -->
+<main id="assets" class="view page" hidden>
+  <a class="back" href="#">&lt; Retour</a>
+  <header class="head">
+    <h2 class="title">Packs d'assets low poly</h2>
+    <div><p class="meta">En préparation · distribution sur itch.io</p></div>
+  </header>
+  <p class="bloc">Je prépare des packs d'assets low poly, pensés pour les développeurs comme pour les utilisateurs : un dépliage UV soigné, une compatibilité avec Unity (normales et orientation des faces correctes dès l'import) et une prise en main facile, dans la mesure où un pack n'a de valeur que s'il se glisse dans un projet sans effort.</p>
+
+  <div class="duo">
+  <section><h3>Ce que je vise</h3>
+  <ul class="plain">
+    <li>Un dépliage UV propre et lisible</li>
+    <li>Une compatibilité Unity : normales et orientation des faces vérifiées</li>
+    <li>Une prise en main simple, pour les utilisateurs comme pour les développeurs</li>
+  </ul></section>
+
+  <section><h3>Les packs</h3>
+  <!-- Quand ton lien itch.io est prêt, remplace la ligne ci-dessous par :
+       <a class="btn" href="https://TON-COMPTE.itch.io" target="_blank" rel="noopener">Voir mes packs sur itch.io</a> -->
+  <div class="btnrow"><span class="btn btn-off">Bientôt disponibles sur itch.io</span></div></section>
+  </div>
+  <footer class="foot">Mis à jour en novembre 2026</footer>
+</main>
+
+<div id="lb"><img alt=""></div>
+
+<script>
+(function(){
+  var views=['home','apropos','cv','sightrack','sightrack-pc','sightrack-test','primigenius','graphisme','memoire','modelisation-uv','rigging','assets'];
+  var T={"fr": {"home": "Lydia Abid", "graphisme": "Graphisme – Lydia Abid", "apropos": "À propos – Lydia Abid", "cv": "Curriculum Vitae – Lydia Abid", "sightrack": "Sightrack – Lydia Abid", "primigenius": "Sightrack : Primigenius – Lydia Abid", "memoire": "Mémoire de recherche-création – Lydia Abid", "sightrack-pc": "Sightrack (PC) – Lydia Abid", "sightrack-test": "Test et fiche technique – Lydia Abid", "modelisation-uv": "Modélisation UV – Lydia Abid", "rigging": "Rigging – Lydia Abid", "assets": "Packs d'assets low poly – Lydia Abid"}, "en": {"home": "Lydia Abid", "graphisme": "Graphic design – Lydia Abid", "apropos": "About – Lydia Abid", "cv": "Résumé – Lydia Abid", "sightrack": "Sightrack – Lydia Abid", "primigenius": "Sightrack : Primigenius – Lydia Abid", "memoire": "Research-creation dissertation – Lydia Abid", "sightrack-pc": "Sightrack (PC) – Lydia Abid", "sightrack-test": "Test and technical sheet – Lydia Abid", "modelisation-uv": "UV modelling – Lydia Abid", "rigging": "Rigging – Lydia Abid", "assets": "Low poly asset packs – Lydia Abid"}};
+  var DESC={"fr": "Lydia Abid – game designer / level designer junior (XR). Projets : Sightrack, Sightrack : Primigenius.", "en": "Lydia Abid – junior game designer / level designer (XR). Projects: Sightrack, Sightrack : Primigenius."};
+  var EN={"Le logo symbolise la lumière et le réconfort, pour unir les hommes entre eux. Il porte un esprit de famille et d'équipe, et a été décliné sur les maillots de Sentinel.": "The logo symbolises light and comfort, bringing people together. It carries a spirit of family and team, and was adapted for Sentinel's jerseys.", "L'exposition concluait un cours sur le thème « l'art numérique dans la ville ». Mon œuvre était un lutin fait de paquets de cigarettes, visible en réalité augmentée dans le hall de l'université. Quand on s'en approchait, il racontait une histoire avec ma propre voix.": "The exhibition concluded a course on the theme “digital art in the city”. My piece was an imp made of cigarette packs, visible in augmented reality in the university hall. When people came close, it told a story in my own voice.", "Le logo": "The logo", "Sa déclinaison sur maillot": "On the team jersey", "Logo Sentinel, trois flammes noires sur fond blanc": "Sentinel logo, three black flames on a white background", "Logo Sentinel imprimé en orange sur un maillot de l'équipe": "Sentinel logo printed in orange on a team jersey", "Le projet en réalité augmentée": "The augmented reality project", "Affiche de l'exposition du Master 1 Arts numériques et cultures visuelles, sous la direction de Jean-Ambroise Vesac. Une main fait flotter un écran dont l'image se décompose en glitch.": "Poster for the exhibition of the first-year Master's in Digital Arts and Visual Cultures, directed by Jean-Ambroise Vesac. A hand holds up a floating screen whose image breaks apart into glitches.", "Affiche de l'exposition du Master 1 ANCV": "Poster for the M1 ANCV exhibition", "Exposition M1 ANCV": "M1 ANCV exhibition", "Cadre": "Context", "Master 1, Université Gustave Eiffel": "First-year Master's, Université Gustave Eiffel", "Affiches réalisées pour présenter l'équipe et souhaiter la bienvenue à ses joueurs. Chaque arrière-plan évoque le personnage que le joueur incarne dans League of Legends.": "Posters made to introduce the team and welcome its players. Each background evokes the character the player embodies in League of Legends.", "Les photos de départ étaient de basse qualité. Je les ai détourées et retravaillées dans Photoshop pour les accorder à l'univers de chaque affiche.": "The original photos were low quality. I cut them out and reworked them in Photoshop to match the world of each poster.", "Le décor du carré central part d'une image générée avec une IA de NVIDIA. Je l'ai ensuite entièrement retravaillé à la main, à commencer par les couleurs.": "The scenery in the central square starts from an image generated with an NVIDIA AI tool. I then reworked it entirely by hand, starting with the colours.", "Le dernier plan est ma création : j'y assemble images, textures et grain pour reconstituer des éléments du personnage joué.": "The furthest layer is my own creation: I combine images, textures and grain to rebuild elements of the character being played.", "Personnage joué : Vel'Koz. Ses tentacules se déploient dans tout l'arrière-plan.": "Character played: Vel'Koz. His tentacles spread across the whole background.", "Personnage joué : Xayah. Ses plumes, traitées en grain, entourent le joueur.": "Character played: Xayah. Her feathers, treated with grain, surround the player.", "Portraits": "Portraits", "Décor": "Scenery", "Arrière-plan": "Background", "Affiche de bienvenue de Bainjasmin": "Bainjasmin welcome poster", "Affiche de bienvenue de Falcgor": "Falcgor welcome poster", "Sommaire": "Contents", "Construction": "Construction", "Organisation": "Organisation", "Outils": "Tools", "Mes logos sont construits sur le nombre d'or dans Illustrator. Il règle les proportions et l'équilibre des formes.": "My logos are built on the golden ratio, in Illustrator: it sets the proportions and the balance of the shapes.", "J'organise mes fichiers pour qu'ils restent utilisables et compatibles d'un logiciel à l'autre. Un logo dessiné dans Illustrator passe ainsi directement dans After Effects pour être animé.": "I organise my files so that they stay usable and compatible from one program to another. A logo drawn in Illustrator can then go straight into After Effects to be animated.", "Trois exercices centrés sur la technique plutôt que sur le visuel. Les éléments sont dessinés dans Illustrator, puis animés et sonorisés dans After Effects, avec un travail sur les effets et les extensions du logiciel.": "Three exercises focused on technique rather than visuals. The elements are drawn in Illustrator, then animated and given sound in After Effects, exploring the software's effects and extensions.", "Son": "Sound", "Sons libres de droits": "Royalty-free sounds", "Pâtisserie": "Pastry", "Panier": "Basketball hoop", "Samouraï": "Samurai", "19 secondes": "19 seconds", "12 secondes": "12 seconds", "Format vertical": "Vertical format", "Pâtisserie – motion design": "Pastry – motion design", "Panier – motion design": "Basketball hoop – motion design", "Samouraï – motion design": "Samurai – motion design", "Game design & level design": "Game design & level design", "Identité visuelle & motion design": "Visual identity & motion design", "Graphisme": "Graphic design", "Logos, affiches et motion design": "Logos, posters and motion design", "Logos": "Logos", "Affiches": "Posters", "Motion design": "Motion design", "Client": "Client", "Année": "Year", "Outil": "Tool", "Sentinel, structure e-sport": "Sentinel, esports organisation", "Visuel à venir": "Visual coming soon", "Mis à jour en décembre 2026": "Last updated December 2026", "Planche de présentation du logo Sentinel": "Presentation board of the Sentinel logo", "Affiche de l'équipe Sentinel Hydra": "Sentinel Hydra team poster", "Test et fiche technique": "Test and technical sheet", "Test": "Test", "Fiche technique": "Technical sheet", "Sightrack · Version PC": "Sightrack · PC version", "Qui suis-je ?": "Who am I?", "À propos de moi": "About me", "Projets": "Projects", "Recherche": "Research", "Mémoire de recherche": "Research dissertation", "Menu": "Menu", "Langue": "Language", "< Retour": "< Back", "Mis à jour en novembre 2026": "Last updated November 2026", "Image précédente": "Previous image", "Image suivante": "Next image", "Clique sur l'image pour faire défiler.": "Click on the image to scroll through.", "Technologies": "Technologies", "Captures": "Screenshots", "Concept": "Concept", "Mon rôle": "My role", "Mécaniques": "Mechanics", "Profil": "Profile", "Parcours": "Background", "Travail d'équipe": "Teamwork", "Qualités": "Qualities", "Méthode": "Approach", "Ce qui me motive": "What drives me", "Adaptable": "Adaptable", "Curieuse": "Curious", "Déterminée": "Determined", "Organisée": "Organised", "J'aime relier la théorie à la pratique : chaque choix de conception, jusqu'à une couleur, doit pouvoir être justifié, de telle sorte que le dispositif éprouve les idées qu'il met en jeu plutôt que de les illustrer.": "I like to connect theory with practice: every design choice, down to a colour, must be justifiable, so that the system tests the ideas it brings into play rather than merely illustrating them.", "Ce qui me porte tient en peu de choses : apprendre, découvrir, expérimenter. Face à un nouveau logiciel, un nouveau support ou une nouvelle technologie, je ne cherche pas à les maîtriser avant de m'y confronter mais à les éprouver, dans la mesure où c'est en les manipulant qu'on en comprend les possibilités. Attirée par l'innovation et le prototypage, là où tout reste à inventer, je mène chaque projet jusqu'à ses limites, parce que c'est là qu'une idée révèle ce qu'elle vaut.": "What drives me comes down to very little: learning, discovering, experimenting. Faced with a new piece of software, a new platform or a new technology, I do not seek to master it before confronting it but to put it to the test, insofar as it is by handling it that one understands its possibilities. Drawn to innovation and prototyping, where everything remains to be invented, I take each project to its limits, because that is where an idea reveals what it is worth.", "Lydia Abid · Game designer / concepteur XR junior": "Lydia Abid · Junior game designer / XR designer", "Compétences": "Skills", "VR (OpenXR) et PC · interactions joueur (raycast, tags) · navigation par l'orientation de la tête · gestion de scène": "VR (OpenXR) and PC · player interactions (raycast, tags) · head-orientation navigation · scene management", "Suite Adobe": "Adobe Suite", "Lecture, compréhension et modification de scripts de gameplay": "Reading, understanding and modifying gameplay scripts", "2025 – en cours": "2025 – present", "Puzzle d'exploration en vue subjective piloté par le regard (simulé à la souris). Système d'interaction par tags sous Unity (C#) : un raycast depuis la caméra déclenche déplacements lissés, saut, accroupissement, téléportation interpolée et rembobinage du temps.": "First-person exploration puzzle driven by gaze (simulated with the mouse). Tag-based interaction system in Unity (C#): a raycast from the camera triggers smoothed movement, jumping, crouching, interpolated teleportation and time rewind.", "Jeu 3D en réalité virtuelle dont la navigation est indexée sur l'orientation de la tête, sans manette (Unity, OpenXR). Level design et environnement low poly modélisé sous Blender, pensé comme récit : échelle, ambiance, narration.": "3D virtual reality game whose navigation is tied to head orientation, with no controller (Unity, OpenXR). Level design and low poly environment modelled in Blender, conceived as a narrative: scale, atmosphere, storytelling.", "Expériences": "Experience", "Depuis mars 2026": "Since March 2026", "Barista – Starbucks, Paris (CDI)": "Barista – Starbucks, Paris (permanent contract)", "Préparation, accueil des clients, mise en avant des produits, caisse et optimisation des ventes": "Drink preparation, welcoming customers, promoting products, handling the till and optimising sales", "QA tester – ": "QA tester – ", ", par Radcoon, Paris": ", by Radcoon, Paris", "Tests d'assurance qualité (QA) du jeu. Dépliage UV (UV wrapping) et modélisation de plusieurs assets 3D dans Blender.": "Game quality assurance (QA) testing. UV unwrapping and modelling of several 3D assets in Blender.", "Sept. 2023 – juil. 2024": "Sept. 2023 – July 2024", "Service civique – Cyberbase, Saint-Denis": "Civic service – Cyberbase, Saint-Denis", "Accompagnement de jeunes adultes en création numérique et photographie. Montée en compétence sur la suite Adobe, photographie, captation, sensibilisation aux écrans.": "Supporting young adults in digital creation and photography. Skills development in the Adobe suite, photography and filming, and raising awareness of screen use.", "Juil. 2023 – févr. 2024": "July 2023 – Feb. 2024", "Graphiste – Sentinel, Toulouse": "Graphic designer – Sentinel, Toulouse", "Création du logo et refonte graphique de la structure, formes vectorielles, patterns, affiches de tournoi.": "Logo creation and graphic overhaul of the organisation, vector shapes, patterns, tournament posters.", "Graphiste – Oracle": "Graphic designer – Oracle", "Création d'affiches et modification de fichiers PSD.": "Poster creation and editing of PSD files.", "Formations": "Education", "BAC+5 · 2024 – 2026": "Master's level · 2024 – 2026", "Master Arts numériques et cultures visuelles": "Master in Digital Arts and Visual Cultures", "Université Gustave Eiffel, Noisy-le-Grand. Mémoire de recherche-création : Sightrack : Primigenius.": "Université Gustave Eiffel, Noisy-le-Grand. Research-creation dissertation: Sightrack : Primigenius.", "BAC+3 · 2020 – 2024": "Bachelor's level · 2020 – 2024", "Licence Arts plastiques": "Bachelor's degree in Fine Arts", "Université Paris 8, Saint-Denis": "Université Paris 8, Saint-Denis", "Langues": "Languages", "Français · natif": "French · native", "Anglais · avancé": "English · advanced", "Polonais · débutante": "Polish · beginner", "Prototype jouable à la souris · Unity · 2024 – 2025": "Prototype playable with the mouse · Unity · 2024 – 2025", "Version PC": "PC version", "Sightrack – vidéo du prototype": "Sightrack – prototype video", "Vidéo de présentation du prototype.": "Presentation video of the prototype.", "Puzzle d'exploration en vue subjective où le regard est la seule interface : ni bouton ni manette. Dans cette version PC, le regard est simulé par la souris. La caméra lance un raycast, et les objets de l'environnement, balisés par des tags, déclenchent l'action.": "First-person exploration puzzle where the gaze is the only interface: no button, no controller. In this PC version, the gaze is simulated by the mouse. The camera casts a ray, and the objects in the environment, marked with tags, trigger the action.", "Le projet interroge notre rapport aux écrans à travers le pharmakon : ce qui soigne peut aussi empoisonner.": "The project questions our relationship to screens through the pharmakon: what heals can also poison.", "Game design du prototype et programmation gameplay dans Unity (C#, avec l'aide d'outils d'IA que je lis, comprends et corrige) : boucle de jeu, système d'interaction par tags et réglage des paramètres (vitesse, accélération, durée de téléportation, fenêtre de saut). L'ambiance visuelle (shaders, post-processing) est réglée par mes soins, et chaque choix, jusqu'aux couleurs, est justifié par le propos du projet.": "Game design of the prototype and gameplay programming in Unity (C#, with the help of AI tools that I read, understand and correct): game loop, tag-based interaction system and tuning of parameters (speed, acceleration, teleportation duration, jump window). The visual atmosphere (shaders, post-processing) is set by me, and every choice, down to the colours, is justified by the subject of the project.", "Raycast depuis la caméra : le tag détecté déclenche l'action": "Raycast from the camera: the detected tag triggers the action", "Déplacement avant et arrière, lissé par accélération et décélération": "Forward and backward movement, smoothed by acceleration and deceleration", "Téléportation interpolée vers la surface visée": "Interpolated teleportation to the targeted surface", "Saut avec fenêtre de tolérance (jump buffer)": "Jump with a tolerance window (jump buffer)", "Accroupissement, temporaire ou stable": "Crouching, temporary or stable", "Rembobinage du temps : relecture de l'historique des positions et rotations": "Time rewind: replay of the history of positions and rotations", "Salle verte aux paquets de cigarettes": "Green room with cigarette packs", "L'espace saturé": "The saturated space", "Pour montrer la dépendance mise en décor : des paquets de cigarettes forment des murs, dans une lumière verte étouffante.": "To show dependence turned into scenery: cigarette packs form walls, in a stifling green light.", "Salle d'écrans lumineux vue à la première personne": "Room of glowing screens seen in first person", "La salle d'écrans": "The screen room", "Pour montrer le point de vue du joueur : un espace fait d'écrans lumineux, vu à la première personne, mains au premier plan.": "To show the player's point of view: a space made of glowing screens, seen in first person, hands in the foreground.", "Icône d'œil au centre de l'écran, objets colorés": "Eye icon at the centre of the screen, coloured objects", "Le regard comme interface": "The gaze as interface", "Pour montrer le principe du jeu : l'icône d'œil au centre figure le regard, et les objets de l'environnement guident l'action.": "To show the principle of the game: the eye icon at the centre stands for the gaze, and the objects in the environment guide the action.", "Logo de Sightrack : Primigenius": "Sightrack : Primigenius logo", "Jeu 3D en réalité virtuelle · navigation par l'orientation de la tête · 2025": "3D virtual reality game · head-orientation navigation · 2025", "Version VR": "VR version", "Vidéo de présentation du jeu.": "Presentation video of the game.", "Conception du dispositif, game design et level design, prototypage dans Unity, modélisation et dépliage UV de l'environnement dans Blender. Le code est développé avec l'aide d'outils d'IA, que je lis, comprends et corrige. Je règle moi-même les shaders et le post-processing, et je justifie chaque choix artistique, jusqu'aux couleurs, par le propos du projet.": "Design of the system, game design and level design, prototyping in Unity, modelling and UV unwrapping of the environment in Blender. The code is developed with the help of AI tools, which I read, understand and correct. I set the shaders and post-processing myself, and I justify every artistic choice, down to the colours, by the subject of the project.", "Interaction par tags et raycast depuis la caméra": "Tag-based interaction and raycast from the camera", "Déplacements adaptés au regard et à la VR": "Movement adapted to gaze and to VR", "Développé sous OpenXR avec un casque Pico 2, transposable aux casques Meta": "Developed with OpenXR on a Pico 2 headset, transferable to Meta headsets", "Environnement": "Environment", "Décor 3D en style low poly": "3D scenery in a low poly style", "Modélisation des assets et dépliage UV": "Asset modelling and UV unwrapping", "Narration par l'espace (environmental storytelling)": "Storytelling through space (environmental storytelling)", "Ambiance": "Atmosphere", "Shaders et post-processing réglés par mes soins": "Shaders and post-processing set by me", "Couleur, lumière et contraste choisis pour servir le propos": "Colour, light and contrast chosen to serve the subject", "Vue de dessus de la scène": "Top view of the scene", "La pièce vue d'en haut": "The room seen from above", "Pour lire le level design d'un coup d'œil : la table au centre organise l'espace, la cuisine occupe un côté, les objets guident le regard du joueur.": "To read the level design at a glance: the table at the centre organises the space, the kitchen occupies one side, and the objects guide the player's gaze.", "La cuisine": "The kitchen", "Pour montrer le style low poly et les textures : des objets du quotidien, laissés en place, qui suggèrent une histoire.": "To show the low poly style and the textures: everyday objects, left in place, that suggest a story.", "La table": "The table", "Pour illustrer la narration par l'espace : repas, appareil photo, guitare, ce que contient la scène raconte ce qui s'y est passé.": "To illustrate storytelling through space: a meal, a camera, a guitar. What the scene contains tells what happened there.", "Point de vue au sol": "Ground-level point of view", "Au niveau du sol": "At ground level", "Pour donner la notion d'échelle : vu d'en bas, le décor devient imposant. C'est le point de vue que vit le joueur en VR.": "To convey scale: seen from below, the scenery becomes imposing. This is the point of view the player experiences in VR.", "Le salon": "The living room", "Pour montrer l'ambiance et la composition : chaises, guitare, panier de linge, une scène arrêtée dans un moment de vie.": "To show the atmosphere and the composition: chairs, a guitar, a laundry basket, a scene frozen in a moment of life.", "Mis à jour en novembre 2026 · survole une image pour voir sa couleur d'origine": "Last updated November 2026 · hover over an image to see its original colours", "Mémoire de recherche-création · Master 2 · Université Gustave Eiffel": "Research-creation dissertation · Master 2 · Université Gustave Eiffel", "Le regard comme agent actif dans la transformation d'un environnement interactif": "The gaze as an active agent in the transformation of an interactive environment", "Conception et expérimentation d'un dispositif immersif en réalité virtuelle": "Design and experimentation of an immersive virtual reality system", "Problématique": "Research question", "Comment un dispositif de réalité virtuelle peut-il rendre perceptible le pouvoir transformateur du regard, permettant à l'utilisateur de se reconnaître comme agent actif de son environnement ?": "How can a virtual reality system make the transformative power of the gaze perceptible, allowing the user to recognise themselves as an active agent of their environment?", "Résumé": "Abstract", "Démarche": "Approach", "Lire le mémoire": "Read the dissertation", "Télécharger le PDF": "Download the PDF", "Mémoire de recherche-création (PDF)": "Research-creation dissertation (PDF)", "Curriculum Vitae": "Résumé", "Patiente": "Patient", "Télécharger le curriculum vitae (PDF)": "Download résumé (PDF)", "Modélisation": "Modelling", "Modélisation UV": "UV modelling", "Assets": "Assets", "Packs d'assets low poly": "Low poly asset packs", "Lydia Abid · 25 ans": "Lydia Abid · 25 years old", "Diplômée d'un Master Arts numériques et cultures visuelles, je conçois des mécaniques d'interaction et des environnements 3D interactifs, dans la mesure où c'est par le jeu que la perception et l'action peuvent être pensées ensemble. J'ai créé Sightrack : Primigenius, un jeu 3D en réalité virtuelle piloté par l'orientation de la tête, et travaillé comme QA tester sur Colorless, disponible sur Steam. Je cherche un premier poste de game designer ou de concepteur XR, au sein d'une équipe d'artistes et de développeurs, de telle sorte que la conception se construise à plusieurs.": "A graduate of a Master's in Digital Arts and Visual Cultures, I design interaction mechanics and interactive 3D environments, insofar as it is through play that perception and action can be thought together. I created Sightrack : Primigenius, a 3D virtual reality game driven by head orientation, and worked as a QA tester on Colorless, available on Steam. I am looking for a first position as a game designer or XR designer, within a team of artists and developers, so that design is built collectively.", "J'ai commencé par une licence d'Arts plastiques. J'ai toujours été passionnée par le numérique et par la conception d'environnements, mais je ne me pensais pas capable d'en faire, de telle sorte que j'ai d'abord expérimenté et que, même dans l'échec, j'ai appris à devenir plus efficace dans une multitude de domaines : du graphisme au numérique, de la captation vidéo à la gestion des lumières. J'ai aujourd'hui conscience des limites comme des possibilités auxquelles font réellement face un développeur, un monteur vidéo ou un concepteur d'environnements, dans la mesure où je les ai éprouvées moi-même. C'est durant ces années que j'ai expérimenté la modélisation et le dépliage UV, avant de me spécialiser en Master dans la création d'environnements et le level design, dont Sightrack : Primigenius est, à ce jour, la déclinaison la plus aboutie.": "I began with a Bachelor's degree in Fine Arts. I have always been passionate about digital media and environment design, but I did not think I was capable of doing it, so that I first experimented and, even in failure, learned to become more effective in a multitude of fields: from graphic design to digital media, from video capture to lighting management. I am now aware of the limits as well as the possibilities that a developer, a video editor or an environment designer genuinely face, insofar as I have tested them myself. It was during those years that I experimented with modelling and UV unwrapping, before specialising, during my Master's, in environment creation and level design, of which Sightrack : Primigenius is, to date, the most accomplished variation.", "Le travail d'équipe n'est pas pour moi une contrainte mais une condition : au fil de mes projets, j'ai collaboré avec des artistes comme avec des développeurs, autour d'un même objectif, de telle sorte que chaque idée trouve dans les compétences des autres le moyen de prendre forme. J'aime pousser les idées de chacun, les confronter puis les voir devenir quelque chose de jouable, et je le fais volontiers dans la bonne humeur. Je tiens à l'organisation et à la ponctualité comme à un point d'honneur, dans la mesure où le travail de chacun dépend de la fiabilité des autres.": "For me, teamwork is not a constraint but a condition: over the course of my projects, I have collaborated with artists as well as developers, around a shared goal, so that each idea finds in the skills of others the means to take shape. I enjoy pushing everyone's ideas, confronting them and then seeing them become something playable, and I do so gladly and in good spirits. I hold organisation and punctuality as a point of honour, insofar as everyone's work depends on the reliability of the others.", "Ponctuelle": "Punctual", "Mon rapport à l'IA": "My relationship with AI", "Mon positionnement est clair : on ne peut pas tout déléguer à l'IA. Elle est notre support, et nous sommes aussi le sien, dans un système d'épaulement mutuel, de telle sorte que nous avons tout à gagner à l'utiliser. Je lis, comprends et corrige ce qu'elle produit, dans la mesure où c'est de cette vigilance que dépend la qualité du résultat.": "My position is clear: we cannot delegate everything to AI. It is our support, and we are also its own, in a system of mutual support, so that we have everything to gain from using it. I read, understand and correct what it produces, insofar as the quality of the result depends on that vigilance.", "Projet évolutif de conception de jeu vidéo et de mécaniques de jeu depuis 2024": "Evolving video game and game mechanics design project since 2024", "Les déclinaisons": "The variations", "Découvrir >": "Discover >", "C'est dans ce prototype que j'ai inventé la mécanique de Sightrack et que je l'ai mise en place, avant de la décliner en réalité virtuelle.": "It is in this prototype that I invented the Sightrack mechanic and put it in place, before adapting it to virtual reality.", "Déclinaison suivante : Sightrack : Primigenius": "Next variation: Sightrack : Primigenius", "Origine du projet : Sightrack": "Origin of the project: Sightrack", "Sightrack : Primigenius est un dispositif de réalité virtuelle accompagné d'un mémoire de Master 2 en Arts numériques et cultures visuelles, Université Gustave Eiffel, 2025-2026. Il répond à la problématique formulée ci-dessus, qui engage trois directions complémentaires explorées successivement par les trois parties du mémoire.": "Sightrack : Primigenius is a virtual reality system accompanied by a Master 2 dissertation in Digital Arts and Visual Cultures, Université Gustave Eiffel, 2025-2026. It answers the research question set out above, which engages three complementary directions explored in turn by the three parts of the dissertation.", "Je l'ai conduit par l'écriture comme par la conception, de telle sorte que chaque choix de conception y devienne une épreuve.": "I carried it out through writing as much as through design, so that every design choice becomes a test.", "Ce projet relève de la recherche-création libre : le choix du sujet comme celui du support artistique sont restés entièrement à mon initiative. Je pars d'un constat : nous passons une part croissante de nos journées entourés d'écrans, sans mesurer ce qu'ils font à notre attention et à notre perception. Mon mémoire s'appuie sur les analyses de Jonathan Crary sur la temporalité 24/7 et de Byung-Chul Han sur la nuée numérique, dans la mesure où elles éclairent une saturation du regard qui s'opère sans être perçue.": "This project falls under free research-creation: both the choice of subject and that of the artistic medium were left entirely to my own initiative. I start from an observation: we spend an increasing share of our days surrounded by screens, without measuring what they do to our attention and our perception. My dissertation draws on Jonathan Crary's analyses of 24/7 temporality and Byung-Chul Han's of the digital swarm, insofar as they shed light on a saturation of the gaze that operates without being perceived.", "Ce travail n'illustre pas une thèse déjà constituée. Je le conçois comme une enquête menée conjointement par l'écriture et la conception, de telle sorte que chaque choix technique éprouve une question théorique. Le passage de l'écran à la réalité virtuelle, où la navigation par l'orientation du corps unifie perception et mouvement, en constitue le moment décisif.": "This work does not illustrate a thesis that has already been formed. I conceive it as an inquiry conducted jointly through writing and design, so that each technical choice tests a theoretical question. The shift from the screen to virtual reality, where navigation through the orientation of the body unifies perception and movement, is its decisive moment.", "Le joueur y incarne ainsi un cafard dans une cuisine humaine, dont le téléphone devient une « Boîte à Cœur Soleil » qui concentre l'ensemble du travail perceptif. L'échelle géante et l'environnement pensé comme récit obligent le regard à redevenir exploratoire, à la manière d'un paléontologue qui reconstruit un être disparu à partir de ses seules traces.": "The player thus embodies a cockroach in a human kitchen, whose phone becomes a “Boîte à Cœur Soleil” that concentrates the whole perceptual work. The giant scale and an environment conceived as a narrative force the gaze to become exploratory again, in the manner of a palaeontologist who reconstructs a vanished being from its traces alone.", "Section en préparation": "Section in preparation", "Cette section réunira mes travaux de modélisation et de dépliage UV sous Blender.": "This section will bring together my modelling and UV unwrapping work in Blender.", "Cette section réunira mes travaux de rigging sous Blender.": "This section will bring together my rigging work in Blender.", "Contenu à venir.": "Content coming soon.", "En préparation · distribution sur itch.io": "In preparation · distribution on itch.io", "Je prépare des packs d'assets low poly, pensés pour les développeurs comme pour les utilisateurs : un dépliage UV soigné, une compatibilité avec Unity (normales et orientation des faces correctes dès l'import) et une prise en main facile, dans la mesure où un pack n'a de valeur que s'il se glisse dans un projet sans effort.": "I am preparing low poly asset packs, designed for developers and users alike: careful UV unwrapping, compatibility with Unity (correct normals and face orientation from the moment of import) and easy handling, insofar as a pack is only worth something if it slips into a project effortlessly.", "Ce que je vise": "What I aim for", "Un dépliage UV propre et lisible": "Clean and readable UV unwrapping", "Une compatibilité Unity : normales et orientation des faces vérifiées": "Unity compatibility: normals and face orientation checked", "Une prise en main simple, pour les utilisateurs comme pour les développeurs": "Simple handling, for users and developers alike", "Les packs": "The packs", "Bientôt disponibles sur itch.io": "Coming soon on itch.io", "À venir": "Coming soon", "Aperçu de Sightrack : salle d'écrans lumineux vue à la première personne": "Preview of Sightrack: room of glowing screens seen in first person", "Aperçu de Sightrack : Primigenius : vue de dessus de la pièce": "Preview of Sightrack : Primigenius: top view of the room", "Sightrack a d'abord été conçu comme une mécanique, celle d'un regard qui agit sur son environnement, avant de devenir un jeu. Éprouvée sur un premier support, l'écran, où la souris simule un système de gaze tracking, elle a évolué à mesure que s'imposait la recherche de la meilleure manière de l'utiliser, dans la mesure où un regard sollicité sans répit fatigue l'œil et finit par provoquer des maux de tête, de telle sorte que le support a dû changer pour que la mécanique reste habitable.": "Sightrack was first designed as a mechanic, that of a gaze that acts on its environment, before it became a game. Tested on a first medium, the screen, where the mouse simulates a gaze tracking system, it evolved as the search for the best way of using it took hold, insofar as a gaze solicited without respite tires the eye and ends up causing headaches, so that the medium had to change for the mechanic to remain livable.", "Sightrack, dans sa version classique, est le premier prototype : jouable à la souris sur écran, il simule un système de gaze tracking et en éprouve les mécaniques de navigation. Sightrack : Primigenius en propose une version bien plus concrète, en réalité virtuelle, où la navigation est entièrement indexée sur l'orientation de la tête. Le joueur y incarne un cafard dans une cuisine humaine construite à taille réelle, qui devient géante à son échelle, de telle sorte que le point de vue du corps habité devienne le véritable cœur du dispositif.": "In its classic version, Sightrack is the first prototype: playable with the mouse on a screen, it simulates a gaze tracking system and tests its navigation mechanics. Sightrack : Primigenius offers a far more concrete version in virtual reality, where navigation is entirely indexed on head orientation. The player embodies a cockroach in a human kitchen built at real scale, which becomes giant at the player's own size, so that the point of view of the inhabited body becomes the true core of the system.", "Deux systèmes de navigation, deux histoires, deux styles : non pas deux projets distincts, mais deux étapes d'une même recherche, chacune prolongeant la précédente.": "Two navigation systems, two stories, two styles: not two separate projects but two stages of a single line of research, each extending the previous one.", "Le prototype d'origine, jouable à la souris sur écran, qui simule un système de gaze tracking. C'est ici que la mécanique a été inventée et mise en place : un raycast depuis la caméra, des objets balisés par des tags, une navigation lissée.": "The original prototype, playable with the mouse on a screen, which simulates a gaze tracking system. This is where the mechanic was invented and put in place: a raycast from the camera, objects marked with tags, smoothed navigation.", "La mécanique en réalité virtuelle, avec une navigation indexée sur l'orientation de la tête. Le joueur incarne un cafard dans une cuisine humaine à taille réelle, devenue géante à son échelle : une histoire racontée par l'espace.": "The mechanic in virtual reality, with navigation indexed on head orientation. The player embodies a cockroach in a human kitchen at real scale, made giant at the player's size: a story told through space.", "Sightrack : Primigenius est la déclinaison de Sightrack en réalité virtuelle : un jeu 3D où l'on se déplace et interagit uniquement par l'orientation de la tête, sans manette. Le choix du head tracking évite la fatigue visuelle d'un suivi des yeux et limite l'effet « Midas Touch », où tout ce que le regard touche se déclenche.": "Sightrack : Primigenius is the virtual reality variation of Sightrack: a 3D game in which one moves and interacts solely through head orientation, with no controller. The choice of head tracking avoids the visual fatigue of eye tracking and limits the “Midas Touch” effect, where everything the gaze touches gets triggered.", "Le joueur incarne un cafard explorant une cuisine humaine, en point de vue subjectif depuis le sol. L'environnement est construit à l'échelle réelle d'une cuisine, de telle sorte qu'il devient géant à la taille du joueur. Ce choix n'a rien d'arbitraire : le cafard est l'exemple même d'un être vivant apprenant à habiter un milieu qui n'a pas été conçu pour lui.": "The player embodies a cockroach exploring a human kitchen, seen in first person from floor level. The environment is built at the real scale of a kitchen, so that it becomes giant at the player's size. This choice is anything but arbitrary: the cockroach is the very example of a living being learning to inhabit an environment that was not designed for it.", "L'enjeu de ce changement d'échelle ne tient pas au gigantisme mais à la suspension de la reconnaissance immédiate des objets : une chaise cesse momentanément d'être une chaise, de telle sorte que le regard doit redevenir exploratoire. Le décor devient alors un récit muet, que le joueur reconstitue à partir des seules traces laissées par ceux qu'il ne rencontre jamais, à la manière d'un paléontologue ; le nom du projet, Primigenius, désigne d'ailleurs le mammouth laineux, connu seulement par ce qu'il a laissé.": "What this change of scale is about is not gigantism but the suspension of the immediate recognition of objects: a chair momentarily ceases to be a chair, so that the gaze has to become exploratory again. The setting then becomes a silent narrative, which the player reconstructs from the sole traces left by those they never meet, in the manner of a palaeontologist; the project's name, Primigenius, refers to the woolly mammoth, known only through what it left behind.", "Cuisine humaine à taille réelle, perçue depuis le sol à l'échelle d'un cafard": "Human kitchen at real scale, perceived from the floor at the scale of a cockroach", "Contact": "Contact"};
+  var lang='fr';
+  var PARTIES={'logos':'graphisme','affiches':'graphisme','motion-design':'graphisme'};   /* liens directs vers une partie d'une page */
+  function cur(){var h=location.hash.replace('#','');h=PARTIES[h]||h;return views.indexOf(h)<0?'home':h;}
+  function setTitle(){document.title=T[lang][cur()];}
+  function show(){
+    var h=cur();
+    views.forEach(function(v){document.getElementById(v).hidden=(v!==h);});
+    document.body.setAttribute('data-view',h);
+    setTitle();
+    var partie=location.hash.replace('#','');
+    if(PARTIES[partie])document.getElementById(partie).scrollIntoView();else window.scrollTo(0,0);
+  }
+
+  /* ---- Traduction FR / EN : le français est écrit dans la page, l'anglais vient du dictionnaire ---- */
+  var textItems=[],attrItems=[];
+  (function collect(){
+    var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,null),n;
+    while((n=w.nextNode())){
+      var p=n.parentNode.nodeName;if(p==='SCRIPT'||p==='STYLE')continue;
+      var t=n.nodeValue.trim();
+      if(t&&Object.prototype.hasOwnProperty.call(EN,t))textItems.push({n:n,fr:n.nodeValue,t:t});
+    }
+    ['alt','aria-label','title'].forEach(function(a){
+      document.querySelectorAll('['+a+']').forEach(function(el){
+        var v=el.getAttribute(a);
+        if(Object.prototype.hasOwnProperty.call(EN,v))attrItems.push({el:el,a:a,fr:v});
+      });
+    });
+  })();
+  function setLang(l){
+    lang=(l==='en')?'en':'fr';
+    document.documentElement.lang=lang;
+    textItems.forEach(function(it){
+      if(lang==='en'){
+        var lead=it.fr.match(/^\s*/)[0],trail=it.fr.match(/\s*$/)[0];
+        it.n.nodeValue=lead+EN[it.t]+trail;
+      }else{it.n.nodeValue=it.fr;}
+    });
+    attrItems.forEach(function(it){it.el.setAttribute(it.a,lang==='en'?EN[it.fr]:it.fr);});
+    document.querySelectorAll('[data-href-en]').forEach(function(a){
+      if(!a.hasAttribute('data-href-fr'))a.setAttribute('data-href-fr',a.getAttribute('href'));
+      a.setAttribute('href',lang==='en'?a.getAttribute('data-href-en'):a.getAttribute('data-href-fr'));
+    });
+    var md=document.querySelector('meta[name="description"]');if(md)md.setAttribute('content',DESC[lang]);
+    document.querySelectorAll('.langsw button').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-l')===lang?'true':'false');});
+    setTitle();
+    try{localStorage.setItem('lang',lang);}catch(e){}
+  }
+  document.querySelectorAll('.langsw button').forEach(function(b){
+    b.addEventListener('click',function(){setLang(b.getAttribute('data-l'));});
+  });
+  window.addEventListener('hashchange',show);
+  show();
+  (function initLang(){
+    var l=null;
+    try{var q=new URLSearchParams(location.search).get('lang');if(q==='en'||q==='fr')l=q;}catch(e){}
+    if(!l){try{l=localStorage.getItem('lang');}catch(e){}}
+    if(l==='en')setLang('en');
+  })();
+
+
+  document.querySelectorAll('[data-slider]').forEach(function(sl){
+    var slides=sl.querySelectorAll('.simg'),caps=sl.querySelectorAll('.cap'),zone=sl.querySelector('.p-image'),count=sl.querySelector('.count'),i=0;
+    function pad(n){return (n<10?'0':'')+n;}
+    function go(n){
+      slides[i].classList.remove('active');caps[i].classList.remove('active');
+      i=(n+slides.length)%slides.length;
+      slides[i].classList.add('active');caps[i].classList.add('active');
+      count.textContent=pad(i+1)+' / '+pad(slides.length);
+    }
+    slides.forEach(function(f){f.addEventListener('click',function(){go(i+1);});});
+    sl.querySelector('.next').addEventListener('click',function(){go(i+1);});
+    sl.querySelector('.prev').addEventListener('click',function(){go(i-1);});
+    var x0=null;
+    zone.addEventListener('touchstart',function(e){x0=e.touches.length>1||(window.visualViewport&&visualViewport.scale>1.05)?null:e.touches[0].clientX;},{passive:true});
+    zone.addEventListener('touchend',function(e){
+      if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;x0=null;
+      if(Math.abs(dx)>50)go(dx<0?i+1:i-1);
+    });
+    document.addEventListener('keydown',function(e){
+      if(sl.offsetParent===null)return;
+      if(e.key==='ArrowRight')go(i+1);
+      if(e.key==='ArrowLeft')go(i-1);
+    });
+  });
+
+  /* ---- PUZZLE : dessine le contour emboîté de chaque pièce, et le redessine
+     dès que la taille change (fenêtre, zoom, langue, téléphone) ---- */
+  var NS='http://www.w3.org/2000/svg';
+  /* cinq formes de dents, d'après les côtés du schéma : [position le long du bord, profondeur] */
+  var DENTS=[
+    [[-.97,0],[-.74,0],[-.56,.1],[-.56,.25],[-.56,.4],[-.74,.55],[-.74,.71],[-.74,.9],[-.42,1],[0,1],[.5,1],[.93,.88],[.93,.65],[.93,.45],[.73,.2],[.73,.06],[.73,.02],[.76,0],[.84,0]],
+    [[-.95,0],[-.6,0],[-.5,.06],[-.5,.15],[-.5,.32],[-.84,.58],[-.84,.72],[-.84,.8],[-.6,.97],[-.36,.98],[0,1],[.7,.95],[.98,.78],[1.05,.66],[.53,.3],[.53,.13],[.53,.04],[.7,0],[.95,0]],
+    [[-.9,0],[-.55,0],[-.3,.02],[-.34,.2],[-.37,.32],[-.66,.34],[-.66,.62],[-.66,.86],[-.36,1],[0,1],[.36,1],[.66,.86],[.66,.62],[.66,.34],[.37,.32],[.34,.2],[.3,.02],[.55,0],[.9,0]],
+    [[-.7,0],[-.5,0],[-.5,.05],[-.6,.1],[-.8,.22],[-1.02,.4],[-1.02,.55],[-1.02,.78],[-.5,.92],[.05,1],[.4,1],[.75,.9],[.8,.74],[.78,.5],[.64,.25],[.64,.12],[.64,.03],[.74,0],[.9,0]],
+    [[-.95,0],[-.7,0],[-.62,.06],[-.66,.16],[-.7,.3],[-.82,.4],[-.8,.62],[-.78,.86],[-.4,.9],[0,.9],[.5,.9],[.72,.84],[.74,.66],[.76,.5],[.66,.3],[.66,.16],[.66,.04],[.74,0],[.95,0]]
+  ];
+  var LARGE=[1.12,.95,1.3,1.05,1.4],PROF=[.92,1,.98,.9,.8];
+  var uid=0;
+  /* suite de points le long d'un tracé (sert à l'arête et aux côtés en 3D) */
+  function points(d){
+    var o=[],x=0,y=0;
+    d.replace(/([MLQC])([^MLQCZ]*)/g,function(_,c,a){
+      a=a.trim().split(/[\s,]+/).map(Number);var n,t,u,m=c==='C'?13:7;
+      if(c==='Q')for(n=1;n<=m;n++){t=n/m;u=1-t;o.push([u*u*x+2*u*t*a[0]+t*t*a[2],u*u*y+2*u*t*a[1]+t*t*a[3]]);}
+      else if(c==='C')for(n=1;n<=m;n++){t=n/m;u=1-t;o.push([u*u*u*x+3*u*u*t*a[0]+3*u*t*t*a[2]+t*t*t*a[4],u*u*u*y+3*u*u*t*a[1]+3*u*t*t*a[3]+t*t*t*a[5]]);}
+      else o.push([a[0],a[1]]);
+      x=a[a.length-2];y=a[a.length-1];
+    });
+    return o.filter(function(p,i){var q=o[(i+1)%o.length];return Math.abs(p[0]-q[0])+Math.abs(p[1]-q[1])>.15;});
+  }
+  var petitEcran=window.matchMedia('(max-width:720px)');
+  function monter(board){
+    if(board.offsetParent===null)return;
+    var els=[].slice.call(board.querySelectorAll('.piece')),D=parseFloat(getComputedStyle(board).getPropertyValue('--dent')),R=18;
+    var mini=petitEcran.matches,S=mini?board.offsetWidth/1060:1;                 /* échelle de la miniature */
+    if(mini){D=42*S;R=18*S;}
+    var P=els.map(function(e,i){return {e:e,i:i,l:e.offsetLeft,t:e.offsetTop,r:e.offsetLeft+e.offsetWidth,b:e.offsetTop+e.offsetHeight,v:e.classList.contains('p-video'),dents:{top:[],right:[],bottom:[],left:[]}};});
+    function lier(a,b,ca,cb,d,f,k){          /* deux pièces voisines partagent la même dent */
+      var long=f-d,n=long>D*14?2:1;                       /* deux dents sur les longs côtés */
+      for(var q=0;q<n;q++){
+        var h=k*3+q*2,part=long/n,g=LARGE[(h+q)%5],place=part-R*2-12*S;
+        if(place<D*2.1*g)g=place/(D*2.1);
+        if(g<.7)return;
+        var c=d+part*(q+.5)+(((h*7)%5-2)/2)*.42*(place-D*2.1*g)*.5;
+        var dent={c:c,s:a.v?1:b.v?-1:((k+q)%2?1:-1),m:h%3===0,f:DENTS[h%5],g:g,p:PROF[(h+k)%5]};
+        a.dents[ca].push(dent);b.dents[cb].push(dent);
+      }
+    }
+    var k=0,paires=[],creux='';
+    P.forEach(function(a,i){P.forEach(function(b,j){
+      if(i===j)return;
+      if(Math.abs(a.r-b.l)<=2){b.l=a.r;lier(a,b,'right','left',Math.max(a.t,b.t),Math.min(a.b,b.b),k++);if(Math.min(a.b,b.b)-Math.max(a.t,b.t)>40*S)paires.push([i,j,1,0]);}
+      if(Math.abs(a.b-b.t)<=2){b.t=a.b;lier(a,b,'bottom','top',Math.max(a.l,b.l),Math.min(a.r,b.r),k++);if(Math.min(a.r,b.r)-Math.max(a.l,b.l)>40*S)paires.push([i,j,0,1]);}
+    });});
+    P.forEach(function(p){
+      var ox=p.e.offsetLeft-D,oy=p.e.offsetTop-D;
+      function pt(x,y){return (x-ox).toFixed(2)+' '+(y-oy).toFixed(2);}
+      function bord(cote,fixe,vert,inverse){
+        var o='';
+        p.dents[cote].sort(function(a,b){return inverse?b.c-a.c:a.c-b.c;}).forEach(function(d){
+          var q=d.f.map(function(z){var u=d.c+(d.m?-z[0]:z[0])*D*d.g,w=fixe+z[1]*D*.95*d.p*d.s;return vert?pt(w,u):pt(u,w);});
+          if(d.m!==inverse)q.reverse();
+          o+='L'+q[0];for(var n=1;n<q.length;n+=3)o+='C'+q[n]+' '+q[n+1]+' '+q[n+2];
+        });
+        return o;
+      }
+      var d='M'+pt(p.l+R,p.t)+bord('top',p.t,false,false)+'L'+pt(p.r-R,p.t)+'Q'+pt(p.r,p.t)+' '+pt(p.r,p.t+R)
+        +bord('right',p.r,true,false)+'L'+pt(p.r,p.b-R)+'Q'+pt(p.r,p.b)+' '+pt(p.r-R,p.b)
+        +bord('bottom',p.b,false,true)+'L'+pt(p.l+R,p.b)+'Q'+pt(p.l,p.b)+' '+pt(p.l,p.b-R)
+        +bord('left',p.l,true,true)+'L'+pt(p.l,p.t+R)+'Q'+pt(p.l,p.t)+' '+pt(p.l+R,p.t)+'Z';
+      var L=p.e.offsetWidth+2*D,H=p.e.offsetHeight+2*D;
+      if(!p.e.querySelector('.trace')){
+        uid++;
+        var c=function(n,h){return '<svg class="calque '+n+'" aria-hidden="true">'+h+'</svg>';};
+        p.e.insertAdjacentHTML('afterbegin',c('fond','<linearGradient id="pg'+uid+'" x1="0" y1="0" x2="0" y2="1"><stop class="haut" offset="0"/><stop class="bas" offset="1"/></linearGradient><path fill="url(#pg'+uid+')"/>'));
+        p.e.insertAdjacentHTML('beforeend',c('trace','<clipPath id="pc'+uid+'"><path/></clipPath><g clip-path="url(#pc'+uid+')"></g>'));
+        board.insertAdjacentHTML('beforeend',c('ombre','<path/>'));p.e._ombre=board.lastElementChild;
+      }
+      [p.e.querySelector('.fond'),p.e.querySelector('.trace'),p.e._ombre].forEach(function(svg){svg.setAttribute('width',L);svg.setAttribute('height',H);});
+      p.e.querySelector('.fond path').setAttribute('d',d);p.e.querySelector('clipPath path').setAttribute('d',d);p.e._ombre.firstChild.setAttribute('d',d);
+      p.e._ombre.style.left=ox+'px';p.e._ombre.style.top=oy+'px';
+      /* arête : la couleur du contour, éclaircie face à la lumière (en haut à gauche), assombrie à l'opposé */
+      var pts=points(d),tons={};
+      pts.forEach(function(a,n){
+        var b=pts[(n+1)%pts.length],x=b[0]-a[0],y=b[1]-a[1],l=Math.hypot(x,y),t=Math.round((y/l*-.5+-x/l*-.86)*6);
+        tons[t]=(tons[t]||'')+'M'+a[0].toFixed(2)+' '+a[1].toFixed(2)+'L'+b[0].toFixed(2)+' '+b[1].toFixed(2);
+      });
+      p.e.querySelector('.trace g').innerHTML=Object.keys(tons).map(function(t){
+        t=+t;return '<path d="'+tons[t]+'" style="stroke:color-mix(in srgb,var(--accent) '+(t>0?100-t*5:100+t*9)+'%,'+(t>0?'#fff':'#000')+')"/>';
+      }).join('');
+      p.e._pts=pts.map(function(a){return [a[0]-L/2,a[1]-H/2];});
+      creux+='<path transform="translate('+ox+' '+oy+')" d="'+d+'"/>';
+      p.e.querySelectorAll('.simg').forEach(function(im){im.style.clipPath='path("'+d+'")';});
+    });
+    var fond=board.querySelector('.creux');
+    if(!fond){fond=document.createElementNS(NS,'svg');fond.setAttribute('class','creux');fond.setAttribute('aria-hidden','true');board.appendChild(fond);}
+    fond.innerHTML='<g class="cadre">'+creux+'</g><g class="trous">'+creux+'</g>';
+    board.classList.add('pret');
+    return paires;
+  }
+  /* ---- ANIMATION : les pièces sont des volumes qui flottent au-dessus du plateau.
+     Le défilement les amène au-dessus de leur place, puis elles descendent dedans :
+     leurs côtés s'enfoncent réellement dans l'emplacement. Même caméra pour les faces
+     (en CSS) et pour les côtés (dans la toile), donc tout reste aligné.
+     RAIDEUR et FREIN : vitesse et douceur. HAUTEUR : hauteur de vol. EPAISSEUR : épaisseur
+     des pièces. CHOC : petit recul des voisines. FLOU : flou de mouvement maximal. ---- */
+  var RAIDEUR=95,FREIN=18.5,HAUTEUR=150,EPAISSEUR=46,CHOC=50,FLOU=2.5,CAMERA=1700,calme=window.matchMedia('(prefers-reduced-motion: reduce)');
+  var COUPES=[.07,.2,.34,.48,.62,.76,.89,1];               /* tranches du dégradé sur l'épaisseur */
+  function rvb(h){h=h.trim().replace('#','');return [0,2,4].map(function(i){return parseInt(h.substr(i,2),16);});}
+  document.querySelectorAll('.puzzle').forEach(function(board){
+    var prevu=0,anim=0,avant=0,mini=false,S=1,fige=false,largeur=0,paires=[],toile=document.createElement('canvas'),ctx=toile.getContext('2d'),T={},teintes=[],
+        etat=[].map.call(board.querySelectorAll('.piece'),function(e){return {e:e,x:0,v:0,ok:false,s:[0,0,0],u:[0,0,0]};});
+    toile.className='cotes';toile.setAttribute('aria-hidden','true');board.appendChild(toile);
+    function mesurer(){
+      var W=board.offsetWidth,bord=board.getBoundingClientRect(),haut=bord.top+window.scrollY,vh=window.innerHeight,
+          page=board.closest('main'),fin=page.offsetTop+page.offsetHeight-vh-40,st=getComputedStyle(board),
+          c1=rvb(st.getPropertyValue('--cote-sombre')),c2=rvb(st.getPropertyValue('--cote-clair')),n,m;
+      teintes=[];
+      for(n=0;n<=64;n++){m=n/64;teintes.push('rgb('+c1.map(function(a,i){return Math.round(a+(c2[i]-a)*m);}).join(',')+')');}
+      mini=petitEcran.matches;S=mini?W/1060:1;
+      var dpr=window.devicePixelRatio||1,H=board.offsetHeight,cam=CAMERA*S;
+      /* ordinateur : la toile suit l'écran. Téléphone : une seule toile fixe pour tout le puzzle, rien à recaler au défilement */
+      T={haut:haut,x:-bord.left,w:document.documentElement.clientWidth,h:mini?H+120:Math.min(vh,1600)+360,vh:vh,z:mini?Math.min(dpr,3):Math.min(dpr,1.5),ep:EPAISSEUR*S,cam:cam};
+      var lw=Math.round(T.w*T.z),lh=Math.round(T.h*T.z);
+      if(toile.width!==lw||toile.height!==lh){toile.width=lw;toile.height=lh;}
+      toile.style.width=T.w+'px';toile.style.height=T.h+'px';toile.style.left=T.x+'px';toile.style.top='0px';
+      /* téléphone : tout le puzzle s'assemble pendant qu'il monte à l'écran */
+      var course=Math.max(60,Math.min(haut-vh*.1,fin));
+      etat.forEach(function(p,i){
+        var l=p.e.offsetLeft,w=p.e.offsetWidth,h=p.e.offsetHeight,t=haut+p.e.offsetTop,plein=w>W*.9,seule=p.e.classList.contains('p-suite'),
+            cote=plein?(i%2?1:-1):(l+w/2<W/2?-1:1);
+        if(mini){p.a=course*.5*i/etat.length;p.b=p.a+course*.45;}
+        else{p.b=Math.min(t-vh*.5,fin);p.a=Math.min(t-vh*.98,p.b-vh*.3);}      /* début et fin de l'emboîtement */
+        p.dx=seule?0:cote*(mini?80:plein?90:150)*S;
+        p.dy=seule?120*S:(110+(i%3)*25)*S;
+        p.r=(seule?.5:1)*cote*(i%2?1:-1)*Math.min(6,Math.max(2,3400*S/w));
+        p.rx=-Math.min(15,6000*S/h);p.ry=seule?0:-cote*Math.min(12,7000*S/w);
+        p.h=HAUTEUR*S;
+        p.cx=l+w/2;p.cy=p.e.offsetTop+h/2;
+        p.ox=W/2-p.cx;p.oy=-h/2-720*S;                          /* point de fuite : au centre, à hauteur d'œil */
+      });
+    }
+    function contact(p){                                        /* la pièce vient de s'enclencher */
+      var i=etat.indexOf(p);
+      p.u[2]-=CHOC*3*S;
+      paires.forEach(function(q){
+        var a=q[0]===i?1:q[1]===i?-1:0;if(!a)return;
+        var n=etat[a>0?q[1]:q[0]];if(!n.ok)return;
+        n.u[0]+=a*q[2]*CHOC*S;n.u[1]+=a*q[3]*CHOC*S;
+      });
+    }
+    function volume(p){                                         /* projette et éclaire les côtés d'une pièce */
+      var A=Math.PI/180,a=p.rx*p.k*A,b=p.ry*p.k*A,c=p.r*p.k*A,ca=Math.cos(a),sa=Math.sin(a),cb=Math.cos(b),sb=Math.sin(b),cc=Math.cos(c),sc=Math.sin(c),
+          pts=p.e._pts,N=pts.length,tx=p.X,ty=p.Y,tz=p.Z,
+          nx=sb,ny=-sa*cb,nz=ca*cb,H=[],B=[],i,j,X=p.cx-T.x,Y=p.cy-T.y;
+      function proj(x,y,z){var s=T.cam/(T.cam-z);return [X+p.ox+(x-p.ox)*s,Y+p.oy+(y-p.oy)*s];}
+      for(i=0;i<N;i++){
+        var u=pts[i][0]*cc-pts[i][1]*sc,v=pts[i][0]*sc+pts[i][1]*cc,     /* rotation Z, puis Y, puis X */
+            x=u*cb,z=-u*sb,y=v*ca-z*sa,zz=v*sa+z*ca+tz,e=Math.max(0,Math.min(T.ep,zz/nz));  /* le bas s'arrête au plateau */
+        x+=tx;y+=ty;
+        H.push(proj(x,y,zz));B.push(COUPES.map(function(f){return proj(x-nx*e*f,y-ny*e*f,zz-nz*e*f);}));
+      }
+      var tr=COUPES.map(function(f,n){return [n?1.02-.6*f:1.2,n,n-1];}).reverse();   /* du fond (sombre) vers la face (arête claire) */
+      tr.forEach(function(q){
+        var cour=-1;
+        for(i=0;i<N;i++){
+          j=(i+1)%N;
+          var h0=q[2]<0?H[i]:B[i][q[2]],h1=q[2]<0?H[j]:B[j][q[2]],b0=B[i][q[1]],b1=B[j][q[1]],
+              dx=h1[0]-h0[0],dy=h1[1]-h0[1],l=Math.hypot(dx,dy)||1,ux=dy/l,uy=-dx/l;
+          if(ux*(b0[0]+b1[0]-h0[0]-h1[0])+uy*(b0[1]+b1[1]-h0[1]-h1[1])<=0)continue;
+          var ton=Math.max(0,Math.min(64,Math.round((.5-ux*.36-uy*.16)*q[0]*64)));
+          if(ton!==cour){if(cour>=0){ctx.fill();ctx.stroke();}cour=ton;ctx.fillStyle=ctx.strokeStyle=teintes[ton];ctx.beginPath();}
+          ctx.moveTo(h0[0],h0[1]);ctx.lineTo(h1[0],h1[1]);ctx.lineTo(b1[0],b1[1]);ctx.lineTo(b0[0],b0[1]);ctx.closePath();
+        }
+        if(cour>=0){ctx.fill();ctx.stroke();}
+      });
+    }
+    function image(now){
+      anim=0;
+      if(board.offsetParent===null)return;
+      var dt=Math.min(.05,(now-avant)/1000||.016),y=window.scrollY,bouge=false,vol=[];avant=now;
+      etat.forEach(function(p){
+        var but=calme.matches||fige?1:Math.max(0,Math.min(1,(y-p.a)/(p.b-p.a))),n,c;
+        if(calme.matches){p.x=1;p.v=0;p.ok=true;}
+        for(n=0;n<4;n++){
+          p.v+=(RAIDEUR*(but-p.x)-FREIN*p.v)*dt/4;p.x+=p.v*dt/4;
+          for(c=0;c<3;c++){p.u[c]+=(-420*p.s[c]-24*p.u[c])*dt/4;p.s[c]+=p.u[c]*dt/4;}
+        }
+        if(!p.ok&&but>.99&&p.x>.985){p.ok=true;contact(p);}else if(p.ok&&p.x<.9)p.ok=false;
+        var repos=Math.abs(but-p.x)<.0008&&Math.abs(p.v)<.004;
+        for(c=0;c<3;c++)if(Math.abs(p.s[c])>.05||Math.abs(p.u[c])>1)repos=false;
+        if(repos){p.x=but;p.v=0;p.s=[0,0,0];p.u=[0,0,0];}else bouge=true;
+      });
+      etat.forEach(function(p){
+        var k=Math.max(0,1-p.x),e=Math.min(1,k/.3),pose=k===0&&!p.s[0]&&!p.s[1]&&!p.s[2],o=p.e._ombre;
+        e=e*e*(3-2*e);p.k=k;p.Z=p.h*e+p.s[2];
+        var g=(T.cam-p.Z)/T.cam;                               /* compense la caméra : la pièce reste sous sa place, sans cacher le texte du dessus */
+        p.X=p.ox+(p.dx*k+p.s[0]-p.ox)*g;p.Y=p.oy+(p.dy*k+p.s[1]-p.oy)*g;
+        p.e.classList.toggle('vol',k>.002);if(o)o.classList.toggle('haut-vol',k>.002);
+        p.e.style.transform=pose?'':'translate('+p.ox+'px,'+p.oy+'px) perspective('+T.cam.toFixed(1)+'px) translate('+(-p.ox)+'px,'+(-p.oy)+'px) translate3d('+p.X.toFixed(2)+'px,'+p.Y.toFixed(2)+'px,'+p.Z.toFixed(2)+'px) rotateX('+(p.rx*k).toFixed(3)+'deg) rotateY('+(p.ry*k).toFixed(3)+'deg) rotate('+(p.r*k).toFixed(3)+'deg)';
+        var f=k>.02&&!mini?Math.min(FLOU,Math.max(0,Math.abs(p.v)-.9)*1.1):0;f=Math.round(f*2)/2;
+        if(f!==p.f){p.f=f;p.e.style.filter=f?'blur('+f+'px)':'';}
+        if(o){
+          o.style.opacity=(Math.min(1,e*1.4)*.8).toFixed(3);
+          o.style.transform=e?'translate('+(p.dx*k+22*S*e).toFixed(1)+'px,'+(p.dy*k+50*S*e).toFixed(1)+'px) rotate('+(p.r*k).toFixed(2)+'deg)':'';
+        }
+        if(k>.002&&p.e._pts){var t=T.haut+p.cy+p.Y-y,d=p.e.offsetHeight/2+160;if(mini||t+d>0&&t-d<T.vh)vol.push(p);}
+      });
+      toile.style.display=vol.length?'block':'none';
+      if(vol.length){
+        T.y=mini?-60:Math.round(y-T.haut-120);
+        toile.style.transform='translateY('+T.y+'px)';
+        ctx.setTransform(T.z,0,0,T.z,0,0);ctx.clearRect(0,0,T.w,T.h);ctx.lineWidth=.8*Math.max(S,.5);ctx.lineJoin='round';
+        vol.forEach(volume);
+      }
+      /* téléphone : une fois assemblé, le puzzle ne bouge plus, pour zoomer et se déplacer tranquillement */
+      if(mini&&!fige&&etat.every(function(p){return p.ok;}))fige=true;
+      if(bouge)anim=requestAnimationFrame(image);
+    }
+    function animer(){if(!anim){avant=performance.now();anim=requestAnimationFrame(image);}}
+    function demander(){if(!prevu)prevu=requestAnimationFrame(function(){prevu=0;if(board.offsetParent===null)return;largeur=document.documentElement.clientWidth;paires=monter(board)||[];mesurer();animer();});}
+    if('ResizeObserver' in window){var ro=new ResizeObserver(demander);ro.observe(board);etat.forEach(function(p){ro.observe(p.e);});}
+    /* téléphone : la barre d'adresse qui se replie change la hauteur, pas besoin de tout redessiner */
+    window.addEventListener('resize',function(){if(!petitEcran.matches||document.documentElement.clientWidth!==largeur)demander();});
+    window.addEventListener('scroll',animer,{passive:true});
+    window.addEventListener('hashchange',function(){fige=false;etat.forEach(function(p){p.x=0;p.v=0;p.ok=false;});demander();});
+    demander();
+  });
+
+  /* ---- ACCUEIL : effet machine à écrire au survol (repris de l'ancien site) ----
+     DUREE : temps pour écrire le titre entier, en millisecondes ---- */
+  (function(){
+    var DUREE=1200;
+    document.querySelectorAll('.menu a').forEach(function(a){
+      var mot=a.querySelector('span:last-child'),minuteur=0;
+      function position(n){                       /* place le curseur juste après la n-ième lettre */
+        if(!n)return 0;
+        var z=document.createRange();z.setStart(mot.firstChild,0);z.setEnd(mot.firstChild,n);
+        return z.getBoundingClientRect().width;
+      }
+      function ecrire(){
+        if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+        clearInterval(minuteur);
+        var texte=mot.textContent,n=0;
+        function lettre(){mot.setAttribute('data-tape',texte.slice(0,n));mot.style.setProperty('--curseur',position(n)+'px');}
+        lettre();a.classList.add('tape');
+        minuteur=setInterval(function(){n++;lettre();if(n>=texte.length)clearInterval(minuteur);},DUREE/texte.length);
+      }
+      function effacer(){clearInterval(minuteur);a.classList.remove('tape');}
+      if(window.matchMedia('(hover: hover)').matches){a.addEventListener('mouseenter',ecrire);a.addEventListener('mouseleave',effacer);}
+      a.addEventListener('focus',function(){if(a.matches(':focus-visible'))ecrire();});
+      a.addEventListener('blur',effacer);a.addEventListener('click',effacer);
+    });
+  })();
+
+  var lb=document.getElementById('lb'),im=lb.querySelector('img');
+  /* Graphisme : cadre d'attente tant que le fichier n'est pas dans le dossier */
+  document.querySelectorAll('.visuel').forEach(function(f){
+    var m=f.querySelector('img,video');
+    function vide(){f.classList.add('vide');}
+    m.addEventListener('error',vide);
+    if(m.tagName==='IMG'&&m.complete&&m.currentSrc&&!m.naturalWidth)vide();
+    if(m.tagName==='VIDEO'&&m.error)vide();
+  });
+  document.querySelectorAll('.gallery img,.visuel img').forEach(function(i){
+    i.addEventListener('click',function(){im.src=i.src;im.alt=i.alt;lb.style.display='flex';});
+  });
+  lb.addEventListener('click',function(){lb.style.display='none';});
+})();
+</script>
+</body>
+</html>
