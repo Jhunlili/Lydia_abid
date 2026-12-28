@@ -23,11 +23,11 @@
 :root{
   --titre:"Dela Gothic One",Impact,sans-serif;
   --texte:"Acumin Variable Concept","acumin-variable","Roboto",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --h1:112px; --h2:72px; --h3:34px; --intro:26px; --corps:20px; --bouton:17px; --legende:16px;
+  --h1:128px; --h2:88px; --h3:40px; --intro:30px; --corps:24px; --bouton:20px; --legende:19px;
   --apres-h1:32px; --apres-titre:24px;
   --pad:clamp(20px,3.4vw,72px);   /* marge des bords de l'écran */
   --gap:clamp(28px,4vw,84px);     /* espace entre les deux moitiés */
-  --max:1640px;                   /* largeur maximale des pages */
+  --max:1760px;                   /* largeur maximale des pages */
   --line:#2a2a2a;
   --accent:#fff;
 }
@@ -43,7 +43,7 @@ a:focus-visible,button:focus-visible{outline:2px solid currentColor;outline-offs
 /* ---------- TEXTE : justifié, interligne 1,5 ---------- */
 p{margin-bottom:24px}
 p:last-child{margin-bottom:0}
-p,ul.plain li,.tl .s,.skill span,.why,.bdesc{text-align:justify;text-justify:inter-word;line-height:1.5;hyphens:auto;-webkit-hyphens:auto}
+p,.tl .s,.why,.bdesc{text-align:justify;text-justify:inter-word;line-height:1.5;hyphens:auto;-webkit-hyphens:auto}
 .meta,.vcap,.kicker,.msub{text-align:left;hyphens:manual;-webkit-hyphens:manual}
 
 /* ---------- CLIQUABLE : précédé de « > » ---------- */
@@ -79,16 +79,15 @@ body[data-view="home"] .langsw{right:var(--pad)}
 /* ---------- EN-TÊTE DES PAGES ---------- */
 .back{display:inline-block;color:#aaa;margin-bottom:clamp(30px,3.4vw,60px);padding:6px 0}
 .back:hover{color:var(--accent)}
-.head{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);column-gap:var(--gap);row-gap:var(--apres-titre);align-items:end;padding-bottom:clamp(22px,2.2vw,38px);border-bottom:1px solid var(--line)}
+.head{display:grid;grid-template-columns:minmax(0,1fr);column-gap:var(--gap);row-gap:var(--apres-titre);align-items:end;padding-bottom:clamp(22px,2.2vw,38px);border-bottom:1px solid var(--line)}
 .meta{opacity:.8}
 .head .meta{margin:0}
 .kicker{color:var(--accent);margin-bottom:18px}
 .msub{opacity:.8}
 /* Pages Sightrack : sous-titre en italique sous le titre */
-#sightrack .head,#sightrack-pc .head,#primigenius .head,#memoire .head{grid-template-columns:minmax(0,1fr)}
 #sightrack .meta,#sightrack-pc .meta,#primigenius .meta{font-style:italic;max-width:none}
 /* Badge « Projet actif », sous le sélecteur de langue */
-.actif{position:absolute;top:calc(var(--pad) + 58px);right:calc(max(0px,(100% - var(--max))/2) + var(--pad));border:1px solid #3ecf8e;color:#3ecf8e;padding:6px 14px;font-size:var(--bouton);font-weight:600;line-height:1.5}
+.actif{position:absolute;top:calc(var(--pad) + 66px);right:calc(max(0px,(100% - var(--max))/2) + var(--pad));border:1px solid #3ecf8e;color:#3ecf8e;padding:6px 14px;font-size:var(--bouton);font-weight:600;line-height:1.5}
 .plogo{margin-bottom:18px}
 .plogo svg{width:74px;height:auto;display:block}
 .plogo .lb{fill:#f0a030}
@@ -99,7 +98,7 @@ footer.foot{margin-top:70px;opacity:.6}
 
 /* ---------- LISTES, ÉTIQUETTES, BOUTONS ---------- */
 ul.plain{list-style:none}
-ul.plain li{padding:4px 0 4px 26px;position:relative}
+ul.plain li{padding:5px 0 5px 1.4em;position:relative}
 ul.plain li::before{content:">";position:absolute;left:0;opacity:.6}
 .tags{display:flex;flex-wrap:wrap;gap:10px}
 .tag{display:inline-block;border:1px solid var(--tagline,currentColor);color:var(--tagtext,inherit);padding:8px 18px;line-height:1.3}
@@ -125,7 +124,7 @@ ul.plain li::before{content:">";position:absolute;left:0;opacity:.6}
 /* ---------- PUZZLE (pages Sightrack et Primigenius) ----------
    Les pièces remplissent la grille sans vide. Le script « PUZZLE » dessine les
    emboîtements ; --dent règle leur taille. */
-.puzzle{--dent:42px;--px:58px;--py:58px;position:relative;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));margin-top:clamp(36px,3.6vw,64px)}
+.puzzle{--dent:54px;--px:66px;--py:72px;position:relative;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));margin-top:clamp(36px,3.6vw,64px)}
 .piece{position:relative;min-width:0;padding:var(--py) var(--px);transition:transform .8s cubic-bezier(.2,.8,.2,1)}
 .puzzle:not(.pret) .piece{outline:1px solid var(--accent)}
 /* chaque pièce arrive légèrement décalée, puis s'emboîte */
@@ -147,12 +146,12 @@ ul.plain li::before{content:">";position:absolute;left:0;opacity:.6}
 .cap.active{visibility:visible}
 .cap .n{display:block;color:var(--accent);margin-bottom:4px}
 .cap strong{display:block;line-height:1.3;margin-bottom:8px}
-.cap .why{display:block;opacity:.88}
+.cap .why{display:block}
 .slidebar{display:flex;justify-content:space-between;align-items:center;margin-top:20px;padding-top:14px;border-top:1px solid var(--line)}
 .slidebar button{color:var(--tagtext,inherit);background:none;border:1px solid var(--tagline,currentColor);padding:8px 20px;cursor:pointer}
 .slidebar .count{opacity:.8}
 
-@media(max-width:1200px){.puzzle{--dent:34px;--px:44px;--py:52px}}
+@media(max-width:1320px){.puzzle{--dent:42px;--px:52px;--py:60px}}
 
 /* découpe des pièces, sur 12 colonnes */
 #sightrack-pc .piece:nth-child(-n+4){grid-column:span 6}
@@ -161,10 +160,12 @@ ul.plain li::before{content:">";position:absolute;left:0;opacity:.6}
 #primigenius .piece:nth-child(1){grid-column:1/span 6}
 #primigenius .piece:nth-child(2){grid-column:7/span 6;grid-row:1/span 2}
 #primigenius .piece:nth-child(3){grid-column:1/span 6}
-#primigenius .piece:nth-child(4),#primigenius .piece:nth-child(7){grid-column:span 5}
-#primigenius .piece:nth-child(5),#primigenius .piece:nth-child(6){grid-column:span 7}
-.puzzle .p-image{grid-column:span 7}
-.puzzle .p-legende{grid-column:span 5}
+#primigenius .piece:nth-child(n+4),.puzzle .p-image,.puzzle .p-legende{grid-column:span 6}
+/* écrans larges : découpe décalée */
+@media(min-width:1540px){
+  #primigenius .piece:nth-child(4),#primigenius .piece:nth-child(7),#primigenius .p-legende:nth-child(n),#sightrack-pc .p-legende:nth-child(n){grid-column:span 5}
+  #primigenius .piece:nth-child(5),#primigenius .piece:nth-child(6),#primigenius .p-image:nth-child(n),#sightrack-pc .p-image:nth-child(n){grid-column:span 7}
+}
 
 /* ---------- À PROPOS ---------- */
 .contactbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:22px 0}
@@ -174,18 +175,18 @@ ul.plain li::before{content:">";position:absolute;left:0;opacity:.6}
 .aboutrow{break-inside:avoid;border-top:1px solid var(--line);padding:26px 0 32px}
 
 /* ---------- CV ---------- */
-.skills{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-.skill{border:1px solid #fff;padding:18px;display:flex;flex-direction:column;gap:6px}
+.skills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.skill{border:1px solid #fff;padding:24px;display:flex;flex-direction:column;gap:6px}
 .skill strong{line-height:1.2}
 .skill span{opacity:.85}
 .cvgrid{grid-template-rows:auto auto 1fr}
 .cvgrid .exp{grid-column:2;grid-row:1/span 3}
 .tl{list-style:none}
-.tl li{display:grid;grid-template-columns:8.2em minmax(0,1fr);gap:18px;padding:14px 0;border-top:1px solid var(--line)}
+.tl li{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;padding:18px 0;border-top:1px solid var(--line)}
 .tl li:last-child{border-bottom:1px solid var(--line)}
 .tl .d{opacity:.7;line-height:1.7}
 .tl b{display:block}
-.tl .s{display:block;opacity:.85;}
+.tl .s{display:block}
 
 /* ---------- SIGHTRACK : branchements ---------- */
 /* une barre verticale, un trait plein qui la traverse, puis des pointillés jusqu'à la carte
@@ -208,7 +209,7 @@ a.bcard:hover{background:#0d0d0d}
 .bcard>.bmeta{letter-spacing:.08em;text-transform:uppercase;opacity:.85;margin-top:clamp(20px,2.2vw,40px);margin-bottom:8px}
 .bmeta .mtag{border-color:var(--c);color:var(--c)}
 .bcard strong{line-height:1.25;}
-.bcard>.bdesc{margin-top:14px;opacity:.9}
+.bcard>.bdesc{margin-top:14px}
 .bcard>.bgo{text-align:right;margin-top:14px;margin-bottom:22px;color:var(--c)}
 .b-soon .bcard{display:block;border-style:dashed;padding-bottom:24px}
 .b-soon .bcard strong,.b-soon .bcard span{display:block}
@@ -249,35 +250,34 @@ h2.title,.mtitle{font-size:var(--h2);line-height:1.1;letter-spacing:-.01em}
 h3,.plabel{font-size:var(--h3);line-height:1.2;margin-bottom:var(--apres-titre)}
 /* Introductions */
 .meta,.msub,.problematique{font-size:var(--intro);font-weight:300;line-height:1.5}
-/* Un paragraphe ne dépasse pas 660 px (la section, elle, garde toute sa largeur) */
-p,ul.plain li,.tl .s,.why,.bdesc{max-width:660px}
+/* Un paragraphe ne dépasse pas 800 px (la section, elle, garde toute sa largeur) */
+p,ul.plain li,.tl .s,.why,.bdesc{max-width:800px}
 /* Boutons et navigation */
 .btn,.back,.bgo,.langsw,.langsw button,.slidebar button{font-family:var(--texte);font-size:var(--bouton);font-weight:600}
 /* Accueil : les liens « > » gardent leur grande taille, en Acumin */
-.menu a{font-size:clamp(28px,4.4vw,52px);font-weight:300}
+.menu a{font-size:clamp(30px,5vw,68px);font-weight:300}
 /* Légendes et petites mentions */
-.vcap,.cap .n,.cap .why,.slidebar .count,.vtag .tag,.mtag,.bmeta,.tl .d,.skill span,.menu .label,.menu .sub,.homecontact,footer.foot{font-size:var(--legende);font-weight:400;line-height:1.5}
+.vcap,.cap .n,.slidebar .count,.vtag .tag,.mtag,.bmeta,.tl .d,.menu .label,.menu .sub,.homecontact,footer.foot{font-size:var(--legende);font-weight:400;line-height:1.5}
 /* Petits intitulés (ne sont pas des H1, H2 ou H3) */
-.cap strong,.skill strong,.tl b,.lnk{font-size:var(--corps);font-weight:600}
+.cap strong,.skill strong,.tl b,.lnk{font-size:calc(var(--corps) + 2px);font-weight:600}
 .bcard strong{font-size:var(--h3);font-weight:600}
 
 /* Tablette, puis mobile */
-@media(max-width:1320px){:root{--h1:84px;--h2:56px;--h3:30px;--intro:24px;--corps:19px}}
+@media(max-width:1320px){:root{--h1:min(96px,11.8vw);--h2:64px;--h3:34px;--intro:27px;--corps:22px;--bouton:19px;--legende:18px}}
 @media(max-width:720px){
-  :root{--h1:44px;--h2:min(36px,9.6vw);--h3:clamp(22px,6.7vw,24px);--intro:21px;--corps:18px;--bouton:16px;--legende:15px;--apres-h1:24px;--apres-titre:16px}
+  :root{--h1:48px;--h2:min(40px,9.6vw);--h3:clamp(22px,6.7vw,26px);--intro:23px;--corps:20px;--bouton:18px;--legende:17px;--apres-h1:24px;--apres-titre:16px}
 }
 /* Très petits écrans : le nom passe sur deux lignes au lieu de toucher FR / EN */
-@media(max-width:440px){h1.name{max-width:calc(100% - 120px)}}
+@media(max-width:480px){h1.name{max-width:calc(100% - 120px)}}
 
 /* ---------- TABLETTE ET TÉLÉPHONE : une seule colonne ---------- */
-@media(max-width:960px){
+@media(max-width:1100px){
   .duo,.head{grid-template-columns:minmax(0,1fr)}
   .flow,.about{columns:1}
   .cvgrid{grid-template-rows:none}
   .cvgrid .exp,.memgrid .dem{grid-column:1;grid-row:auto}
   .memgrid{grid-template-rows:none}
-  .puzzle{--dent:34px;--px:40px;--py:50px}
-  #primigenius .puzzle .piece,#sightrack-pc .puzzle .piece{grid-column:1/-1;grid-row:auto}
+  #primigenius .puzzle .piece:nth-child(n),#sightrack-pc .puzzle .piece:nth-child(n){grid-column:1/-1;grid-row:auto}
   .skills{grid-template-columns:repeat(2,minmax(0,1fr))}
   .bcard{display:block}
   .bimg{height:auto;margin-bottom:0}
@@ -285,17 +285,13 @@ p,ul.plain li,.tl .s,.why,.bdesc{max-width:660px}
   .pdfframe{height:1000px}
 }
 @media(max-width:720px){
-  .puzzle{--dent:26px;--px:20px;--py:42px}
+  .puzzle{--dent:32px;--px:20px;--py:50px}
   .p-video{padding:2px 2px 0}
-  #sightrack .back{margin-bottom:76px}
+  #sightrack .back{margin-bottom:88px}
   .branch{--e:2px;--w:58px}
-  .tl li{grid-template-columns:minmax(0,1fr);gap:2px}
   .pdfframe{display:none}
 }
 @media(max-width:480px){.skills{grid-template-columns:minmax(0,1fr)}}
-@media(min-width:961px) and (max-width:1150px){
-  #primigenius .puzzle .piece:nth-child(n+4),#sightrack-pc .puzzle .piece:nth-child(n+6){grid-column:span 6}
-}
 @media(max-width:374px){.puzzle{--px:10px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.simg{animation:none}.piece{transition:none}.piece.libre{transform:none}}
 </style>
