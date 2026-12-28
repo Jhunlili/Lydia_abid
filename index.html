@@ -38,7 +38,7 @@ body{position:relative;line-height:1.5;background:#000;color:#fff;min-height:100
 a{color:inherit;text-decoration:none}
 a:focus-visible,button:focus-visible{outline:2px solid currentColor;outline-offset:4px}
 /* Largeur maximale commune : au zoom arrière, texte et images gardent leurs proportions */
-.view{padding:var(--pad);width:100%;max-width:var(--max);margin-left:auto;margin-right:auto;overflow-x:clip}
+.view{padding:var(--pad) calc(max(0px,(100% - var(--max))/2) + var(--pad));width:100%;overflow:clip}
 
 /* ---------- TEXTE : justifié, interligne 1,5 ---------- */
 p{margin-bottom:24px}
@@ -56,7 +56,7 @@ a.btn::before,.lnk::before,a.bcard strong::before{content:"> "}
 .bloc{margin-top:clamp(36px,3.6vw,64px)}
 
 /* ---------- ACCUEIL (mise en page d'origine) ---------- */
-#home{--pad:clamp(20px,3vw,40px);max-width:none;display:flex;flex-direction:column;min-height:100vh;min-height:100svh;line-height:1.6}
+#home{--pad:clamp(20px,3vw,40px);padding:var(--pad);display:flex;flex-direction:column;min-height:100vh;min-height:100svh;line-height:1.6}
 .menu{margin-top:clamp(40px,8vw,90px)}
 .menu a{display:grid;grid-template-columns:clamp(40px,5vw,70px) 1fr;line-height:1.35}
 .menu a:hover,.menu a:focus-visible{color:#ff2d2d}
@@ -123,17 +123,19 @@ ul.plain li::before{content:">";position:absolute;left:0;opacity:.6}
 
 /* ---------- PUZZLE (pages Sightrack et Primigenius) ----------
    Les pièces remplissent la grille sans vide. Le script « PUZZLE » dessine les
-   emboîtements ; --dent règle leur taille. */
-.puzzle{--dent:54px;--px:66px;--py:72px;position:relative;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));margin-top:clamp(36px,3.6vw,64px)}
-.piece{position:relative;min-width:0;padding:var(--py) var(--px);transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+   emboîtements ; --dent règle leur taille, --trait leur épaisseur.
+   --fond : couleur de la page, pour que les pièces soient pleines en mouvement. */
+.puzzle{--trait:5px;--dent:54px;--px:66px;--py:72px;position:relative;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));margin-top:clamp(36px,3.6vw,64px)}
+.piece{position:relative;min-width:0;padding:var(--py) var(--px)}
 .puzzle:not(.pret) .piece{outline:1px solid var(--accent)}
-/* chaque pièce arrive légèrement décalée, puis s'emboîte */
-.piece.libre{transform:translate(var(--dx,0),var(--dy,0))}
-.trace{position:absolute;left:calc(var(--dent)*-1);top:calc(var(--dent)*-1);overflow:visible;pointer-events:none;fill:none;stroke:var(--accent);stroke-width:2px;stroke-linejoin:round}
+.trace{position:absolute;left:calc(var(--dent)*-1);top:calc(var(--dent)*-1);overflow:visible;pointer-events:none;fill:var(--fond,#000);stroke:var(--accent);stroke-width:var(--trait);stroke-linejoin:round}
 .piece>:not(.trace):not(.simg){position:relative}
-.p-video{padding:2px 2px 0}
+.p-video{padding:3px 3px 0}
 .p-video .trace{fill:#000}
-.p-video .video{border:0;border-radius:14px 14px 0 0;overflow:hidden}
+.p-image .trace{fill:none}
+#sightrack-pc{--fond:#030b1c}
+#primigenius{--fond:#0b0603}
+.p-video .video{border:0;border-radius:16px 16px 0 0;overflow:hidden}
 .p-video .vcap{padding:0 28px 14px}
 .p-image{padding:0}
 .p-image::before{content:"";display:block;padding-top:62.5%}
@@ -285,15 +287,15 @@ p,ul.plain li,.tl .s,.why,.bdesc{max-width:800px}
   .pdfframe{height:1000px}
 }
 @media(max-width:720px){
-  .puzzle{--dent:32px;--px:20px;--py:50px}
-  .p-video{padding:2px 2px 0}
+  .puzzle{--trait:4px;--dent:32px;--px:20px;--py:52px}
+  .p-video{padding:3px 3px 0}
   #sightrack .back{margin-bottom:88px}
   .branch{--e:2px;--w:58px}
   .pdfframe{display:none}
 }
 @media(max-width:480px){.skills{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:374px){.puzzle{--px:10px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.simg{animation:none}.piece{transition:none}.piece.libre{transform:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.simg{animation:none}}
 </style>
 </head>
 <body data-view="home">
@@ -816,17 +818,29 @@ p,ul.plain li,.tl .s,.why,.bdesc{max-width:800px}
   /* ---- PUZZLE : dessine le contour emboîté de chaque pièce, et le redessine
      dès que la taille change (fenêtre, zoom, langue, téléphone) ---- */
   var NS='http://www.w3.org/2000/svg';
-  /* forme d'une dent, tracée d'après le schéma : [position le long du bord, profondeur] */
-  var DENT=[[-.97,0],[-.74,0],[-.56,.1],[-.56,.25],[-.56,.4],[-.74,.55],[-.74,.71],[-.74,.9],[-.42,1],[0,1],[.5,1],[.93,.88],[.93,.65],[.93,.45],[.73,.2],[.73,.06],[.73,.02],[.76,0],[.84,0]];
+  /* cinq formes de dents, d'après les côtés du schéma : [position le long du bord, profondeur] */
+  var DENTS=[
+    [[-.97,0],[-.74,0],[-.56,.1],[-.56,.25],[-.56,.4],[-.74,.55],[-.74,.71],[-.74,.9],[-.42,1],[0,1],[.5,1],[.93,.88],[.93,.65],[.93,.45],[.73,.2],[.73,.06],[.73,.02],[.76,0],[.84,0]],
+    [[-.95,0],[-.6,0],[-.5,.06],[-.5,.15],[-.5,.32],[-.84,.58],[-.84,.72],[-.84,.8],[-.6,.97],[-.36,.98],[0,1],[.7,.95],[.98,.78],[1.05,.66],[.53,.3],[.53,.13],[.53,.04],[.7,0],[.95,0]],
+    [[-.9,0],[-.55,0],[-.3,.02],[-.34,.2],[-.37,.32],[-.66,.34],[-.66,.62],[-.66,.86],[-.36,1],[0,1],[.36,1],[.66,.86],[.66,.62],[.66,.34],[.37,.32],[.34,.2],[.3,.02],[.55,0],[.9,0]],
+    [[-.7,0],[-.5,0],[-.5,.05],[-.6,.1],[-.8,.22],[-1.02,.4],[-1.02,.55],[-1.02,.78],[-.5,.92],[.05,1],[.4,1],[.75,.9],[.8,.74],[.78,.5],[.64,.25],[.64,.12],[.64,.03],[.74,0],[.9,0]],
+    [[-.95,0],[-.7,0],[-.62,.06],[-.66,.16],[-.7,.3],[-.82,.4],[-.8,.62],[-.78,.86],[-.4,.9],[0,.9],[.5,.9],[.72,.84],[.74,.66],[.76,.5],[.66,.3],[.66,.16],[.66,.04],[.74,0],[.95,0]]
+  ];
+  var LARGE=[1.12,.95,1.3,1.05,1.4],PROF=[.92,1,.98,.9,.8];
   function monter(board){
     if(board.offsetParent===null)return;
-    var els=[].slice.call(board.querySelectorAll('.piece')),D=parseFloat(getComputedStyle(board).getPropertyValue('--dent')),R=14;
+    var els=[].slice.call(board.querySelectorAll('.piece')),D=parseFloat(getComputedStyle(board).getPropertyValue('--dent')),R=18;
     var P=els.map(function(e){return {e:e,l:e.offsetLeft,t:e.offsetTop,r:e.offsetLeft+e.offsetWidth,b:e.offsetTop+e.offsetHeight,v:e.classList.contains('p-video'),dents:{top:[],right:[],bottom:[],left:[]}};});
     function lier(a,b,ca,cb,d,f,k){          /* deux pièces voisines partagent la même dent */
-      if(f-d<D*2.4+R*2)return;
-      var jeu=((k*7)%5-2)*.06*(f-d-D*2.4-R*2),sens=a.v?1:b.v?-1:(k%2?1:-1),m=k%3===0;
-      var c=(d+f)/2+jeu;
-      a.dents[ca].push({c:c,s:sens,m:m});b.dents[cb].push({c:c,s:sens,m:m});
+      var long=f-d,n=long>D*14?2:1;                       /* deux dents sur les longs côtés */
+      for(var q=0;q<n;q++){
+        var h=k*3+q*2,part=long/n,g=LARGE[(h+q)%5],place=part-R*2-12;
+        if(place<D*2.1*g)g=place/(D*2.1);
+        if(g<.7)return;
+        var c=d+part*(q+.5)+(((h*7)%5-2)/2)*.42*(place-D*2.1*g)*.5;
+        var dent={c:c,s:a.v?1:b.v?-1:((k+q)%2?1:-1),m:h%3===0,f:DENTS[h%5],g:g,p:PROF[(h+k)%5]};
+        a.dents[ca].push(dent);b.dents[cb].push(dent);
+      }
     }
     var k=0;
     P.forEach(function(a,i){P.forEach(function(b,j){
@@ -840,7 +854,7 @@ p,ul.plain li,.tl .s,.why,.bdesc{max-width:800px}
       function bord(cote,fixe,vert,inverse){
         var o='';
         p.dents[cote].sort(function(a,b){return inverse?b.c-a.c:a.c-b.c;}).forEach(function(d){
-          var q=DENT.map(function(z){var u=d.c+(d.m?-z[0]:z[0])*D,w=fixe+z[1]*D*.97*d.s;return vert?pt(w,u):pt(u,w);});
+          var q=d.f.map(function(z){var u=d.c+(d.m?-z[0]:z[0])*D*d.g,w=fixe+z[1]*D*.95*d.p*d.s;return vert?pt(w,u):pt(u,w);});
           if(d.m!==inverse)q.reverse();
           o+='L'+q[0];for(var n=1;n<q.length;n+=3)o+='C'+q[n]+' '+q[n+1]+' '+q[n+2];
         });
@@ -859,22 +873,48 @@ p,ul.plain li,.tl .s,.why,.bdesc{max-width:800px}
       svg.setAttribute('width',p.e.offsetWidth+2*D);svg.setAttribute('height',p.e.offsetHeight+2*D);
       svg.firstChild.setAttribute('d',d);
       p.e.querySelectorAll('.simg').forEach(function(im){im.style.clipPath='path("'+d+'")';});
-      var w=board.offsetWidth,plein=p.e.offsetWidth>w*.9;
-      p.e.style.setProperty('--dx',plein?'0px':((p.l+p.r)/2<w/2?'-18px':'18px'));
-      p.e.style.setProperty('--dy',plein?'22px':'10px');
     });
     board.classList.add('pret');
   }
+  /* ---- ANIMATION : les pièces sont détachées, le défilement les raccroche.
+     Chaque pièce suit le défilement avec un ressort (RAIDEUR, FREIN) : elle prend de la vitesse,
+     ralentit, puis s'enclenche. En remontant, elle se détache à nouveau. ---- */
+  var RAIDEUR=95,FREIN=15,calme=window.matchMedia('(prefers-reduced-motion: reduce)');
   document.querySelectorAll('.puzzle').forEach(function(board){
-    var prevu=0;
-    function demander(){if(!prevu)prevu=requestAnimationFrame(function(){prevu=0;monter(board);});}
-    if('ResizeObserver' in window){var ro=new ResizeObserver(demander);ro.observe(board);board.querySelectorAll('.piece').forEach(function(e){ro.observe(e);});}
-    window.addEventListener('resize',demander);window.addEventListener('hashchange',demander);
-    demander();
-    if('IntersectionObserver' in window){
-      var io=new IntersectionObserver(function(l){l.forEach(function(x){if(x.isIntersecting){x.target.classList.remove('libre');io.unobserve(x.target);}});},{threshold:.15});
-      board.querySelectorAll('.piece').forEach(function(e){e.classList.add('libre');io.observe(e);});
+    var prevu=0,anim=0,avant=0,etat=[].map.call(board.querySelectorAll('.piece'),function(e){return {e:e,x:0,v:0};});
+    function mesurer(){
+      var W=board.offsetWidth,petit=W<720,haut=board.getBoundingClientRect().top+window.scrollY,vh=window.innerHeight,
+          page=board.closest('main'),fin=page.offsetTop+page.offsetHeight-vh-40;
+      etat.forEach(function(p,i){
+        var l=p.e.offsetLeft,w=p.e.offsetWidth,t=haut+p.e.offsetTop,plein=w>W*.9,
+            cote=plein?(i%2?1:-1):(l+w/2<W/2?-1:1);
+        p.b=Math.min(t-vh*.5,fin);p.a=Math.min(t-vh*.98,p.b-vh*.3);      /* début et fin de l'emboîtement */
+        p.dx=cote*(petit?46:plein?90:150);
+        p.dy=petit?80:110+(i%3)*25;
+        p.r=cote*(i%2?1:-1)*Math.min(petit?4:7,Math.max(2,3400/w));
+      });
     }
+    function image(now){
+      anim=0;
+      if(board.offsetParent===null)return;
+      var dt=Math.min(.05,(now-avant)/1000||.016),y=window.scrollY,bouge=false;avant=now;
+      etat.forEach(function(p){
+        var but=calme.matches?1:Math.max(0,Math.min(1,(y-p.a)/(p.b-p.a)));
+        if(calme.matches){p.x=1;p.v=0;}
+        for(var n=0;n<4;n++){p.v+=(RAIDEUR*(but-p.x)-FREIN*p.v)*dt/4;p.x+=p.v*dt/4;}
+        if(Math.abs(but-p.x)<.0008&&Math.abs(p.v)<.004){p.x=but;p.v=0;}else bouge=true;
+        var k=1-p.x;
+        p.e.style.transform=k===0?'':'translate3d('+(p.dx*k).toFixed(2)+'px,'+(p.dy*k).toFixed(2)+'px,0) rotate('+(p.r*k).toFixed(3)+'deg)';
+      });
+      if(bouge)anim=requestAnimationFrame(image);
+    }
+    function animer(){if(!anim){avant=performance.now();anim=requestAnimationFrame(image);}}
+    function demander(){if(!prevu)prevu=requestAnimationFrame(function(){prevu=0;if(board.offsetParent===null)return;monter(board);mesurer();animer();});}
+    if('ResizeObserver' in window){var ro=new ResizeObserver(demander);ro.observe(board);etat.forEach(function(p){ro.observe(p.e);});}
+    window.addEventListener('resize',demander);
+    window.addEventListener('scroll',animer,{passive:true});
+    window.addEventListener('hashchange',function(){etat.forEach(function(p){p.x=0;p.v=0;});demander();});
+    demander();
   });
 
   var lb=document.getElementById('lb'),im=lb.querySelector('img');
