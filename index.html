@@ -88,6 +88,8 @@ body[data-view="home"] .langsw{right:var(--pad)}
 #sightrack .meta,#sightrack-pc .meta,#primigenius .meta{font-style:italic;max-width:none}
 /* Badge « Projet actif », sous le sélecteur de langue */
 .actif{position:absolute;top:calc(var(--pad) + 66px);right:calc(max(0px,(100% - var(--max))/2) + var(--pad));border:1px solid #3ecf8e;color:#3ecf8e;padding:6px 14px;font-size:var(--bouton);font-weight:600;line-height:1.5}
+.titre{display:flex;flex-wrap:wrap;align-items:center;gap:10px clamp(14px,2.4vw,36px)}
+.titre .actif{position:static}
 .plogo{margin-bottom:18px}
 .plogo svg{width:74px;height:auto;display:block}
 .plogo .lb{fill:#f0a030}
@@ -123,18 +125,45 @@ ul.plain li::before{content:">";position:absolute;left:0;opacity:.6}
 
 /* ---------- PUZZLE (pages Sightrack et Primigenius) ----------
    Les pièces remplissent la grille sans vide. Le script « PUZZLE » dessine les
-   emboîtements ; --dent règle leur taille, --trait leur épaisseur.
-   --fond : couleur de la page, pour que les pièces soient pleines en mouvement. */
-.puzzle{--trait:5px;--dent:54px;--px:66px;--py:72px;position:relative;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));margin-top:clamp(36px,3.6vw,64px)}
+   emboîtements ; --dent règle leur taille, --trait leur épaisseur. */
+.puzzle{isolation:isolate;--trait:5px;--dent:54px;--px:66px;--py:72px;position:relative;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));margin-top:clamp(36px,3.6vw,64px)}
 .piece{position:relative;min-width:0;padding:var(--py) var(--px)}
 .puzzle:not(.pret) .piece{outline:1px solid var(--accent)}
-.trace{position:absolute;left:calc(var(--dent)*-1);top:calc(var(--dent)*-1);overflow:visible;pointer-events:none;fill:var(--fond,#000);stroke:var(--accent);stroke-width:var(--trait);stroke-linejoin:round}
-.piece>:not(.trace):not(.simg){position:relative}
+/* une pièce = une ombre, une tranche (l'épaisseur), une surface, puis un biseau et un contour */
+.calque{position:absolute;left:calc(var(--dent)*-1);top:calc(var(--dent)*-1);overflow:visible;pointer-events:none}
+.calque path{stroke-linejoin:round}
+.creux{position:absolute;left:0;top:0;width:100%;height:100%;z-index:-1;overflow:visible;pointer-events:none}
+.creux path{fill:rgba(0,0,0,.5);stroke:var(--line);stroke-width:3px}
+.ombre{opacity:0}
+.ombre path{fill:#000;filter:blur(20px);transform:translateY(46px)}
+.tranche{transform:translateY(7px)}
+.tranche path{fill:color-mix(in srgb,var(--accent) 48%,#000);stroke:color-mix(in srgb,var(--accent) 48%,#000);stroke-width:var(--trait)}
+.haut{stop-color:var(--p-haut,#1c1c1c)}
+.bas{stop-color:var(--p-bas,#0d0d0d)}
+.trace{z-index:3}
+.trace path{fill:none}
+.trace .clair{stroke:color-mix(in srgb,var(--accent) 45%,#fff);stroke-width:5px;opacity:.42;transform:translate(3px,5px)}
+.trace .sombre{stroke:#000;stroke-width:9px;opacity:.5;transform:translate(-3px,-5px)}
+.trace .contour{stroke:var(--accent);stroke-width:var(--trait)}
+.trace .eclat{stroke:#fff;stroke-width:var(--trait);opacity:0}
+.clic .eclat{animation:eclat .6s ease-out}
+@keyframes eclat{0%{opacity:1;stroke-width:calc(var(--trait)*1.2)}100%{opacity:0;stroke-width:calc(var(--trait)*4)}}
+.vol{z-index:5}
+.vol,.vol .ombre,.vol .tranche{will-change:transform,opacity}
+#sightrack-pc{--p-haut:#10264f;--p-bas:#07142d}
+#primigenius{--p-haut:#2a180a;--p-bas:#150c05}
+.piece>:not(.calque):not(.simg){position:relative}
+.piece p:last-of-type{margin-bottom:0}
 .p-video{padding:3px 3px 0}
-.p-video .trace{fill:#000}
-.p-image .trace{fill:none}
-#sightrack-pc{--fond:#030b1c}
-#primigenius{--fond:#0b0603}
+.p-video .fond path{fill:#000}
+/* pièce seule : elle porte la couleur de la déclinaison vers laquelle elle mène */
+.p-suite{display:flex;align-items:center;min-height:240px;font-size:var(--h3);font-weight:600;line-height:1.25;color:var(--accent)}
+.p-suite span::before{content:"> "}
+.vers-vr{--accent:#f0a030;--p-haut:#2a180a;--p-bas:#150c05}
+.vers-pc{--accent:#4d93ff;--p-haut:#10264f;--p-bas:#07142d}
+.p-suite:hover,.p-suite:focus-visible{color:#000;outline:none}
+.p-suite:hover .fond path,.p-suite:focus-visible .fond path{fill:var(--accent)}
+.puzzle .p-suite:nth-child(n){grid-column:4/span 6}
 .p-video .video{border:0;border-radius:16px 16px 0 0;overflow:hidden}
 .p-video .vcap{padding:0 28px 14px}
 .p-image{padding:0}
@@ -162,7 +191,7 @@ ul.plain li::before{content:">";position:absolute;left:0;opacity:.6}
 #primigenius .piece:nth-child(1){grid-column:1/span 6}
 #primigenius .piece:nth-child(2){grid-column:7/span 6;grid-row:1/span 2}
 #primigenius .piece:nth-child(3){grid-column:1/span 6}
-#primigenius .piece:nth-child(n+4),.puzzle .p-image,.puzzle .p-legende{grid-column:span 6}
+#primigenius .piece:nth-child(n+4):not(.p-suite),.puzzle .p-image,.puzzle .p-legende{grid-column:span 6}
 /* écrans larges : découpe décalée */
 @media(min-width:1540px){
   #primigenius .piece:nth-child(4),#primigenius .piece:nth-child(7),#primigenius .p-legende:nth-child(n),#sightrack-pc .p-legende:nth-child(n){grid-column:span 5}
@@ -213,7 +242,7 @@ a.bcard:hover{background:#0d0d0d}
 .bcard strong{line-height:1.25;}
 .bcard>.bdesc{margin-top:14px}
 .bcard>.bgo{text-align:right;margin-top:14px;margin-bottom:22px;color:var(--c)}
-.b-soon .bcard{display:block;border-style:dashed;padding-bottom:24px}
+.b-soon .bcard{display:block;border-style:dashed;padding:28px 0}
 .b-soon .bcard strong,.b-soon .bcard span{display:block}
 
 /* ---------- MÉMOIRE ---------- */
@@ -289,7 +318,8 @@ p,ul.plain li,.tl .s,.why,.bdesc{max-width:800px}
 @media(max-width:720px){
   .puzzle{--trait:4px;--dent:32px;--px:20px;--py:52px}
   .p-video{padding:3px 3px 0}
-  #sightrack .back{margin-bottom:88px}
+  .titre{column-gap:10px}
+  .titre .actif{font-size:15px;padding:4px 9px}
   .branch{--e:2px;--w:58px}
   .pdfframe{display:none}
 }
@@ -451,9 +481,8 @@ p,ul.plain li,.tl .s,.why,.bdesc{max-width:800px}
 <!-- ================= SIGHTRACK : ACCUEIL À BRANCHEMENTS ================= -->
 <main id="sightrack" class="view page" hidden>
   <a class="back" href="#">&lt; Retour</a>
-  <span class="actif">Projet actif</span>
   <header class="head">
-    <h2 class="title">Sightrack</h2>
+    <div class="titre"><h2 class="title">Sightrack</h2><span class="actif">Projet actif</span></div>
     <div><p class="meta">Projet évolutif de conception de jeu vidéo et de mécaniques de jeu depuis 2024</p></div>
   </header>
 
@@ -468,20 +497,19 @@ p,ul.plain li,.tl .s,.why,.bdesc{max-width:800px}
   <ol class="branch">
     <li class="b-pc"><a class="bcard" href="#sightrack-pc">
       <img class="bimg" src="sightrack-2.png" alt="Aperçu de Sightrack : salle d'écrans lumineux vue à la première personne" loading="lazy">
-      <span class="bmeta">01 · 2024 – 2025<span class="mtag">PC</span></span>
+      <span class="bmeta">2024 – 2025<span class="mtag">PC</span></span>
       <strong>Sightrack</strong>
       <span class="bdesc">Le prototype d'origine, jouable à la souris sur écran, qui simule un système de gaze tracking. C'est ici que la mécanique a été inventée et mise en place : un raycast depuis la caméra, des objets balisés par des tags, une navigation lissée.</span>
       <span class="bgo">Découvrir &gt;</span>
     </a></li>
     <li class="b-vr"><a class="bcard" href="#primigenius">
       <img class="bimg" src="portfolio/img/vue-dessus.jpg" alt="Aperçu de Sightrack : Primigenius : vue de dessus de la pièce" loading="lazy">
-      <span class="bmeta">02 · 2025<span class="mtag">VR</span></span>
+      <span class="bmeta">2025<span class="mtag">VR</span></span>
       <strong>Sightrack : Primigenius</strong>
       <span class="bdesc">La mécanique en réalité virtuelle, avec une navigation indexée sur l'orientation de la tête. Le joueur incarne un cafard dans une cuisine humaine à taille réelle, devenue géante à son échelle : une histoire racontée par l'espace.</span>
       <span class="bgo">Découvrir &gt;</span>
     </a></li>
     <li class="b-soon"><div class="bcard">
-      <span class="bmeta">03</span>
       <strong>À venir</strong>
     </div></li>
   </ol></section>
@@ -534,8 +562,8 @@ p,ul.plain li,.tl .s,.why,.bdesc{max-width:800px}
     </div>
     <div class="slidebar"><button type="button" class="prev" aria-label="Image précédente">&lt;</button><span class="count">01 / 03</span><button type="button" class="next" aria-label="Image suivante">&gt;</button></div>
     <p class="vcap">Clique sur l'image pour faire défiler.</p>
-    <div class="btnrow"><a class="btn" href="#primigenius">Déclinaison suivante : Sightrack : Primigenius</a></div>
   </section>
+  <a class="piece p-suite vers-vr" href="#primigenius"><span>Déclinaison suivante : Sightrack : Primigenius</span></a>
   </div>
   <footer class="foot">Mis à jour en novembre 2026</footer>
  </div>
@@ -629,8 +657,8 @@ p,ul.plain li,.tl .s,.why,.bdesc{max-width:800px}
     </div>
     <div class="slidebar"><button type="button" class="prev" aria-label="Image précédente">&lt;</button><span class="count">01 / 05</span><button type="button" class="next" aria-label="Image suivante">&gt;</button></div>
     <p class="vcap">Clique sur l'image pour faire défiler.</p>
-    <div class="btnrow"><a class="btn" href="#sightrack-pc">Origine du projet : Sightrack</a></div>
   </section>
+  <a class="piece p-suite vers-pc" href="#sightrack-pc"><span>Origine du projet : Sightrack</span></a>
   </div>
   <footer class="foot">Mis à jour en novembre 2026 · survole une image pour voir sa couleur d'origine</footer>
  </div>
@@ -827,10 +855,11 @@ p,ul.plain li,.tl .s,.why,.bdesc{max-width:800px}
     [[-.95,0],[-.7,0],[-.62,.06],[-.66,.16],[-.7,.3],[-.82,.4],[-.8,.62],[-.78,.86],[-.4,.9],[0,.9],[.5,.9],[.72,.84],[.74,.66],[.76,.5],[.66,.3],[.66,.16],[.66,.04],[.74,0],[.95,0]]
   ];
   var LARGE=[1.12,.95,1.3,1.05,1.4],PROF=[.92,1,.98,.9,.8];
+  var uid=0;
   function monter(board){
     if(board.offsetParent===null)return;
     var els=[].slice.call(board.querySelectorAll('.piece')),D=parseFloat(getComputedStyle(board).getPropertyValue('--dent')),R=18;
-    var P=els.map(function(e){return {e:e,l:e.offsetLeft,t:e.offsetTop,r:e.offsetLeft+e.offsetWidth,b:e.offsetTop+e.offsetHeight,v:e.classList.contains('p-video'),dents:{top:[],right:[],bottom:[],left:[]}};});
+    var P=els.map(function(e,i){return {e:e,i:i,l:e.offsetLeft,t:e.offsetTop,r:e.offsetLeft+e.offsetWidth,b:e.offsetTop+e.offsetHeight,v:e.classList.contains('p-video'),dents:{top:[],right:[],bottom:[],left:[]}};});
     function lier(a,b,ca,cb,d,f,k){          /* deux pièces voisines partagent la même dent */
       var long=f-d,n=long>D*14?2:1;                       /* deux dents sur les longs côtés */
       for(var q=0;q<n;q++){
@@ -842,11 +871,11 @@ p,ul.plain li,.tl .s,.why,.bdesc{max-width:800px}
         a.dents[ca].push(dent);b.dents[cb].push(dent);
       }
     }
-    var k=0;
+    var k=0,paires=[],creux='';
     P.forEach(function(a,i){P.forEach(function(b,j){
       if(i===j)return;
-      if(Math.abs(a.r-b.l)<=2){b.l=a.r;lier(a,b,'right','left',Math.max(a.t,b.t),Math.min(a.b,b.b),k++);}
-      if(Math.abs(a.b-b.t)<=2){b.t=a.b;lier(a,b,'bottom','top',Math.max(a.l,b.l),Math.min(a.r,b.r),k++);}
+      if(Math.abs(a.r-b.l)<=2){b.l=a.r;lier(a,b,'right','left',Math.max(a.t,b.t),Math.min(a.b,b.b),k++);if(Math.min(a.b,b.b)-Math.max(a.t,b.t)>40)paires.push([i,j,1,0]);}
+      if(Math.abs(a.b-b.t)<=2){b.t=a.b;lier(a,b,'bottom','top',Math.max(a.l,b.l),Math.min(a.r,b.r),k++);if(Math.min(a.r,b.r)-Math.max(a.l,b.l)>40)paires.push([i,j,0,1]);}
     });});
     P.forEach(function(p){
       var ox=p.e.offsetLeft-D,oy=p.e.offsetTop-D;
@@ -864,34 +893,54 @@ p,ul.plain li,.tl .s,.why,.bdesc{max-width:800px}
         +bord('right',p.r,true,false)+'L'+pt(p.r,p.b-R)+'Q'+pt(p.r,p.b)+' '+pt(p.r-R,p.b)
         +bord('bottom',p.b,false,true)+'L'+pt(p.l+R,p.b)+'Q'+pt(p.l,p.b)+' '+pt(p.l,p.b-R)
         +bord('left',p.l,true,true)+'L'+pt(p.l,p.t+R)+'Q'+pt(p.l,p.t)+' '+pt(p.l+R,p.t)+'Z';
-      var svg=p.e.querySelector('.trace');
-      if(!svg){
-        svg=document.createElementNS(NS,'svg');svg.setAttribute('class','trace');svg.setAttribute('aria-hidden','true');
-        svg.appendChild(document.createElementNS(NS,'path'));
-        if(p.e.classList.contains('p-image'))p.e.appendChild(svg);else p.e.insertBefore(svg,p.e.firstChild);
+      if(!p.e.querySelector('.trace')){
+        uid++;
+        var c=function(n,h){return '<svg class="calque '+n+'" aria-hidden="true">'+h+'</svg>';};
+        p.e.insertAdjacentHTML('afterbegin',c('ombre','<path/>')+c('tranche','<path/>')+c('fond','<linearGradient id="pg'+uid+'" x1="0" y1="0" x2="0" y2="1"><stop class="haut" offset="0"/><stop class="bas" offset="1"/></linearGradient><path fill="url(#pg'+uid+')"/>'));
+        p.e.insertAdjacentHTML('beforeend',c('trace','<clipPath id="pc'+uid+'"><path/></clipPath><g clip-path="url(#pc'+uid+')"><path class="sombre"/><path class="clair"/></g><path class="contour"/><path class="eclat"/>'));
       }
-      svg.setAttribute('width',p.e.offsetWidth+2*D);svg.setAttribute('height',p.e.offsetHeight+2*D);
-      svg.firstChild.setAttribute('d',d);
+      p.e.querySelectorAll('.calque').forEach(function(svg){svg.setAttribute('width',p.e.offsetWidth+2*D);svg.setAttribute('height',p.e.offsetHeight+2*D);});
+      p.e.querySelectorAll('.calque path').forEach(function(t){t.setAttribute('d',d);});
+      creux+='<path transform="translate('+ox+' '+oy+')" d="'+d+'"/>';
       p.e.querySelectorAll('.simg').forEach(function(im){im.style.clipPath='path("'+d+'")';});
     });
+    var fond=board.querySelector('.creux');
+    if(!fond){fond=document.createElementNS(NS,'svg');fond.setAttribute('class','creux');fond.setAttribute('aria-hidden','true');board.appendChild(fond);}
+    fond.innerHTML=creux;
     board.classList.add('pret');
+    return paires;
   }
-  /* ---- ANIMATION : les pièces sont détachées, le défilement les raccroche.
-     Chaque pièce suit le défilement avec un ressort (RAIDEUR, FREIN) : elle prend de la vitesse,
-     ralentit, puis s'enclenche. En remontant, elle se détache à nouveau. ---- */
-  var RAIDEUR=95,FREIN=15,calme=window.matchMedia('(prefers-reduced-motion: reduce)');
+  /* ---- ANIMATION : les pièces flottent au-dessus du plateau, le défilement les raccroche.
+     1. chaque pièce glisse vers sa place avec un ressort (RAIDEUR, FREIN) ;
+     2. sur la fin du trajet elle descend (HAUTEUR) et sa tranche disparaît dans l'emplacement ;
+     3. au contact : éclat sur le contour, et les voisines encaissent un petit choc (CHOC).
+     En remontant, elle se détache à nouveau. ---- */
+  var RAIDEUR=95,FREIN=15,HAUTEUR=150,CHOC=110,calme=window.matchMedia('(prefers-reduced-motion: reduce)');
   document.querySelectorAll('.puzzle').forEach(function(board){
-    var prevu=0,anim=0,avant=0,etat=[].map.call(board.querySelectorAll('.piece'),function(e){return {e:e,x:0,v:0};});
+    var prevu=0,anim=0,avant=0,paires=[],
+        etat=[].map.call(board.querySelectorAll('.piece'),function(e){return {e:e,x:0,v:0,ok:false,s:[0,0,0],u:[0,0,0]};});
     function mesurer(){
       var W=board.offsetWidth,petit=W<720,haut=board.getBoundingClientRect().top+window.scrollY,vh=window.innerHeight,
           page=board.closest('main'),fin=page.offsetTop+page.offsetHeight-vh-40;
       etat.forEach(function(p,i){
-        var l=p.e.offsetLeft,w=p.e.offsetWidth,t=haut+p.e.offsetTop,plein=w>W*.9,
+        var l=p.e.offsetLeft,w=p.e.offsetWidth,h=p.e.offsetHeight,t=haut+p.e.offsetTop,plein=w>W*.9,seule=p.e.classList.contains('p-suite'),
             cote=plein?(i%2?1:-1):(l+w/2<W/2?-1:1);
         p.b=Math.min(t-vh*.5,fin);p.a=Math.min(t-vh*.98,p.b-vh*.3);      /* début et fin de l'emboîtement */
-        p.dx=cote*(petit?46:plein?90:150);
-        p.dy=petit?80:110+(i%3)*25;
+        p.dx=seule?0:cote*(petit?46:plein?90:150);
+        p.dy=seule?(petit?70:120):petit?80:110+(i%3)*25;
         p.r=cote*(i%2?1:-1)*Math.min(petit?4:7,Math.max(2,3400/w));
+        p.rx=Math.min(16,7000/h);p.ry=seule?0:-cote*(petit?5:Math.min(13,8000/w));
+        p.h=petit?HAUTEUR*.45:HAUTEUR;
+      });
+    }
+    function contact(p){                                        /* la pièce vient de s'enclencher */
+      var i=etat.indexOf(p);
+      p.e.classList.remove('clic');void p.e.offsetWidth;p.e.classList.add('clic');
+      p.u[2]-=CHOC*2.4;
+      paires.forEach(function(q){
+        var a=q[0]===i?1:q[1]===i?-1:0;if(!a)return;
+        var n=etat[a>0?q[1]:q[0]];if(!n.ok)return;
+        n.u[0]+=a*q[2]*CHOC;n.u[1]+=a*q[3]*CHOC;
       });
     }
     function image(now){
@@ -899,21 +948,33 @@ p,ul.plain li,.tl .s,.why,.bdesc{max-width:800px}
       if(board.offsetParent===null)return;
       var dt=Math.min(.05,(now-avant)/1000||.016),y=window.scrollY,bouge=false;avant=now;
       etat.forEach(function(p){
-        var but=calme.matches?1:Math.max(0,Math.min(1,(y-p.a)/(p.b-p.a)));
-        if(calme.matches){p.x=1;p.v=0;}
-        for(var n=0;n<4;n++){p.v+=(RAIDEUR*(but-p.x)-FREIN*p.v)*dt/4;p.x+=p.v*dt/4;}
-        if(Math.abs(but-p.x)<.0008&&Math.abs(p.v)<.004){p.x=but;p.v=0;}else bouge=true;
-        var k=1-p.x;
-        p.e.style.transform=k===0?'':'translate3d('+(p.dx*k).toFixed(2)+'px,'+(p.dy*k).toFixed(2)+'px,0) rotate('+(p.r*k).toFixed(3)+'deg)';
+        var but=calme.matches?1:Math.max(0,Math.min(1,(y-p.a)/(p.b-p.a))),n,c;
+        if(calme.matches){p.x=1;p.v=0;p.ok=true;}
+        for(n=0;n<4;n++){
+          p.v+=(RAIDEUR*(but-p.x)-FREIN*p.v)*dt/4;p.x+=p.v*dt/4;
+          for(c=0;c<3;c++){p.u[c]+=(-420*p.s[c]-20*p.u[c])*dt/4;p.s[c]+=p.u[c]*dt/4;}
+        }
+        if(!p.ok&&but>.99&&p.x>.985){p.ok=true;contact(p);}else if(p.ok&&p.x<.9)p.ok=false;
+        var repos=Math.abs(but-p.x)<.0008&&Math.abs(p.v)<.004;
+        for(c=0;c<3;c++)if(Math.abs(p.s[c])>.05||Math.abs(p.u[c])>1)repos=false;
+        if(repos){p.x=but;p.v=0;p.s=[0,0,0];p.u=[0,0,0];}else bouge=true;
+      });
+      etat.forEach(function(p){
+        var k=1-p.x,e=Math.max(0,Math.min(1,k/.45)),pose=k===0&&!p.s[0]&&!p.s[1]&&!p.s[2];
+        e=e*e*(3-2*e);
+        p.e.classList.toggle('vol',k>.004);
+        p.e.style.transform=pose?'':'perspective(1600px) translate3d('+(p.dx*k+p.s[0]).toFixed(2)+'px,'+(p.dy*k+p.s[1]).toFixed(2)+'px,'+(p.h*e+p.s[2]).toFixed(2)+'px) rotateX('+(p.rx*k).toFixed(3)+'deg) rotateY('+(p.ry*k).toFixed(3)+'deg) rotate('+(p.r*k).toFixed(3)+'deg)';
+        p.o=p.o||p.e.querySelector('.ombre');p.t=p.t||p.e.querySelector('.tranche');
+        if(p.o){p.o.style.opacity=(e*.85).toFixed(3);p.t.style.transform='translateY('+(7+15*e).toFixed(2)+'px)';}
       });
       if(bouge)anim=requestAnimationFrame(image);
     }
     function animer(){if(!anim){avant=performance.now();anim=requestAnimationFrame(image);}}
-    function demander(){if(!prevu)prevu=requestAnimationFrame(function(){prevu=0;if(board.offsetParent===null)return;monter(board);mesurer();animer();});}
+    function demander(){if(!prevu)prevu=requestAnimationFrame(function(){prevu=0;if(board.offsetParent===null)return;paires=monter(board)||[];mesurer();animer();});}
     if('ResizeObserver' in window){var ro=new ResizeObserver(demander);ro.observe(board);etat.forEach(function(p){ro.observe(p.e);});}
     window.addEventListener('resize',demander);
     window.addEventListener('scroll',animer,{passive:true});
-    window.addEventListener('hashchange',function(){etat.forEach(function(p){p.x=0;p.v=0;});demander();});
+    window.addEventListener('hashchange',function(){etat.forEach(function(p){p.x=0;p.v=0;p.ok=false;});demander();});
     demander();
   });
 
