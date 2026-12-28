@@ -27,6 +27,7 @@
   --apres-h1:32px; --apres-titre:24px;
   --pad:clamp(20px,3.4vw,72px);   /* marge des bords de l'écran */
   --gap:clamp(28px,4vw,84px);     /* espace entre les deux moitiés */
+  --max:1640px;                   /* largeur maximale des pages */
   --line:#2a2a2a;
   --accent:#fff;
 }
@@ -36,7 +37,8 @@ html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{position:relative;line-height:1.5;background:#000;color:#fff;min-height:100vh;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
 a:focus-visible,button:focus-visible{outline:2px solid currentColor;outline-offset:4px}
-.view{padding:var(--pad);width:100%}
+/* Largeur maximale commune : au zoom arrière, texte et images gardent leurs proportions */
+.view{padding:var(--pad);width:100%;max-width:var(--max);margin-left:auto;margin-right:auto;overflow-x:clip}
 
 /* ---------- TEXTE : justifié, interligne 1,5 ---------- */
 p{margin-bottom:24px}
@@ -54,7 +56,7 @@ a.btn::before,.lnk::before,a.bcard strong::before{content:"> "}
 .bloc{margin-top:clamp(36px,3.6vw,64px)}
 
 /* ---------- ACCUEIL (mise en page d'origine) ---------- */
-#home{--pad:clamp(20px,3vw,40px);display:flex;flex-direction:column;min-height:100vh;min-height:100svh;line-height:1.6}
+#home{--pad:clamp(20px,3vw,40px);max-width:none;display:flex;flex-direction:column;min-height:100vh;min-height:100svh;line-height:1.6}
 .menu{margin-top:clamp(40px,8vw,90px)}
 .menu a{display:grid;grid-template-columns:clamp(40px,5vw,70px) 1fr;line-height:1.35}
 .menu a:hover,.menu a:focus-visible{color:#ff2d2d}
@@ -66,11 +68,13 @@ a.btn::before,.lnk::before,a.bcard strong::before{content:"> "}
 .homecontact a:hover{color:#ff2d2d;border-bottom-color:#ff2d2d}
 
 /* ---------- SÉLECTEUR DE LANGUE ---------- */
-.langsw{position:absolute;top:var(--pad);right:var(--pad);z-index:60;display:flex;align-items:center;gap:4px;color:#9a9a9a;border:1px solid currentColor;padding:4px 10px}
+.langsw{position:absolute;top:var(--pad);right:calc(max(0px,(100% - var(--max))/2) + var(--pad));z-index:60;display:flex;align-items:center;gap:4px;color:#9a9a9a;border:1px solid currentColor;padding:4px 10px}
 .langsw button{color:inherit;background:none;border:0;border-bottom:1px solid transparent;padding:4px 6px;cursor:pointer}
 .langsw button:hover{color:#fff}
 .langsw button[aria-pressed="true"]{color:#fff;border-bottom-color:currentColor}
 html[lang="fr"] .en-only{display:none}
+
+body[data-view="home"] .langsw{right:var(--pad)}
 
 /* ---------- EN-TÊTE DES PAGES ---------- */
 .back{display:inline-block;color:#aaa;margin-bottom:clamp(30px,3.4vw,60px);padding:6px 0}
@@ -113,19 +117,49 @@ ul.plain li::before{content:">";position:absolute;left:0;opacity:.6}
 .gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
 .gallery img{width:100%;display:block;aspect-ratio:16/9;object-fit:cover;cursor:zoom-in}
 
-/* Slider : image à gauche, légende et navigation à droite */
-.slider{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:1fr auto;column-gap:var(--gap)}
-.slide{display:none}
-.slide.active{display:contents}
-.slide img{grid-column:1;grid-row:1/span 2;align-self:start;width:100%;aspect-ratio:16/9;object-fit:cover;display:block;cursor:pointer;-webkit-user-select:none;user-select:none;animation:slidein .35s ease}
+/* ---------- PUZZLE (pages Sightrack et Primigenius) ----------
+   Les pièces remplissent la grille sans vide. Le script « PUZZLE » dessine les
+   emboîtements ; --dent règle leur taille. */
+.puzzle{--dent:42px;--px:58px;--py:58px;position:relative;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));margin-top:clamp(36px,3.6vw,64px)}
+.piece{position:relative;min-width:0;padding:var(--py) var(--px);transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.puzzle:not(.pret) .piece{outline:1px solid var(--accent)}
+/* chaque pièce arrive légèrement décalée, puis s'emboîte */
+.piece.libre{transform:translate(var(--dx,0),var(--dy,0))}
+.trace{position:absolute;left:calc(var(--dent)*-1);top:calc(var(--dent)*-1);overflow:visible;pointer-events:none;fill:none;stroke:var(--accent);stroke-width:2px;stroke-linejoin:round}
+.piece>:not(.trace):not(.simg){position:relative}
+.p-video{padding:2px 2px 0}
+.p-video .trace{fill:#000}
+.p-video .video{border:0;border-radius:14px 14px 0 0;overflow:hidden}
+.p-video .vcap{padding:0 28px 14px}
+.p-image{padding:0}
+.p-image::before{content:"";display:block;padding-top:62.5%}
+.simg{display:none;position:absolute;left:calc(var(--dent)*-1);top:calc(var(--dent)*-1);width:calc(100% + var(--dent)*2);height:calc(100% + var(--dent)*2);object-fit:cover;cursor:pointer;-webkit-user-select:none;user-select:none;animation:slidein .35s ease}
+.simg.active{display:block}
 @keyframes slidein{from{opacity:0}to{opacity:1}}
-.cap{grid-column:2;grid-row:1}
+.p-legende{display:flex;flex-direction:column}
+.caps{display:grid;flex:1}
+.cap{grid-area:1/1;visibility:hidden}
+.cap.active{visibility:visible}
 .cap .n{display:block;color:var(--accent);margin-bottom:4px}
 .cap strong{display:block;line-height:1.3;margin-bottom:8px}
 .cap .why{display:block;opacity:.88}
-.slidebar{grid-column:2;grid-row:2;display:flex;justify-content:space-between;align-items:center;margin-top:20px;padding-top:14px;border-top:1px solid var(--line)}
+.slidebar{display:flex;justify-content:space-between;align-items:center;margin-top:20px;padding-top:14px;border-top:1px solid var(--line)}
 .slidebar button{color:var(--tagtext,inherit);background:none;border:1px solid var(--tagline,currentColor);padding:8px 20px;cursor:pointer}
 .slidebar .count{opacity:.8}
+
+@media(max-width:1200px){.puzzle{--dent:34px;--px:44px;--py:52px}}
+
+/* découpe des pièces, sur 12 colonnes */
+#sightrack-pc .piece:nth-child(-n+4){grid-column:span 6}
+#sightrack-pc .piece:nth-child(5){grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:16px 40px}
+#sightrack-pc .piece:nth-child(5) h3{margin:0}
+#primigenius .piece:nth-child(1){grid-column:1/span 6}
+#primigenius .piece:nth-child(2){grid-column:7/span 6;grid-row:1/span 2}
+#primigenius .piece:nth-child(3){grid-column:1/span 6}
+#primigenius .piece:nth-child(4),#primigenius .piece:nth-child(7){grid-column:span 5}
+#primigenius .piece:nth-child(5),#primigenius .piece:nth-child(6){grid-column:span 7}
+.puzzle .p-image{grid-column:span 7}
+.puzzle .p-legende{grid-column:span 5}
 
 /* ---------- À PROPOS ---------- */
 .contactbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:22px 0}
@@ -160,7 +194,7 @@ ul.plain li::before{content:">";position:absolute;left:0;opacity:.6}
 .branch li::after{left:calc(var(--e)*13);width:calc(var(--w) - var(--e)*13);background:repeating-linear-gradient(90deg,transparent 0 calc(var(--e)*4),#fff calc(var(--e)*4) calc(var(--e)*8))}
 .branch .b-pc{--c:#4d93ff}
 .branch .b-vr{--c:#f0a030}
-.bcard{position:relative;background:#000;border:1px solid var(--c);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto 1fr auto}
+.bcard{position:relative;background:#000;border:1px solid var(--c);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);grid-template-rows:auto auto 1fr auto}
 .bimg{grid-column:1;grid-row:1/-1;display:block;width:100%;height:100%;aspect-ratio:16/9;object-fit:cover;transition:filter .35s ease}
 .bcard>span,.bcard>strong{margin:0 clamp(20px,2.4vw,44px)}
 a.bcard>span,a.bcard>strong{grid-column:2}
@@ -176,7 +210,9 @@ a.bcard:hover{background:#0d0d0d}
 
 /* ---------- MÉMOIRE ---------- */
 .problematique{line-height:1.5}
-.pdfframe{display:block;width:100%;height:170vh;min-height:1300px;border:1px solid #333;margin-top:24px;background:#111}
+.memgrid{grid-template-rows:auto 1fr}
+.memgrid .dem{grid-column:2;grid-row:1/span 2}
+.pdfframe{display:block;width:100%;height:1400px;border:1px solid #333;margin-top:24px;background:#111}
 
 /* ---------- COULEURS PAR SECTION ---------- */
 #apropos{--accent:#4d93ff;--tagline:#4d93ff}
@@ -189,8 +225,8 @@ body[data-view="sightrack-pc"],body[data-view="sightrack-test"]{background:#030b
 #primigenius .btn{--tagline:#f0a030}
 #primigenius .back:not(:hover){color:#b08a5a}
 body[data-view="primigenius"]{background:#0b0603}
-#primigenius .slide img{filter:sepia(1) saturate(2.4) hue-rotate(-12deg) brightness(.82) contrast(1.1);transition:filter .4s}
-#primigenius .slide img:hover{filter:none}
+#primigenius .simg{filter:sepia(1) saturate(2.4) hue-rotate(-12deg) brightness(.82) contrast(1.1);transition:filter .4s}
+#primigenius .simg:hover{filter:none}
 #memoire{--accent:#3ecf8e}
 #modelisation-uv,#rigging,#assets{--accent:#ff6b57}
 .btn:hover{color:#000}
@@ -230,26 +266,32 @@ p,ul.plain li,.tl .s,.why,.bdesc{max-width:600px}
 
 /* ---------- TABLETTE ET TÉLÉPHONE : une seule colonne ---------- */
 @media(max-width:960px){
-  .duo,.head,.slider{grid-template-columns:minmax(0,1fr)}
+  .duo,.head{grid-template-columns:minmax(0,1fr)}
   .flow,.about{columns:1}
   .cvgrid{grid-template-rows:none}
-  .cvgrid .exp{grid-column:1;grid-row:auto}
-  .slider{grid-template-rows:none}
-  .slide img,.cap,.slidebar{grid-column:1;grid-row:auto}
-  .cap{padding-top:14px}
+  .cvgrid .exp,.memgrid .dem{grid-column:1;grid-row:auto}
+  .memgrid{grid-template-rows:none}
+  .puzzle{--dent:34px;--px:40px;--py:50px}
+  #primigenius .puzzle .piece,#sightrack-pc .puzzle .piece{grid-column:1/-1;grid-row:auto}
   .skills{grid-template-columns:repeat(2,minmax(0,1fr))}
   .bcard{display:block}
   .bimg{height:auto;margin-bottom:0}
   .bcard>span,.bcard>strong{display:block}
-  .pdfframe{height:120vh;min-height:0}
+  .pdfframe{height:1000px}
 }
 @media(max-width:720px){
+  .puzzle{--dent:26px;--px:20px;--py:42px}
+  .p-video{padding:2px 2px 0}
   .branch{--e:2px;--w:58px}
   .tl li{grid-template-columns:minmax(0,1fr);gap:2px}
   .pdfframe{display:none}
 }
 @media(max-width:480px){.skills{grid-template-columns:minmax(0,1fr)}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.slide img{animation:none}}
+@media(min-width:861px) and (max-width:960px){
+  #primigenius .puzzle .piece:nth-child(n+4):nth-child(-n+7){grid-column:span 6}
+}
+@media(max-width:360px){.puzzle{--px:10px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.simg{animation:none}.piece{transition:none}.piece.libre{transform:none}}
 </style>
 </head>
 <body data-view="home">
@@ -450,24 +492,20 @@ p,ul.plain li,.tl .s,.why,.bdesc{max-width:600px}
     <div><p class="meta">Prototype jouable à la souris · Unity · 2024 – 2025</p><div class="vtag"><span class="tag">Version PC</span></div></div>
   </header>
 
-  <div class="duo">
-  <div><div class="video">
+  <div class="puzzle" data-slider>
+  <div class="piece p-video">
+    <div class="video">
     <iframe src="https://www.youtube-nocookie.com/embed/dssIQ9QcOx4" title="Sightrack – vidéo du prototype" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
   </div>
-  <p class="vcap">Vidéo de présentation du prototype.</p></div>
-
-  <section><h3>Concept</h3>
+    <p class="vcap">Vidéo de présentation du prototype.</p>
+  </div>
+  <section class="piece"><h3>Concept</h3>
   <p>Puzzle d'exploration en vue subjective où le regard est la seule interface : ni bouton ni manette. Dans cette version PC, le regard est simulé par la souris. La caméra lance un raycast, et les objets de l'environnement, balisés par des tags, déclenchent l'action.</p>
   <p>Le projet interroge notre rapport aux écrans à travers le pharmakon : ce qui soigne peut aussi empoisonner.</p>
   <p>C'est dans ce prototype que j'ai inventé la mécanique de Sightrack et que je l'ai mise en place, avant de la décliner en réalité virtuelle.</p></section>
-
-  </div>
-
-  <div class="duo">
-  <section><h3>Mon rôle</h3>
+  <section class="piece"><h3>Mon rôle</h3>
   <p>Game design du prototype et programmation gameplay dans Unity (C#, avec l'aide d'outils d'IA que je lis, comprends et corrige) : boucle de jeu, système d'interaction par tags et réglage des paramètres (vitesse, accélération, durée de téléportation, fenêtre de saut). L'ambiance visuelle (shaders, post-processing) est réglée par mes soins, et chaque choix, jusqu'aux couleurs, est justifié par le propos du projet.</p></section>
-
-  <section><h3>Mécaniques</h3>
+  <section class="piece"><h3>Mécaniques</h3>
   <ul class="plain">
     <li>Raycast depuis la caméra : le tag détecté déclenche l'action</li>
     <li>Déplacement avant et arrière, lissé par accélération et décélération</li>
@@ -476,21 +514,24 @@ p,ul.plain li,.tl .s,.why,.bdesc{max-width:600px}
     <li>Accroupissement, temporaire ou stable</li>
     <li>Rembobinage du temps : relecture de l'historique des positions et rotations</li>
   </ul></section>
-
-  </div>
-
-  <section class="bloc"><h3>Technologies</h3>
+  <section class="piece"><h3>Technologies</h3>
   <div class="tags"><span class="tag">Unity</span><span class="tag">Blender</span><span class="tag">C#</span></div></section>
-
-  <section class="bloc"><h3>Captures</h3>
-  <div class="slider" data-slider>
-    <figure class="slide active"><img src="sightrack-1.png" alt="Salle verte aux paquets de cigarettes"><figcaption class="cap"><span class="n">01</span><strong>L'espace saturé</strong><span class="why">Pour montrer la dépendance mise en décor : des paquets de cigarettes forment des murs, dans une lumière verte étouffante.</span></figcaption></figure>
-    <figure class="slide"><img src="sightrack-2.png" alt="Salle d'écrans lumineux vue à la première personne"><figcaption class="cap"><span class="n">02</span><strong>La salle d'écrans</strong><span class="why">Pour montrer le point de vue du joueur : un espace fait d'écrans lumineux, vu à la première personne, mains au premier plan.</span></figcaption></figure>
-    <figure class="slide"><img src="sightrack-3.png" alt="Icône d'œil au centre de l'écran, objets colorés"><figcaption class="cap"><span class="n">03</span><strong>Le regard comme interface</strong><span class="why">Pour montrer le principe du jeu : l'icône d'œil au centre figure le regard, et les objets de l'environnement guident l'action.</span></figcaption></figure>
-    <div class="slidebar"><button type="button" class="prev" aria-label="Image précédente">&lt;</button><span class="count">01 / 03</span><button type="button" class="next" aria-label="Image suivante">&gt;</button></div>
+  <div class="piece p-image">
+    <img class="simg active" src="sightrack-1.png" alt="Salle verte aux paquets de cigarettes">
+    <img class="simg" src="sightrack-2.png" alt="Salle d'écrans lumineux vue à la première personne">
+    <img class="simg" src="sightrack-3.png" alt="Icône d'œil au centre de l'écran, objets colorés">
   </div>
-  <p class="vcap">Clique sur l'image pour faire défiler.</p></section>
-  <div class="btnrow"><a class="btn" href="#primigenius">Déclinaison suivante : Sightrack : Primigenius</a></div>
+  <section class="piece p-legende"><h3>Captures</h3>
+    <div class="caps">
+      <div class="cap active"><span class="n">01</span><strong>L'espace saturé</strong><span class="why">Pour montrer la dépendance mise en décor : des paquets de cigarettes forment des murs, dans une lumière verte étouffante.</span></div>
+      <div class="cap"><span class="n">02</span><strong>La salle d'écrans</strong><span class="why">Pour montrer le point de vue du joueur : un espace fait d'écrans lumineux, vu à la première personne, mains au premier plan.</span></div>
+      <div class="cap"><span class="n">03</span><strong>Le regard comme interface</strong><span class="why">Pour montrer le principe du jeu : l'icône d'œil au centre figure le regard, et les objets de l'environnement guident l'action.</span></div>
+    </div>
+    <div class="slidebar"><button type="button" class="prev" aria-label="Image précédente">&lt;</button><span class="count">01 / 03</span><button type="button" class="next" aria-label="Image suivante">&gt;</button></div>
+    <p class="vcap">Clique sur l'image pour faire défiler.</p>
+    <div class="btnrow"><a class="btn" href="#primigenius">Déclinaison suivante : Sightrack : Primigenius</a></div>
+  </section>
+  </div>
   <footer class="foot">Mis à jour en novembre 2026</footer>
  </div>
 </main>
@@ -532,60 +573,59 @@ p,ul.plain li,.tl .s,.why,.bdesc{max-width:600px}
     <div><p class="meta">Jeu 3D en réalité virtuelle · navigation par l'orientation de la tête · 2025 – en cours</p><div class="vtag"><span class="tag">Version VR</span></div></div>
   </header>
 
-  <div class="duo">
-  <div><div class="video">
+  <div class="puzzle" data-slider>
+  <div class="piece p-video">
+    <div class="video">
     <iframe src="https://www.youtube-nocookie.com/embed/qcKtLs4hUA8" title="Sightrack : Primigenius" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
   </div>
-  <p class="vcap">Vidéo de présentation du jeu.</p></div>
-
-  <section><h3>Concept</h3>
+    <p class="vcap">Vidéo de présentation du jeu.</p>
+  </div>
+  <section class="piece"><h3>Concept</h3>
   <p>Sightrack : Primigenius est la déclinaison de Sightrack en réalité virtuelle : un jeu 3D où l'on se déplace et interagit uniquement par l'orientation de la tête, sans manette. Le choix du head tracking évite la fatigue visuelle d'un suivi des yeux et limite l'effet « Midas Touch », où tout ce que le regard touche se déclenche.</p>
   <p>Le joueur incarne un cafard explorant une cuisine humaine, en point de vue subjectif depuis le sol. L'environnement est construit à l'échelle réelle d'une cuisine, de telle sorte qu'il devient géant à la taille du joueur. Ce choix n'a rien d'arbitraire : le cafard est l'exemple même d'un être vivant apprenant à habiter un milieu qui n'a pas été conçu pour lui.</p>
   <p>L'enjeu de ce changement d'échelle ne tient pas au gigantisme mais à la suspension de la reconnaissance immédiate des objets : une chaise cesse momentanément d'être une chaise, de telle sorte que le regard doit redevenir exploratoire. Le décor devient alors un récit muet, que le joueur reconstitue à partir des seules traces laissées par ceux qu'il ne rencontre jamais, à la manière d'un paléontologue ; le nom du projet, Primigenius, désigne d'ailleurs le mammouth laineux, connu seulement par ce qu'il a laissé.</p></section>
-
-  </div>
-
-  <div class="duo">
-  <section><h3>Mon rôle</h3>
+  <section class="piece"><h3>Mon rôle</h3>
   <p>Conception du dispositif, game design et level design, prototypage dans Unity, modélisation et dépliage UV de l'environnement dans Blender. Le code est développé avec l'aide d'outils d'IA, que je lis, comprends et corrige. Je règle moi-même les shaders et le post-processing, et je justifie chaque choix artistique, jusqu'aux couleurs, par le propos du projet.</p></section>
-
-  <section><h3>Mécaniques</h3>
+  <section class="piece"><h3>Mécaniques</h3>
   <ul class="plain">
     <li>Interaction par tags et raycast depuis la caméra</li>
     <li>Déplacements adaptés au regard et à la VR</li>
     <li>Développé sous OpenXR avec un casque Pico 2, transposable aux casques Meta</li>
   </ul></section>
-
-  <section><h3>Environnement</h3>
+  <section class="piece"><h3>Environnement</h3>
   <ul class="plain">
     <li>Cuisine humaine à taille réelle, perçue depuis le sol à l'échelle d'un cafard</li>
     <li>Décor 3D en style low poly</li>
     <li>Modélisation des assets et dépliage UV</li>
     <li>Narration par l'espace (environmental storytelling)</li>
   </ul></section>
-
-  <section><h3>Ambiance</h3>
+  <section class="piece"><h3>Ambiance</h3>
   <ul class="plain">
     <li>Shaders et post-processing réglés par mes soins</li>
     <li>Couleur, lumière et contraste choisis pour servir le propos</li>
   </ul></section>
-
-  </div>
-
-  <section class="bloc"><h3>Technologies</h3>
+  <section class="piece"><h3>Technologies</h3>
   <div class="tags"><span class="tag">Unity</span><span class="tag">Blender</span><span class="tag">C#</span><span class="tag">OpenXR</span></div></section>
-
-  <section class="bloc"><h3>Captures</h3>
-  <div class="slider" data-slider>
-      <figure class="slide active"><img src="portfolio/img/vue-dessus.jpg" alt="Vue de dessus de la scène"><figcaption class="cap"><span class="n">01</span><strong>La pièce vue d'en haut</strong><span class="why">Pour lire le level design d'un coup d'œil : la table au centre organise l'espace, la cuisine occupe un côté, les objets guident le regard du joueur.</span></figcaption></figure>
-      <figure class="slide"><img src="portfolio/img/cuisine.jpg" alt="La cuisine"><figcaption class="cap"><span class="n">02</span><strong>La cuisine</strong><span class="why">Pour montrer le style low poly et les textures : des objets du quotidien, laissés en place, qui suggèrent une histoire.</span></figcaption></figure>
-      <figure class="slide"><img src="portfolio/img/table.jpg" alt="La table"><figcaption class="cap"><span class="n">03</span><strong>La table</strong><span class="why">Pour illustrer la narration par l'espace : repas, appareil photo, guitare, ce que contient la scène raconte ce qui s'y est passé.</span></figcaption></figure>
-      <figure class="slide"><img src="portfolio/img/cuisine-bas.jpg" alt="Point de vue au sol"><figcaption class="cap"><span class="n">04</span><strong>Au niveau du sol</strong><span class="why">Pour donner la notion d'échelle : vu d'en bas, le décor devient imposant. C'est le point de vue que vit le joueur en VR.</span></figcaption></figure>
-      <figure class="slide"><img src="portfolio/img/salon.jpg" alt="Le salon"><figcaption class="cap"><span class="n">05</span><strong>Le salon</strong><span class="why">Pour montrer l'ambiance et la composition : chaises, guitare, panier de linge, une scène arrêtée dans un moment de vie.</span></figcaption></figure>
-    <div class="slidebar"><button type="button" class="prev" aria-label="Image précédente">&lt;</button><span class="count">01 / 05</span><button type="button" class="next" aria-label="Image suivante">&gt;</button></div>
+  <div class="piece p-image">
+    <img class="simg active" src="portfolio/img/vue-dessus.jpg" alt="Vue de dessus de la scène">
+    <img class="simg" src="portfolio/img/cuisine.jpg" alt="La cuisine">
+    <img class="simg" src="portfolio/img/table.jpg" alt="La table">
+    <img class="simg" src="portfolio/img/cuisine-bas.jpg" alt="Point de vue au sol">
+    <img class="simg" src="portfolio/img/salon.jpg" alt="Le salon">
   </div>
-  <p class="vcap">Clique sur l'image pour faire défiler.</p></section>
-  <div class="btnrow"><a class="btn" href="#sightrack-pc">Origine du projet : Sightrack</a></div>
+  <section class="piece p-legende"><h3>Captures</h3>
+    <div class="caps">
+      <div class="cap active"><span class="n">01</span><strong>La pièce vue d'en haut</strong><span class="why">Pour lire le level design d'un coup d'œil : la table au centre organise l'espace, la cuisine occupe un côté, les objets guident le regard du joueur.</span></div>
+      <div class="cap"><span class="n">02</span><strong>La cuisine</strong><span class="why">Pour montrer le style low poly et les textures : des objets du quotidien, laissés en place, qui suggèrent une histoire.</span></div>
+      <div class="cap"><span class="n">03</span><strong>La table</strong><span class="why">Pour illustrer la narration par l'espace : repas, appareil photo, guitare, ce que contient la scène raconte ce qui s'y est passé.</span></div>
+      <div class="cap"><span class="n">04</span><strong>Au niveau du sol</strong><span class="why">Pour donner la notion d'échelle : vu d'en bas, le décor devient imposant. C'est le point de vue que vit le joueur en VR.</span></div>
+      <div class="cap"><span class="n">05</span><strong>Le salon</strong><span class="why">Pour montrer l'ambiance et la composition : chaises, guitare, panier de linge, une scène arrêtée dans un moment de vie.</span></div>
+    </div>
+    <div class="slidebar"><button type="button" class="prev" aria-label="Image précédente">&lt;</button><span class="count">01 / 05</span><button type="button" class="next" aria-label="Image suivante">&gt;</button></div>
+    <p class="vcap">Clique sur l'image pour faire défiler.</p>
+    <div class="btnrow"><a class="btn" href="#sightrack-pc">Origine du projet : Sightrack</a></div>
+  </section>
+  </div>
   <footer class="foot">Mis à jour en novembre 2026 · survole une image pour voir sa couleur d'origine</footer>
  </div>
 </main>
@@ -605,23 +645,25 @@ p,ul.plain li,.tl .s,.why,.bdesc{max-width:600px}
     <p class="problematique">Comment un dispositif de réalité virtuelle peut-il rendre perceptible le pouvoir transformateur du regard, permettant à l'utilisateur de se reconnaître comme agent actif de son environnement ?</p>
   </section>
 
-  <section class="bloc"><h3>Résumé</h3>
-  <div class="flow">
+  <div class="duo memgrid">
+  <section><h3>Résumé</h3>
+  <div>
   <p>Sightrack : Primigenius est un dispositif de réalité virtuelle accompagné d'un mémoire de Master 2 en Arts numériques et cultures visuelles, Université Gustave Eiffel, 2025-2026. Il répond à la problématique formulée ci-dessus, qui engage trois directions complémentaires explorées successivement par les trois parties du mémoire.</p>
   <p>Je l'ai conduit par l'écriture comme par la conception, de telle sorte que chaque choix de conception y devienne une épreuve.</p></div></section>
 
-  <section class="bloc"><h3>Démarche</h3>
-  <div class="flow">
+  <section class="dem"><h3>Démarche</h3>
+  <div>
   <p>Ce projet relève de la recherche-création libre : le choix du sujet comme celui du support artistique sont restés entièrement à mon initiative. Je pars d'un constat : nous passons une part croissante de nos journées entourés d'écrans, sans mesurer ce qu'ils font à notre attention et à notre perception. Mon mémoire s'appuie sur les analyses de Jonathan Crary sur la temporalité 24/7 et de Byung-Chul Han sur la nuée numérique, dans la mesure où elles éclairent une saturation du regard qui s'opère sans être perçue.</p>
   <p>Ce travail n'illustre pas une thèse déjà constituée. Je le conçois comme une enquête menée conjointement par l'écriture et la conception, de telle sorte que chaque choix technique éprouve une question théorique. Le passage de l'écran à la réalité virtuelle, où la navigation par l'orientation du corps unifie perception et mouvement, en constitue le moment décisif.</p>
   <p>Le joueur y incarne ainsi un cafard dans une cuisine humaine, dont le téléphone devient une « Boîte à Cœur Soleil » qui concentre l'ensemble du travail perceptif. L'échelle géante et l'environnement pensé comme récit obligent le regard à redevenir exploratoire, à la manière d'un paléontologue qui reconstruit un être disparu à partir de ses seules traces.</p></div></section>
 
-  <section class="bloc"><h3>Lire le mémoire</h3>
+  <section><h3>Lire le mémoire</h3>
   <div class="btnrow">
     <a class="btn" href="memoire-m2-lydia-abid.pdf" download>Télécharger le PDF</a>
   </div>
-  <p class="vcap en-only">The full dissertation is written in French.</p>
-  <iframe class="pdfframe" src="memoire-m2-lydia-abid.pdf#view=FitH" title="Mémoire de recherche-création (PDF)"></iframe></section>
+  <p class="vcap en-only">The full dissertation is written in French.</p></section>
+  </div>
+  <iframe class="pdfframe" src="memoire-m2-lydia-abid.pdf#view=FitH" title="Mémoire de recherche-création (PDF)"></iframe>
   <footer class="foot">Mis à jour en novembre 2026</footer>
 </main>
 
@@ -743,20 +785,20 @@ p,ul.plain li,.tl .s,.why,.bdesc{max-width:600px}
 
 
   document.querySelectorAll('[data-slider]').forEach(function(sl){
-    var slides=sl.querySelectorAll('.slide'),count=sl.querySelector('.count'),i=0;
+    var slides=sl.querySelectorAll('.simg'),caps=sl.querySelectorAll('.cap'),zone=sl.querySelector('.p-image'),count=sl.querySelector('.count'),i=0;
     function pad(n){return (n<10?'0':'')+n;}
     function go(n){
-      slides[i].classList.remove('active');
+      slides[i].classList.remove('active');caps[i].classList.remove('active');
       i=(n+slides.length)%slides.length;
-      slides[i].classList.add('active');
+      slides[i].classList.add('active');caps[i].classList.add('active');
       count.textContent=pad(i+1)+' / '+pad(slides.length);
     }
-    slides.forEach(function(f){f.querySelector('img').addEventListener('click',function(){go(i+1);});});
+    slides.forEach(function(f){f.addEventListener('click',function(){go(i+1);});});
     sl.querySelector('.next').addEventListener('click',function(){go(i+1);});
     sl.querySelector('.prev').addEventListener('click',function(){go(i-1);});
     var x0=null;
-    sl.addEventListener('touchstart',function(e){x0=e.touches[0].clientX;},{passive:true});
-    sl.addEventListener('touchend',function(e){
+    zone.addEventListener('touchstart',function(e){x0=e.touches[0].clientX;},{passive:true});
+    zone.addEventListener('touchend',function(e){
       if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;x0=null;
       if(Math.abs(dx)>50)go(dx<0?i+1:i-1);
     });
@@ -765,6 +807,70 @@ p,ul.plain li,.tl .s,.why,.bdesc{max-width:600px}
       if(e.key==='ArrowRight')go(i+1);
       if(e.key==='ArrowLeft')go(i-1);
     });
+  });
+
+  /* ---- PUZZLE : dessine le contour emboîté de chaque pièce, et le redessine
+     dès que la taille change (fenêtre, zoom, langue, téléphone) ---- */
+  var NS='http://www.w3.org/2000/svg';
+  /* forme d'une dent, tracée d'après le schéma : [position le long du bord, profondeur] */
+  var DENT=[[-.97,0],[-.74,0],[-.56,.1],[-.56,.25],[-.56,.4],[-.74,.55],[-.74,.71],[-.74,.9],[-.42,1],[0,1],[.5,1],[.93,.88],[.93,.65],[.93,.45],[.73,.2],[.73,.06],[.73,.02],[.76,0],[.84,0]];
+  function monter(board){
+    if(board.offsetParent===null)return;
+    var els=[].slice.call(board.querySelectorAll('.piece')),D=parseFloat(getComputedStyle(board).getPropertyValue('--dent')),R=14;
+    var P=els.map(function(e){return {e:e,l:e.offsetLeft,t:e.offsetTop,r:e.offsetLeft+e.offsetWidth,b:e.offsetTop+e.offsetHeight,v:e.classList.contains('p-video'),dents:{top:[],right:[],bottom:[],left:[]}};});
+    function lier(a,b,ca,cb,d,f,k){          /* deux pièces voisines partagent la même dent */
+      if(f-d<D*2.4+R*2)return;
+      var jeu=((k*7)%5-2)*.06*(f-d-D*2.4-R*2),sens=a.v?1:b.v?-1:(k%2?1:-1),m=k%3===0;
+      var c=(d+f)/2+jeu;
+      a.dents[ca].push({c:c,s:sens,m:m});b.dents[cb].push({c:c,s:sens,m:m});
+    }
+    var k=0;
+    P.forEach(function(a,i){P.forEach(function(b,j){
+      if(i===j)return;
+      if(Math.abs(a.r-b.l)<=2){b.l=a.r;lier(a,b,'right','left',Math.max(a.t,b.t),Math.min(a.b,b.b),k++);}
+      if(Math.abs(a.b-b.t)<=2){b.t=a.b;lier(a,b,'bottom','top',Math.max(a.l,b.l),Math.min(a.r,b.r),k++);}
+    });});
+    P.forEach(function(p){
+      var ox=p.e.offsetLeft-D,oy=p.e.offsetTop-D;
+      function pt(x,y){return (x-ox).toFixed(1)+' '+(y-oy).toFixed(1);}
+      function bord(cote,fixe,vert,inverse){
+        var o='';
+        p.dents[cote].sort(function(a,b){return inverse?b.c-a.c:a.c-b.c;}).forEach(function(d){
+          var q=DENT.map(function(z){var u=d.c+(d.m?-z[0]:z[0])*D,w=fixe+z[1]*D*.97*d.s;return vert?pt(w,u):pt(u,w);});
+          if(d.m!==inverse)q.reverse();
+          o+='L'+q[0];for(var n=1;n<q.length;n+=3)o+='C'+q[n]+' '+q[n+1]+' '+q[n+2];
+        });
+        return o;
+      }
+      var d='M'+pt(p.l+R,p.t)+bord('top',p.t,false,false)+'L'+pt(p.r-R,p.t)+'Q'+pt(p.r,p.t)+' '+pt(p.r,p.t+R)
+        +bord('right',p.r,true,false)+'L'+pt(p.r,p.b-R)+'Q'+pt(p.r,p.b)+' '+pt(p.r-R,p.b)
+        +bord('bottom',p.b,false,true)+'L'+pt(p.l+R,p.b)+'Q'+pt(p.l,p.b)+' '+pt(p.l,p.b-R)
+        +bord('left',p.l,true,true)+'L'+pt(p.l,p.t+R)+'Q'+pt(p.l,p.t)+' '+pt(p.l+R,p.t)+'Z';
+      var svg=p.e.querySelector('.trace');
+      if(!svg){
+        svg=document.createElementNS(NS,'svg');svg.setAttribute('class','trace');svg.setAttribute('aria-hidden','true');
+        svg.appendChild(document.createElementNS(NS,'path'));
+        if(p.e.classList.contains('p-image'))p.e.appendChild(svg);else p.e.insertBefore(svg,p.e.firstChild);
+      }
+      svg.setAttribute('width',p.e.offsetWidth+2*D);svg.setAttribute('height',p.e.offsetHeight+2*D);
+      svg.firstChild.setAttribute('d',d);
+      p.e.querySelectorAll('.simg').forEach(function(im){im.style.clipPath='path("'+d+'")';});
+      var w=board.offsetWidth,plein=p.e.offsetWidth>w*.9;
+      p.e.style.setProperty('--dx',plein?'0px':((p.l+p.r)/2<w/2?'-18px':'18px'));
+      p.e.style.setProperty('--dy',plein?'22px':'10px');
+    });
+    board.classList.add('pret');
+  }
+  document.querySelectorAll('.puzzle').forEach(function(board){
+    var prevu=0;
+    function demander(){if(!prevu)prevu=requestAnimationFrame(function(){prevu=0;monter(board);});}
+    if('ResizeObserver' in window){var ro=new ResizeObserver(demander);ro.observe(board);board.querySelectorAll('.piece').forEach(function(e){ro.observe(e);});}
+    window.addEventListener('resize',demander);window.addEventListener('hashchange',demander);
+    demander();
+    if('IntersectionObserver' in window){
+      var io=new IntersectionObserver(function(l){l.forEach(function(x){if(x.isIntersecting){x.target.classList.remove('libre');io.unobserve(x.target);}});},{threshold:.15});
+      board.querySelectorAll('.piece').forEach(function(e){e.classList.add('libre');io.observe(e);});
+    }
   });
 
   var lb=document.getElementById('lb'),im=lb.querySelector('img');
