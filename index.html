@@ -310,6 +310,10 @@ a.bcard:hover{background:#0d0d0d}
 .actif .images{visibility:visible}
 #actualites .images img{aspect-ratio:16/9;object-fit:cover;-webkit-user-drag:none}
 .images figcaption{margin:0;padding:14px 24px 22px;font-size:var(--legende);color:#b0b0b0}
+/* la profondeur : chaque bande est une dalle, reliée à la suivante comme une route qui file vers l'horizon */
+#actualites.route{position:relative;overflow:hidden;overflow:clip}
+.route .dalle{transform-origin:50% 0;box-shadow:0 0 0 1px #4a4a4a}
+.route>.head,.route>.foot{box-shadow:none}
 /* les mots forts : ils viennent du fond vers l'écran (--k va de 0 à 1) */
 #actualites .cle,.familles{margin:0;border-top:1px solid #4a4a4a;padding:clamp(56px,6.4vw,124px) var(--droite) clamp(56px,6.4vw,124px) var(--bord);perspective:900px;overflow:hidden;overflow:clip}
 #actualites .cle{font-family:var(--titre);font-size:clamp(30px,4.9cqw,92px);line-height:1.12;text-transform:uppercase;text-align:left;hyphens:manual}
@@ -324,9 +328,6 @@ a.bcard:hover{background:#0d0d0d}
 /* Sightrack : problème > changement */
 .essais{list-style:none;border-bottom:1px solid var(--line)}
 .essais li{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,4fr) minmax(0,4fr);gap:14px clamp(20px,3.4vw,64px);border-top:1px solid var(--line);padding:clamp(24px,2.4vw,40px) 0}
-.essais{counter-reset:essai}
-.essais li{counter-increment:essai}
-.essais h4::before{content:counter(essai,decimal-leading-zero);display:block;font-size:var(--legende);font-weight:400;color:#a0a0a0;margin-bottom:6px;line-height:1.5}
 .essais h4{font-size:calc(var(--corps) + 2px);font-weight:600;line-height:1.35}
 .essais .mini{display:block;font-size:var(--legende);color:#a0a0a0;margin-bottom:6px}
 .essais p{margin:0;text-align:left;hyphens:manual;-webkit-hyphens:manual}
@@ -696,7 +697,7 @@ p,ul.plain li,.tl .s,.why,.bdesc{max-width:800px}
         <span class="bdesc">Un jeu narratif en première personne, en cours de création.</span>
         <span class="bgo">Suivre l'avancée &gt;</span>
       </a>
-      <!-- Bulle qui s'ouvre au clic. Pour ajouter un essai : copie un bloc <li>…</li>, le numéro se met tout seul. -->
+      <!-- Bulle qui s'ouvre au clic. Pour ajouter un essai : copie un bloc <li>…</li>. -->
       <details class="bulle">
         <summary><span class="btitre">Ce que les essais ont changé</span><span class="bsous">5 problèmes rencontrés, 5 décisions</span><span class="rond" aria-hidden="true"></span></summary>
         <ol class="essais">
@@ -1572,6 +1573,56 @@ p,ul.plain li,.tl .s,.why,.bdesc{max-width:800px}
     });
   })();
 
+  /* ---- PROFONDEUR (page Actualités) : ce qu'on lit reste à plat ; ce qu'on a lu bascule vers l'horizon,
+     ce qui arrive monte d'en dessous, plus près de l'écran.
+     FOND = inclinaison au loin, DEVANT = inclinaison en arrivant (en degrés),
+     PLI = hauteur de l'écran où la route se plie (0 = haut, 1 = bas), RECUL = distance de la caméra ---- */
+  (function(){
+    var FOND=63,DEVANT=36,PLI=.56,RECUL=.9,page=document.getElementById('actualites');
+    var dalles=[].slice.call(page.querySelectorAll('.head,.volet,.cle,.familles,.foot')),calme=window.matchMedia('(prefers-reduced-motion: reduce)');
+    var image=0,H=0,L=0,vus=[],Y0=[];
+    dalles.forEach(function(d){d.classList.add('dalle');});
+    function doux(v){v=v<0?0:v>1?1:v;return v*v*(3-2*v);}
+    function pose(i,Y,Z,a,o){                          /* bord haut de la dalle : hauteur Y, profondeur Z ; angle a */
+      var d=dalles[i],g=(H*.42-Y0[i]).toFixed(1),t=a||Z?'translateY('+g+'px) perspective('+(H*RECUL)+'px) translateY('+(-g)+'px) translate3d(0,'+Y.toFixed(2)+'px,'+Z.toFixed(2)+'px) rotateX('+a.toFixed(3)+'deg)':'';
+      if(vus[i]===t)return;vus[i]=t;
+      d.style.transform=t;d.style.opacity=o<1?o.toFixed(3):'';
+    }
+    function tour(){
+      image=0;if(page.hidden||calme.matches)return;
+      var y=window.scrollY-page.offsetTop,n=dalles.length,R=Math.PI/180,i,
+          reste=document.documentElement.scrollHeight-window.innerHeight-window.scrollY,
+          T=dalles.map(function(d){return d.offsetTop-y;}),B=T.slice(1).concat(T[n-1]+dalles[n-1].offsetHeight),pli=H*(L<=720?PLI-.14:PLI),c=0;Y0=T;
+      while(c<n-1&&B[c]<pli)c++;                       /* la dalle qu'on lit : à plat, à sa place normale */
+      pose(c,0,0,0,1);
+      var Y=T[c],Z=0,a,h;
+      for(i=c-1;i>=0;i--){                             /* derrière : on remonte la route vers l'horizon */
+        a=FOND*doux((pli-B[i])/(H*.34));h=B[i]-T[i];
+        Y-=h*Math.cos(a*R);Z-=h*Math.sin(a*R);
+        pose(i,Y-T[i],Z,a,1-.85*doux(-Z/(H*3.2)));
+      }
+      Y=B[c];Z=0;
+      for(i=c+1;i<n;i++){                              /* devant : la suite arrive d'en dessous */
+        a=DEVANT*doux((T[i]-H*.58)/(H*.42))*Math.min(1,Math.max(0,reste)/(H*.4));h=B[i]-T[i];
+        a=Math.min(a,Math.asin(Math.min(1,H*RECUL*.3/h))/R);      /* une bande très haute ne vient pas se coller à la caméra */
+        if(T[i]>H*1.3){pose(i,0,0,0,1);continue;}
+        pose(i,Y-T[i],Z,a,1);
+        Y+=h*Math.cos(a*R);Z+=h*Math.sin(a*R);
+      }
+    }
+    function lance(){if(!image)image=requestAnimationFrame(tour);}
+    function ouvre(){
+      if(window.innerWidth!==L||window.matchMedia('(hover:hover)').matches){L=window.innerWidth;H=window.innerHeight;}   /* téléphone : la barre d'adresse ne fait rien sauter */
+      page.classList.toggle('route',!calme.matches);
+      if(calme.matches){dalles.forEach(function(d){d.style.transform=d.style.opacity='';});vus=[];}
+      lance();
+    }
+    window.addEventListener('scroll',lance,{passive:true});
+    window.addEventListener('resize',ouvre);window.addEventListener('hashchange',ouvre);
+    if('ResizeObserver' in window){var ro=new ResizeObserver(lance);dalles.forEach(function(d){ro.observe(d);});}
+    ouvre();
+  })();
+
   /* ---- MOTS FORTS (page Actualités) : ils viennent du fond vers l'écran pendant le défilement, sur ordinateur ----
      COURSE = part de l'écran parcourue avant qu'ils soient en place, SUIVI = réactivité */
   (function(){
@@ -1582,7 +1633,7 @@ p,ul.plain li,.tl .s,.why,.bdesc{max-width:800px}
     function tour(t){
       image=0;if(page.hidden||!ok.matches)return;
       var dt=avant?Math.min(.05,(t-avant)/1000):.016,h=window.innerHeight,bas=document.documentElement.scrollHeight,y=window.scrollY,bouge=false;avant=t;
-      var c=zones.map(function(z){var haut=z.e.getBoundingClientRect().top;return borne((h-haut)/Math.max(80,Math.min(h*COURSE,bas-haut-y-6)));});
+      var c=zones.map(function(z){var haut=z.e.offsetTop+page.offsetTop-y;return borne((h-haut)/Math.max(80,Math.min(h*COURSE,bas-haut-y-6)));});
       zones.forEach(function(z,i){
         z.k+=(c[i]-z.k)*(1-Math.exp(-dt*SUIVI));
         if(Math.abs(c[i]-z.k)<.0008)z.k=c[i];else bouge=true;
