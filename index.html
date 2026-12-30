@@ -85,10 +85,17 @@ a.btn::before,.lnk::before,a.bcard strong::before,.suivre strong::before{content
 .homecontact a:hover{color:#ff2d2d;border-bottom-color:#ff2d2d}
 
 /* ---------- SÉLECTEUR DE LANGUE ---------- */
-.langsw{position:absolute;top:var(--pad);right:calc(max(0px,(100% - var(--max))/2) + var(--pad));z-index:60;display:flex;align-items:center;gap:4px;color:#9a9a9a;border:1px solid currentColor;padding:4px 10px}
-.langsw button{color:inherit;background:none;border:0;border-bottom:1px solid transparent;padding:4px 6px;cursor:pointer}
-.langsw button:hover{color:#fff}
-.langsw button[aria-pressed="true"]{color:#fff;border-bottom-color:currentColor}
+/* bouton de langue : dessin de Lydia, deux fenêtres qui se croisent. Taille = --lw */
+.langsw{--lw:112px;position:absolute;top:var(--pad);right:calc(max(0px,(100% - var(--max))/2) + var(--pad));z-index:60;width:var(--lw);height:calc(var(--lw)*.73)}
+.langsw button{position:absolute;width:51.2%;height:71.6%;padding:0;border:0;background:none;color:#8a8a8a;cursor:pointer;transition:color .2s}
+.langsw button[data-l="fr"]{left:0;top:0}
+.langsw button[data-l="en"]{right:0;bottom:0}
+.langsw svg{display:block;width:100%;height:100%;overflow:visible}
+.langsw path{fill:none;stroke:currentColor;stroke-width:10}
+.langsw .l{stroke-width:14}
+.langsw .n{fill:currentColor;stroke-width:1}
+.langsw button:hover,.langsw button[aria-pressed="true"]{color:#fff}
+.langsw button:focus-visible{outline:2px solid #fff;outline-offset:4px}
 html[lang="fr"] .en-only{display:none}
 
 body[data-view="home"] .langsw{right:var(--pad)}
@@ -406,7 +413,7 @@ h3,.plabel{font-size:var(--h3);line-height:1.2;margin-bottom:var(--apres-titre)}
 /* Un paragraphe ne dépasse pas 800 px (la section, elle, garde toute sa largeur) */
 p,ul.plain li,.tl .s,.why,.bdesc{max-width:800px}
 /* Boutons et navigation */
-.btn,.back,.bgo,.langsw,.langsw button,.slidebar button{font-family:var(--texte);font-size:var(--bouton);font-weight:600}
+.btn,.back,.bgo,.slidebar button{font-family:var(--texte);font-size:var(--bouton);font-weight:600}
 /* Accueil : les liens « > » gardent leur grande taille, en Acumin */
 .menu a{font-size:clamp(30px,5vw,68px);font-weight:300}
 /* Légendes et petites mentions */
@@ -505,7 +512,7 @@ p,ul.plain li,.tl .s,.why,.bdesc{max-width:800px}
 </head>
 <body data-view="home">
 
-<div class="langsw" role="group" aria-label="Langue"><button type="button" data-l="fr" aria-pressed="true">FR</button><span aria-hidden="true">/</span><button type="button" data-l="en" aria-pressed="false">EN</button></div>
+<div class="langsw" role="group" aria-label="Langue"><button type="button" data-l="fr" aria-pressed="true" aria-label="Français" lang="fr"><svg viewBox="237 151 481 492" aria-hidden="true"><rect x="247" y="228" width="419" height="334"/><path d="M718 156H271V537H718M689 186H242V567H689M679.5 181V643"/><path class="l" d="M326.5 444V286H420M326.5 359H415M455 444V286H506Q550 286 550 323T506 361H455M512 361Q547 363 547 402V424Q547 437 551 444"/></svg></button><button type="button" data-l="en" aria-pressed="false" aria-label="English" lang="en"><svg viewBox="689 346 489 492" aria-hidden="true"><rect x="711" y="418" width="425" height="336"/><path d="M727 351H1173V732H727M694 381H1144V762H694M694 376V838"/><path class="l" d="M885 476H790V628H888M790 548H880"/><path class="n" d="M920 634V470H939L1034 616V470H1047V634H1030L933 486V634Z"/></svg></button></div>
 
 <!-- ================= INTRO ================= -->
 <main id="home" class="view">
